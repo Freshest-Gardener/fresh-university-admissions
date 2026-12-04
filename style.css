@@ -3,3 +3,5 @@
 header{position:sticky;top:0;background:var(--bg);z-index:2} .card{box-shadow:0 8px 24px #0002} .grid .card h2{font-size:30px} @media(max-width:480px){main{padding:24px 14px}header{gap:10px}header a:last-child{margin-left:0}}
 
 .library-controls{display:flex;gap:12px;flex-wrap:wrap}.library-controls label{flex:1 1 150px;padding:0}.library-controls select,.library-controls input{display:block;width:100%;margin-top:6px}.library-controls input{font:inherit;background:var(--bg);color:var(--ink);padding:10px;border:1px solid #636c91;border-radius:8px}.resource-group{margin-top:24px}.resource-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #39415c}.resource-row a{flex-shrink:0}.resource-row .muted{font-size:13px}@media(max-width:480px){.resource-row{align-items:flex-start;flex-direction:column;gap:4px}}
+
+.video-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#080a12}.walkthrough-links{display:flex;gap:12px;flex-wrap:wrap}.walkthrough-links a{white-space:normal}

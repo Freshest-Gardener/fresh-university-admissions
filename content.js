@@ -500,3 +500,748 @@ window.FRESH_TMUA_RESOURCES = [
     "url": "https://esat-tmua.ac.uk/tmua-preparation-materials/#:~:text=2022%20TMUA%20Paper%202%20%E2%80%93%20worked%20answers"
   }
 ];
+
+// Warwick source index; no third-party files hosted.
+window.FRESH_TMUA_WALKTHROUGHS = [
+  {
+    "year": 2016,
+    "paper": 1,
+    "question": 10,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2016%2C%20paper%201%2C%20Q10"
+  },
+  {
+    "year": 2016,
+    "paper": 2,
+    "question": 3,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2016%2C%20paper%202%2C%20Q3"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 1,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2018%2C%20paper%201%2C%20Q1"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 2,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2018%2C%20paper%201%2C%20Q2"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 3,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2018%2C%20paper%201%2C%20Q3"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 4,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2018%2C%20paper%201%2C%20Q4"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 5,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2018%2C%20paper%201%2C%20Q5"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 6,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2018%2C%20paper%201%2C%20Q6"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 9,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2018%2C%20paper%201%2C%20Q9"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 10,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2018%2C%20paper%201%2C%20Q10"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 13,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2018%2C%20paper%201%2C%20Q13"
+  },
+  {
+    "year": 2018,
+    "paper": 2,
+    "question": 1,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2018%2C%20paper%202%2C%20Q1"
+  },
+  {
+    "year": 2018,
+    "paper": 2,
+    "question": 2,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2018%2C%20paper%202%2C%20Q2"
+  },
+  {
+    "year": 2020,
+    "paper": 1,
+    "question": 15,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2020%20paper%201%2C%20Q15"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 1,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q1"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 2,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q2"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 3,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q3"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 4,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q4"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 5,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q5"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 6,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q6"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 7,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q7"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 8,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q8"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 9,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q9"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 10,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q10"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 11,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q11"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 12,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q12"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 13,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q13"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 14,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q14"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 15,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q15"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 16,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q16"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 17,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q17"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 18,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q18"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 19,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q19"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 20,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%201%2C%20Q20"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 1,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q1"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 2,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q2"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 3,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q3"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 4,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q4"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 5,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q5"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 6,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q6"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 7,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q7"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 8,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q8"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 9,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q9"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 10,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q10"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 11,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q11"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 12,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q12"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 13,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q13"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 14,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q14"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 15,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q15"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 16,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q16"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 17,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q17"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 18,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q18"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 19,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q19"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 20,
+    "kind": "Video",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=2021%2C%20paper%202%2C%20Q20"
+  },
+  {
+    "year": 2016,
+    "paper": 1,
+    "question": 2,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2016,
+    "paper": 1,
+    "question": 6,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2016,
+    "paper": 1,
+    "question": 18,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2016,
+    "paper": 2,
+    "question": 3,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2017,
+    "paper": 1,
+    "question": 18,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2017,
+    "paper": 2,
+    "question": 5,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 3,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 5,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 9,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 10,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2018,
+    "paper": 1,
+    "question": 11,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 1,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 2,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 3,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 4,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 5,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 6,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 7,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 8,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 9,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 10,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 11,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 12,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 13,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 14,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 15,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 16,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 17,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 18,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 19,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 1,
+    "question": 20,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 1,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 2,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 3,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 4,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 5,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 6,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 7,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 8,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 9,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 10,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 11,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 12,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 13,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 14,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 15,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 16,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 17,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 18,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 19,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  },
+  {
+    "year": 2021,
+    "paper": 2,
+    "question": 20,
+    "kind": "Written",
+    "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/#:~:text=Handwritten%20Solutions%20for%20Individual%20Questions"
+  }
+];
+window.FRESH_TMUA_SUPPORT = {
+  "warwick": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/",
+  "playlist": "https://www.youtube.com/playlist?list=PL5cY5CwQvGSTTZ4y1wfjw5dpM84h0lL_X",
+  "playlistId": "PL5cY5CwQvGSTTZ4y1wfjw5dpM84h0lL_X",
+  "logic": "https://static1.squarespace.com/static/5886c0f7b8a79b6816bfb15d/t/60f062027affba70db7ea02a/1626366466648/Logic.pdf"
+};
