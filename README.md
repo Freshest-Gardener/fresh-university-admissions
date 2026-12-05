@@ -19,3 +19,6 @@ No official paper PDFs or transcribed official questions are redistributed. Hist
 
 ## Integration
 The project uses static HTML/CSS/JS and relative asset paths. Keep all files together; hash-based navigation works without special routing. Fresh integration and actual hosted video playback need testing. No secrets or student account system are included.
+
+## v0.6.6
+Unique runtime filenames fresh-app-v066.js and fresh-style-v066.css prevent reuse of older JS/CSS after the new HTML loads. Upload every file. The HTML uses the generated bundle; if editing individual source files, rebuild it by concatenating content.js, course.js, advanced.js, deep.js, challenge.js, mastery.js, elite.js, native.js, script.js in that order with semicolon separators. Native original practice, not official past papers. External video sources optional.
