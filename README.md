@@ -1,38 +1,21 @@
-# Fresh University Admissions — starter
-No dependencies or build steps. Open index.html in a browser. Upload all five files to your repository root. The app is a standalone static site using hash navigation, relative assets, and localStorage. For integration, your friend can copy the folder into Fresh and link to its index.html and merge the source directly. No API or accounts included. Indigo theme inspired by Fresh; exact visual parity has not been verified. If the host uses iframe storage restrictions, progress may not persist.
+# Fresh University Admissions v0.6.5 — Advanced-first native learning
 
-## Content editing
-Edit content.js. Each exam has lessons, questions and papers. Copy an existing question object, give it a unique id, change topic, text, options, answer (zero-based: 0 is first option), and solution. For proof questions use options: [] and omit answer. Add papers as {title:'Paper title',url:'https://official-source.example/paper'} using real authorised URLs. Add lessons using title, body, check and answer. Course entries are examples; verify requirements by entry year. Do not reproduce copyrighted papers without permission.
+Open `index.html` directly in Finder or serve the directory as a static site. No build command or backend is needed. For GitHub Pages upload every file at the repository root (including mastery.js). Existing URLs for TMUA papers/mock/studio and support now go to the native Exam Studio or proof guide. The previous studio.js is intentionally a stub so an old file is overwritten.
 
-## Limitations
-Four original demonstration questions, four lessons, TMUA resource index (70 references, no hosted PDFs), three directory entries. Five-minute mini mock is not an authentic exam. STEP proofs use self-review; no automatic proof grading. No cross-device syncing. Direct source integration requested; the final merge has not been tested. Test in your browser before publishing.
+## Changes
+- Default entry: advanced TMUA algebra, with 18 mastery lessons across the existing topic groups. Basic material is an optional closed refresher, and the challenge bank starts with advanced questions.
+- Exam Studio: three original 20-question practice sets, each timed (75 minutes) or untimed. Questions, options, answer sheet, flags, result and worked solutions are displayed as HTML inside Fresh. Challenge Mock C is separate from lesson questions. Raw marks only, not official scaled TMUA scores. Difficulty is editorial and requires educator review.
+- No PDF viewer or download required in the TMUA course, proof guide, question bank or tests. Legacy paper URLs route to native test selection rather than a PDF. Original official historical questions are not included; do not imply original mocks are official past papers.
+- Existing video and timestamp features remain optional and use the original hosting services. On local files, YouTube links are offered rather than broken embeds; video playback and external source availability are not guaranteed.
+- Local progress remains browser-based. Other exam sections remain starter-level sample content, not complete courses.
 
-## Integration handoff
-Suggested destination in the main Fresh repository: subjects/admissions/. Copy the five files into that folder and add a navigation link to subjects/admissions/index.html. Do not overwrite root files. All app assets are relative; no build step or external dependencies. Keep the app on its own document to avoid global CSS or JavaScript conflicts. The localStorage key is fresh-admissions-v1; replace the storage adapter if the main project needs shared progress. No account or backend code is provided.
+## Source references (not required to use the course)
+- Official UAT-UK historical materials and specifications: https://esat-tmua.ac.uk/tmua-preparation-materials/
+- Physics & Maths Tutor: https://www.physicsandmathstutor.com/admissions/tmua/
+- University of Warwick TMUA support: https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/
+- YouTube preparation playlist: https://www.youtube.com/playlist?list=PL5cY5CwQvGSTTZ4y1wfjw5dpM84h0lL_X
 
-## v0.3 TMUA library
-58 user-listed PMT resources and 12 additional official UAT-UK references. The index uses source-page text fragments, not direct PDF links. If the browser cannot jump to the named title, locate it manually on the source page. Source index titles were checked; individual PDFs were not opened or checked. Historical specifications are not current guidance. No copyrighted PDFs or question text are bundled. The original mini mock and original practice samples remain unchanged.
+No official paper PDFs or transcribed official questions are redistributed. Historical resource metadata remains in content.js for reference. Obtain permission before converting copyrighted papers into native questions.
 
-## v0.4 TMUA walkthroughs and support
-Adds 54 video and 51 written resource references from Warwick Mathematics Institute, with year/paper/question/type filtering. Warwick links are source-page references (not direct files); written links open the written-solutions section. Source: https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support/ . No third-party video or PDF files are copied. The user-supplied YouTube playlist loads only after a click using the privacy-enhanced player; playback and creator identity have not been independently verified. Provide the direct YouTube fallback; review external media and privacy requirements before publishing. The support tab links to Warwick, its linked logic worksheet and official UAT-UK preparation materials. No changes to storage or other exams. Browser playback and integration remain untested.
-
-## v0.4.1 video playback and timestamps
-Local file previews no longer attempt YouTube embeds; use the direct link. On HTTP(S) the click-to-load iframe explicitly uses strict-origin-when-cross-origin, also set in index.html. Host policies and browser restrictions may still prevent playback. To test on a Mac, open Terminal in this folder, run `python3 -m http.server 8000` (if Python is installed), and visit http://localhost:8000. Stop with Control-C. No public hosting required. The timestamp tool accepts individual YouTube URLs and mm:ss or hh:mm:ss, generates a direct time link and supports embedded start times on HTTP(S). The playlist did not expose individual chapter timings; none are invented. Warwick question links remain unchanged. No browser playback verification.
-
-## v0.5 – TMUA course
-Open `index.html`, choose TMUA, then Lessons. `course.js` contains 18 original introductory modules mapped to the major groups of the current specification (October 2026 / January 2027), 18 worked examples and 18 original self-check questions. Five modules include interactive visualisations. Course questions also appear in topic practice; progress is saved locally when available. Marking a lesson complete is a self-report, not proof of mastery. No accounts or backend are included. Existing paper/video links are unchanged. The lessons are an introductory survey, not exhaustive teaching of every individual specification point. The official specification and sample tests remain the authoritative references: https://esat-tmua.ac.uk/prepare/ .
-
-Upload all six files, including the new `course.js`, into the repository root. Keep relative script references and the existing load order. Existing practice storage keys are unchanged. No external runtime dependencies added. The existing mock remains a five-minute mini practice, not a realistic full-length paper. Academic review and browser/integration testing are still required.
-
-## v0.6 – Exam Studio and challenge extensions
-Upload all eight files together (including `advanced.js` and `studio.js`). TMUA → Studio includes both 2023 papers, using publisher-hosted PDFs and answer keys from the official archive: https://esat-tmua.ac.uk/tmua-preparation-materials/ . The PDF viewer relies on browser support and publisher permissions; a direct PDF link is always visible. No PDFs or official question text are bundled. The answer panel is separate from the PDF: scroll the PDF manually and choose the letter printed on the paper. Each session has 20 questions, optional 75-minute timer, flags, raw-score marking and local result history. Leaving the session loses in-progress answers; submitted results are saved locally when storage is available. The panel offers A–H, so choose only options actually printed for each question. No official scaled score is estimated. Other years remain in the existing resource library. Eighteen original challenge extensions add more demanding reasoning, hints and solutions to the existing foundation lessons; they are not calibrated official difficulty levels. Existing video and resource libraries remain unchanged. Review academic content and external embedding/privacy permissions before publication.
-
-## v0.6.1 — In-site papers and deeper course
-- Exam Studio supports 2016–2023 and early specimen papers, both papers each. Official source: https://esat-tmua.ac.uk/tmua-preparation-materials/ . Raw marking uses the published answer keys; not a scaled score.
-- Past paper rows with matching official resources have in-site read/attempt buttons; TMUA Mock now opens Exam Studio. Older practice resources without matching direct URLs still use source links.
-- Publisher-hosted PDFs are framed, not redistributed. If browser or publisher prevents display, choose a legally obtained local PDF via the fallback (not uploaded). Optional external source link remains. Confirm embedding permissions before public release; no circumvention.
-- Eight additional original reasoning lessons/questions in deep.js. Review academic content before release.
-- Upload all nine files together. Test on the actual Fresh staging host; no live browser compatibility guarantee.
-
-## v0.6.2 — MathQuest-inspired course navigation
-The TMUA course now uses a topic sidebar and deep-linkable Watch / Learn / Practise / Review stages. Existing course content, progress storage, exam studio and libraries are retained. Watch links to the existing video library; individual topic videos are not yet mapped. The layout is an original approximation based on MathQuest's publicly visible learning structure, not a verified visual clone. Existing Admissions indigo colours retained. Test all stages and PDF/video embeds in the deployed website before release.
+## Integration
+The project uses static HTML/CSS/JS and relative asset paths. Keep all files together; hash-based navigation works without special routing. Fresh integration and actual hosted video playback need testing. No secrets or student account system are included.
