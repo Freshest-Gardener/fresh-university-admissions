@@ -29,26 +29,92 @@ const published079=Object.entries(chapterData079).flatMap(([key,times])=>{
  const [year,paper]=key.split('-').map(Number), full=paper076(year,paper);
  return times.split(' ').map((stamp,i)=>({...full,year,paper,q:i+1,stamp,seconds:parseStamp076(stamp),source:'R2Drew2 · supplied chapter'}));
 });
-const direct079=[];
+// Public video descriptions explicitly identify question starts; no guessed playlist ordering.
+const direct079=[
+  {
+    "year": 2016,
+    "paper": 1,
+    "q": 10,
+    "id": "pzryVQrJG8A",
+    "stamp": "0:35",
+    "seconds": 35,
+    "source": "SHBP · publisher chapter"
+  },
+  {
+    "year": 2016,
+    "paper": 1,
+    "q": 11,
+    "id": "pzryVQrJG8A",
+    "stamp": "2:22",
+    "seconds": 142,
+    "source": "SHBP · publisher chapter"
+  },
+  {
+    "year": 2016,
+    "paper": 1,
+    "q": 12,
+    "id": "pzryVQrJG8A",
+    "stamp": "6:47",
+    "seconds": 407,
+    "source": "SHBP · publisher chapter"
+  },
+  {
+    "year": 2016,
+    "paper": 1,
+    "q": 13,
+    "id": "8fG_6UVAbDs",
+    "stamp": "1:35",
+    "seconds": 95,
+    "source": "SHBP · publisher chapter"
+  },
+  {
+    "year": 2016,
+    "paper": 1,
+    "q": 14,
+    "id": "8fG_6UVAbDs",
+    "stamp": "8:07",
+    "seconds": 487,
+    "source": "SHBP · publisher chapter"
+  },
+  {
+    "year": 2016,
+    "paper": 1,
+    "q": 15,
+    "id": "8fG_6UVAbDs",
+    "stamp": "15:10",
+    "seconds": 910,
+    "source": "SHBP · publisher chapter"
+  }
+];
 const previousExact079=exact076;
 exact076=function(y,p,q){
- return extra076.find(v=>v.year===y&&v.paper===p&&v.q===q)||published079.find(v=>v.year===y&&v.paper===p&&v.q===q)||direct079.find(v=>v.year===y&&v.paper===p&&v.q===q)||previousExact079(y,p,q);
+ return (y===2016&&p===2?published079.find(v=>v.year===y&&v.paper===p&&v.q===q):null)||extra076.find(v=>v.year===y&&v.paper===p&&v.q===q)||published079.find(v=>v.year===y&&v.paper===p&&v.q===q)||direct079.find(v=>v.year===y&&v.paper===p&&v.q===q)||previousExact079(y,p,q);
 };
 const previousLocal079=localLink077;
-localLink077=v=>previousLocal079(v).replace('release=078','release=079');
+localLink077=v=>previousLocal079(v).replace('release=078','release=0791');
 function chapterPlaylist079(y,p){return playlists079[y+'-'+p]}
 const previousReview079=videoReview076;
 videoReview076=function(parent,y,p,q){
- const supplied=extra076.find(v=>v.year===y&&v.paper===p&&v.q===q)||published079.find(v=>v.year===y&&v.paper===p&&v.q===q);
- if(supplied){add(parent,'p','R2Drew2 · published Fresh bookmark · Q'+q+' · '+supplied.stamp,'muted');
- embed076(parent,supplied,'Play Q'+q+' inside Fresh · '+supplied.stamp);
- if(y===2023&&p===2&&q===6)embed076(parent,{...supplied,seconds:292,stamp:'4:52'},'Q6 additional chapter · 4:52');
- const old=video071.find(v=>v.year===y&&v.paper===p&&v.q===q);
- if(old){const d=add(parent,'details');add(d,'summary','Alternative publisher walkthrough');embed076(d,old,'Play alternative · '+old.stamp);}
- const full=paper076(y,p);if(full){const d=add(parent,'details');add(d,'summary','Full paper from beginning');embed076(d,full);}
- }else{previousReview079(parent,y,p,q);}
+ const published=published079.find(v=>v.year===y&&v.paper===p&&v.q===q);
+ const local=extra076.find(v=>v.year===y&&v.paper===p&&v.q===q);
+ const supplied=(y===2016&&p===2?published:null)||local||published;
+ const direct=direct079.find(v=>v.year===y&&v.paper===p&&v.q===q);
  const list=chapterPlaylist079(y,p);
- if(list){const d=add(parent,'details');d.open=!exact076(y,p,q);add(d,'summary','Question walkthrough playlist · inside Fresh');add(d,'p','Select the question by its video title in the playlist. The ordering and individual video IDs have not all been verified; no estimated jump is applied.','muted');embed076(d,{...list,year:y,paper:p,q,title:'TMUA '+y+' Paper '+p+' playlist'},'Load embedded playlist');}
+ const chosen=supplied||direct;
+ if(chosen){
+  add(parent,'p',chosen.source+' · Q'+q+' · '+chosen.stamp,'muted');
+  embed076(parent,chosen,'Play Q'+q+' inside Fresh · '+chosen.stamp);
+  if(y===2023&&p===2&&q===6&&published)embed076(parent,{...published,seconds:292,stamp:'4:52'},'Q6 additional chapter · 4:52');
+  const old=video071.find(v=>v.year===y&&v.paper===p&&v.q===q);
+  if(old){const d=add(parent,'details');add(d,'summary','Alternative publisher walkthrough');embed076(d,old,'Play alternative · '+old.stamp);}
+ }
+ if(list){
+  const d=add(parent,'details');d.open=!chosen;add(d,'summary','Question walkthrough playlist · inside Fresh');
+  add(d,'p','Select Q'+q+' by its title in the player playlist. The question-to-video mapping is not yet verified; selecting a question here does not automatically select its video.','muted');
+  embed076(d,{...list,year:y,paper:p,q,title:'TMUA '+y+' Paper '+p+' playlist'},'Load embedded playlist');
+ }
+ if(!chosen){previousReview079(parent,y,p,q);}
+ else{const full=paper076(y,p);if(full){const d=add(parent,'details');add(d,'summary','Full paper from beginning');embed076(d,full);}}
 };
 questionVideos076=function(area){
  add(area,'h2','Video solutions · question navigator');
@@ -63,7 +129,7 @@ questionVideos076=function(area){
  const grid=add(area,'div',undefined,'chapter-grid'),player=add(area,'section',undefined,'card'),editor=add(area,'section');
  function update(){
   const year=+y.value,paper=+p.value,q=+n.value;
-  totals.textContent=drew076.reduce((a,d)=>a+count076(d.year,d.paper),0)+'/320 indexed question starts · 16/16 full-paper references · 3 embedded playlists · 200 supplied bookmarks';
+  totals.textContent=drew076.reduce((a,d)=>a+count076(d.year,d.paper),0)+'/320 indexed question starts · 16/16 full-paper references · 3 embedded playlists · 200 supplied bookmarks · 6 additional 2016 Paper 1 publisher chapters';
   grid.replaceChildren();player.replaceChildren();editor.replaceChildren();
   for(let j=1;j<=20;j++){const v=exact076(year,paper,j),list=chapterPlaylist079(year,paper),b=btn(grid,'Q'+j+' · '+(v?v.stamp:list?'playlist':'full paper'),()=>{n.value=String(j);update()});b.className=(j===q?'primary ':'')+(!v?'missing-chapter':'');b.title=v?'Indexed chapter or individual video':list?'Choose question in playlist':'Full paper only';}
   add(player,'h3',year+' · Paper '+paper+' · Q'+q);videoReview076(player,year,paper,q);
@@ -71,8 +137,8 @@ questionVideos076=function(area){
  }
  y.onchange=p.onchange=n.onchange=update;update();
  const extras=add(area,'details',undefined,'card');add(extras,'summary','Additional preparation and mock walkthroughs');for(const v of community076){add(extras,'h3',v.title);embed076(extras,v);}embed076(extras,{playlist:'PL5cY5CwQvGSTTZ4y1wfjw5dpM84h0lL_X',title:'TMUA preparation playlist'},'Load preparation playlist');
- link(area,'Playback diagnostics','video-check.html');add(area,'p','Videos are streamed by their original publishers; internet access and permission to embed are required. Timestamps were supplied by the maintainer and are not independently playback-tested.','muted');
+ link(area,'Playback diagnostics','video-check.html');add(area,'p','Videos are streamed by their original publishers; internet access and permission to embed are required. Chapter times are supplied by the maintainer or publisher descriptions; playback has not been independently tested.','muted');
 };
-function release079(){const r=document.querySelector('.release-line');if(r)r.textContent='v0.7.9 · Chapter-indexed video solutions · Native lessons and tests';}
+function release079(){const r=document.querySelector('.release-line');if(r)r.textContent='v0.7.9.1 · Chapter-indexed video solutions · Native lessons and tests';}
 window.addEventListener('hashchange',release079);
 render();release079();
