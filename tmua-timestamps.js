@@ -29,7 +29,7 @@ const published079=Object.entries(chapterData079).flatMap(([key,times])=>{
  const [year,paper]=key.split('-').map(Number), full=paper076(year,paper);
  return times.split(' ').map((stamp,i)=>({...full,year,paper,q:i+1,stamp,seconds:parseStamp076(stamp),source:'R2Drew2 · supplied chapter'}));
 });
-const direct079=[{"year":2018,"paper":2,"q":14,"id":"LNwNmN5F-xk"},{"year":2022,"paper":2,"q":1,"id":"OXvnJkvApTc"}].map(v=>({...v,stamp:'0:00',seconds:0,source:'STEPBeast · individual question'}));
+const direct079=[];
 const previousExact079=exact076;
 exact076=function(y,p,q){
  return extra076.find(v=>v.year===y&&v.paper===p&&v.q===q)||published079.find(v=>v.year===y&&v.paper===p&&v.q===q)||direct079.find(v=>v.year===y&&v.paper===p&&v.q===q)||previousExact079(y,p,q);
@@ -39,7 +39,7 @@ localLink077=v=>previousLocal079(v).replace('release=078','release=079');
 function chapterPlaylist079(y,p){return playlists079[y+'-'+p]}
 const previousReview079=videoReview076;
 videoReview076=function(parent,y,p,q){
- const supplied=published079.find(v=>v.year===y&&v.paper===p&&v.q===q);
+ const supplied=extra076.find(v=>v.year===y&&v.paper===p&&v.q===q)||published079.find(v=>v.year===y&&v.paper===p&&v.q===q);
  if(supplied){add(parent,'p','R2Drew2 · published Fresh bookmark · Q'+q+' · '+supplied.stamp,'muted');
  embed076(parent,supplied,'Play Q'+q+' inside Fresh · '+supplied.stamp);
  if(y===2023&&p===2&&q===6)embed076(parent,{...supplied,seconds:292,stamp:'4:52'},'Q6 additional chapter · 4:52');
