@@ -108,6 +108,7 @@ videoReview076=function(parent,y,p,q){
   embed076(parent,chosen,'Play Q'+q+' inside Fresh · '+chosen.stamp);
   if(y===2023&&p===2&&q===6&&published)embed076(parent,{...published,seconds:292,stamp:'4:52'},'Q6 additional chapter · 4:52');
   const old=video071.find(v=>v.year===y&&v.paper===p&&v.q===q);
+  if(supplied&&direct){const d=add(parent,'details');add(d,'summary','Alternative publisher chapter');embed076(d,direct,'Play alternative · '+direct.stamp);}
   if(old){const d=add(parent,'details');add(d,'summary','Alternative publisher walkthrough');embed076(d,old,'Play alternative · '+old.stamp);}
  }
  if(list){
