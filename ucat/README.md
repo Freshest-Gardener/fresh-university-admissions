@@ -1,3 +1,9 @@
+# Fresh UCAT v0.8.4 — Native exam studio
+
+Four independently authored five-item sectional mini-mocks (20 new question positions separate from 32 existing practice questions). Native timed/untimed test, navigation, flags, exact-match review and explanations. SJT is provisional; official partial credit, calculator, full-length simulation and scaled scores are not yet implemented. External official and third-party mock references and video intake are documented in `exam-studio/SOURCES.md`. No publisher question text imported. Existing notes and lectures retained.
+
+---
+
 # Fresh UCAT v0.8.3 — All four lecture collections
 
 QR playlist now correctly assigned, and all four collections credit Joyel George, as identified by the maintainer. The former general collection keeps its internal ID to preserve personal notes. Two individual DM videos are indexed with six chapter bookmarks from their public YouTube descriptions: [text questions](https://www.youtube.com/watch?v=7YGTOF1SS3U) and [data questions](https://www.youtube.com/watch?v=VXL9VW_K3lU). No claim is made that these two videos are verified members of the supplied playlist. The full playlist titles and transcripts were inaccessible to the research tool. Players, chapter controls, original study notes, personal notes and practice operate within the Fresh interface. Internet access and publisher embedding permissions are required. No full transcript copied. 21 existing notes and 32 practice questions retained. SJT provisional. See [question source intake](question-bank/SOURCE-INTAKE.md).
