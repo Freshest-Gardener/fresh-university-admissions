@@ -1,3 +1,9 @@
+# Fresh UCAT v0.8.8 — Logic and data library
+
+180 added practice screens: 100 logic (35 formal, 35 necessary/sufficient, 30 argument flaws) and 80 data/statistics (25 table questions, 25 statistics/probability, 30 data fallacies). Bank total 326, plus 20 mock items and 21 notes/checks. 19 advanced statistics items are clearly marked extension. Original data tables retained as fictional scenarios; repaired answer options and shuffled positions; AI closing text removed. Audit: `question-bank/INTAKE-LOGIC-DATA-02.md`. Native topic library, practice and review. Not official or calibrated; SJT provisional.
+
+---
+
 # Fresh UCAT v0.8.7 — Decision Making expansion
 
 84 new native practice screens (100 response tasks): four five-statement syllogisms plus 20 each in logical deduction, scheduling, allocation and arguments. Total 146 practice screens plus 20 mock items and 21 lesson checks. Separate searchable topic cards, including existing data interpretation. Audit: `question-bank/INTAKE-DM-01.md`. Not official or calibrated. SJT provisional.
