@@ -1,3 +1,9 @@
+# Fresh UCAT v0.8.6 — Native topic library
+
+The 30 independently written numeracy items corresponding to supplied skills 51–80 were already present in v0.8.5. This release exposes them through dedicated topic cards for ratios, numerical reasoning, sets/Venn/two-way tables and probability/combinatorics. Other existing skills are also grouped. Each group supports timed and untimed native practice and local attempt counts; topic sessions are not labelled as mocks. No additional questions or copied source wording in this release. Total: 62 practice items, 20 separate mock items and 21 checks. Source audit: `question-bank/INTAKE-051-080.md`.
+
+---
+
 # Fresh UCAT v0.8.5 — Numeracy expansion
 
 30 independently written practice questions covering the supplied 51–80 skill categories: 10 QR and 20 DM. The supplied source wording was not imported because provenance is unknown. See `question-bank/INTAKE-051-080.md` for the mathematical audit and original-source answer calculations. The question bank now has 62 items, separate from 20 mini-mock items and 21 note checks. Existing IDs, lectures, notes and mocks retained. New DM single-choice items have four options; QR items have five. Difficulty labels are editorial, not empirically calibrated.
