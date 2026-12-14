@@ -1,3 +1,11 @@
+# Fresh UCAT v0.8.1 — Study notes and lectures
+
+20 independently authored study notes, five per section, each with a technique, worked example, common trap, and interactive knowledge check. Search and filter by section; completion stored locally. Related practice uses the existing 32-question bank (separate from the 20 checks). The supplied YouTube playlist is embedded on demand with the original video ID and playlist ID; no videos are downloaded or rehosted. Playlist contents, creator, timestamps and playback are not verified. Some lectures may use historical UCAT formats.
+
+Medify [Common question types](https://app.medify.co/ucat/study-notes/articles/50-common-question) is a design reference; only public navigation was accessible, not the full article. Notes are original and not a rewrite of Medify. Official [question tutorials](https://www.ucat.ac.uk/prepare/question-tutorials/) and [test format](https://www.ucat.ac.uk/about-ucat/test-format-and-scoring/) define the broad learning context. SJT content is provisional pending professional review. No endorsement implied.
+
+---
+
 # Fresh UCAT v0.8 — pilot
 
 32 original questions (8 per section), with shared passages/tables, two five-statement DM items, worked explanations, question-type and difficulty filters, timed/untimed practice, flags, navigation and local attempt tracking. No official or commercial questions reproduced. SJT is provisional pending qualified review. Exact-match feedback only; no official partial credit or score conversion yet.
