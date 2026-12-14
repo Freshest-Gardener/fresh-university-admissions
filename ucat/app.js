@@ -10,7 +10,7 @@ function read(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch
 function save(data){try{localStorage.setItem(KEY,JSON.stringify(data))}catch{}}
 function stop(){clearInterval(ticker);ticker=null}
 function select(parent,label,values){const l=add(parent,"label",label),s=add(l,"select");for(const [v,t] of values){const o=add(s,"option",t);o.value=v}return s}
-function home(){stop();session=null;root.replaceChildren();add(root,"div","UCAT workspace · v0.8.6","eyebrow");add(root,"h1","Train for the UCAT.");add(root,"p","Build speed, accuracy and reasoning across all four sections. Learn with original notes and lectures, then practise. This is an early release, not a full mock or validated score predictor.","muted");
+function home(){stop();session=null;root.replaceChildren();add(root,"div","UCAT workspace · v0.8.7","eyebrow");add(root,"h1","Train for the UCAT.");add(root,"p","Build speed, accuracy and reasoning across all four sections. Learn with original notes and lectures, then practise. This is an early release, not a full mock or validated score predictor.","muted");
 const learning=add(root,"section",undefined,"card");add(learning,"h2","Learn before practice");add(learning,"p",LESSONS.length+" original study notes · interactive checks · section-based lecture collections");const learnButtons=add(learning,"div",undefined,"row");button(learnButtons,"Study notes",()=>showNotes(),"primary");button(learnButtons,"Video lectures",()=>showLectures());button(learnButtons,"Exam studio",showMockStudio,"primary");button(learnButtons,"Topic question bank",()=>showTopicBank(),"primary");const history=read(),done=BANK.filter(q=>history[q.id]).length;add(root,"p",BANK.length+" original questions · "+done+" attempted on this browser · 2026 format");
 const grid=add(root,"div",undefined,"grid");for(const [key,s] of Object.entries(SPEC)){const c=add(grid,"section",undefined,"card");add(c,"div",key,"eyebrow");add(c,"h2",s.name);add(c,"p",s.count+" exam questions · "+s.minutes+" min","muted");add(c,"p",BANK.filter(q=>q.section===key).length+" practice questions");button(c,"Open "+key+" workspace",()=>showSection(key),"primary");button(c,"Practise "+key,()=>start(key,"all","all",false))}
 const panel=add(root,"section",undefined,"card");add(panel,"h2","Build a practice set");const controls=add(panel,"div",undefined,"controls");
@@ -57,8 +57,12 @@ const TOPIC_GROUPS=[
 {key:"numerical",section:"QR",title:"Numerical reasoning",desc:"Percentages, rates, averages and multistep calculations",matches:q=>q.topic!=="Ratios"},
 {key:"sets",section:"DM",title:"Sets, Venn diagrams & two-way tables",desc:"Overlaps, inclusion–exclusion and table interpretation",matches:q=>q.topic==="Venn diagrams"||q.id==="DM-N66"},
 {key:"probability",section:"DM",title:"Probability & combinatorics",desc:"Conditional probability, counting and independent events",matches:q=>q.topic==="Probability"},
-{key:"logic",section:"DM",title:"Logical deduction & constraint puzzles",desc:"Syllogisms and ordering",matches:q=>["Syllogisms","Logical puzzles"].includes(q.topic)},
-{key:"arguments",section:"DM",title:"Arguments & interpreting information",desc:"Evaluate claims and evidence",matches:q=>["Argument evaluation","Interpreting information"].includes(q.topic)&&q.id!=="DM-N66"},
+{key:"syllogisms",section:"DM",title:"Syllogisms",desc:"Five conclusions per stimulus",matches:q=>q.topic==="Syllogisms"},
+{key:"logic",section:"DM",title:"Logical deduction",desc:"Rules, truth patterns and implications",matches:q=>["Logical deduction","Logical puzzles"].includes(q.topic)},
+{key:"ordering",section:"DM",title:"Scheduling & ordering",desc:"Sequences, seating and rotas",matches:q=>q.topic==="Scheduling & ordering"},
+{key:"allocation",section:"DM",title:"Constraint & allocation puzzles",desc:"Groups, budgets and resources",matches:q=>q.topic==="Constraint & allocation puzzles"},
+{key:"arguments",section:"DM",title:"Evaluating arguments",desc:"Relevance, evidence and reasoning",matches:q=>q.topic==="Argument evaluation"},
+{key:"information",section:"DM",title:"Data interpretation & interpreting information",desc:"Guaranteed conclusions and data",matches:q=>q.topic==="Interpreting information"&&q.id!=="DM-N66"},
 {key:"verbal",section:"VR",title:"Verbal reasoning",desc:"Passages, inference and evidence",matches:()=>true},
 {key:"sjt",section:"SJT",title:"Situational judgement",desc:"Professionalism, ethics and judgement",matches:()=>true}
 ];

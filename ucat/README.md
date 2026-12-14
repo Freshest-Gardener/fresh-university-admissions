@@ -1,3 +1,9 @@
+# Fresh UCAT v0.8.7 — Decision Making expansion
+
+84 new native practice screens (100 response tasks): four five-statement syllogisms plus 20 each in logical deduction, scheduling, allocation and arguments. Total 146 practice screens plus 20 mock items and 21 lesson checks. Separate searchable topic cards, including existing data interpretation. Audit: `question-bank/INTAKE-DM-01.md`. Not official or calibrated. SJT provisional.
+
+---
+
 # Fresh UCAT v0.8.6 — Native topic library
 
 The 30 independently written numeracy items corresponding to supplied skills 51–80 were already present in v0.8.5. This release exposes them through dedicated topic cards for ratios, numerical reasoning, sets/Venn/two-way tables and probability/combinatorics. Other existing skills are also grouped. Each group supports timed and untimed native practice and local attempt counts; topic sessions are not labelled as mocks. No additional questions or copied source wording in this release. Total: 62 practice items, 20 separate mock items and 21 checks. Source audit: `question-bank/INTAKE-051-080.md`.
