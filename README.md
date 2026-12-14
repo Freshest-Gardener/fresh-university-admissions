@@ -1,3 +1,12 @@
+# Fresh Admissions v0.7.9.4 — Complete historical video index
+
+- All 320 question positions across the 16 historical TMUA papers (2016–2023) now have a supplied chapter or individual walkthrough reference. The 2018 Paper 2 R2Drew2 chapters complete the index. Mapping tests passed; live playback and deployment are not independently verified.
+- Acknowledgements in Video Solutions credit [R2Drew2](https://www.youtube.com/@rtwodrew2), and link to [TMUA.co.uk](https://tmua.co.uk/) as a separate resource featured in his videos. No endorsement or ownership of the site is implied.
+- MAT removed from the active admissions workspace; TMUA, UCAT and STEP remain. Historical source bundles remain for version history. Old MAT routes return to the admissions home page.
+- The active entry point is `index.html`, loading `fresh-app-v078.js?v=0794` and `tmua-timestamps.js?v=0794`. No manual upload or new repository required for the existing Pages deployment.
+
+---
+
 # Fresh Admissions v0.7.6 — R2Drew2 video upgrade
 
 - Adds R2Drew2 full-paper video references for all 16 published historical papers (2016–2023, Paper 1 and Paper 2), plus two community mock videos and the TMUA playlist.
