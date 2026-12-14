@@ -1,3 +1,9 @@
+# Fresh UCAT v0.8.5 — Numeracy expansion
+
+30 independently written practice questions covering the supplied 51–80 skill categories: 10 QR and 20 DM. The supplied source wording was not imported because provenance is unknown. See `question-bank/INTAKE-051-080.md` for the mathematical audit and original-source answer calculations. The question bank now has 62 items, separate from 20 mini-mock items and 21 note checks. Existing IDs, lectures, notes and mocks retained. New DM single-choice items have four options; QR items have five. Difficulty labels are editorial, not empirically calibrated.
+
+---
+
 # Fresh UCAT v0.8.4 — Native exam studio
 
 Four independently authored five-item sectional mini-mocks (20 new question positions separate from 32 existing practice questions). Native timed/untimed test, navigation, flags, exact-match review and explanations. SJT is provisional; official partial credit, calculator, full-length simulation and scaled scores are not yet implemented. External official and third-party mock references and video intake are documented in `exam-studio/SOURCES.md`. No publisher question text imported. Existing notes and lectures retained.
