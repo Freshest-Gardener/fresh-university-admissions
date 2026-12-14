@@ -1,3 +1,11 @@
+# Fresh UCAT v0.9.2 — Native calculator and data interpretation
+
+Adds 39 QR questions and four DM five-statement questions (20 statements), total 811 practice screens. DM interpretation now 5 screens; QR interpretation 64. Native floating TI-108-style calculator in DM/QR practice, library retries and mini-mocks. Supports mouse, keyboard, Alt+C, sequential operations, memory and whole-entry clear. Original recreation, not Pearson software; exact display/edge-case parity not verified. Calculator closes when changing questions; mental arithmetic skills remain calculator-free. Existing bank and history retained.
+
+Edited missing options/keys Q3,6,7,14,20,25,27,29,31,34,35,39 and corrected Q21 duty explanation; clarified expected counts and fictional tariff/data. Four DM sets use five Yes/No statements, with Q40 scope, Q50 entry assumption and Q57 wording clarified. No AI footer.
+
+---
+
 # Fresh UCAT v0.9.1 — Skills Lab
 
 Ten native technique trainers. VR reading pace with recall, scanning and qualifiers; QR generated arithmetic, percentages, rounding and ratios; DM deduction and interactive ordering; SJT professional priorities (provisional). Immediate feedback, elapsed time and browser-local session history. Core/Stretch numeric drills. Four original reading passages and small fixed pools for qualitative skills. Not an adaptive course or official score prediction. Existing practice bank and storage keys preserved. Reference: https://www.ucat.ac.uk/prepare/question-tutorials/ .
