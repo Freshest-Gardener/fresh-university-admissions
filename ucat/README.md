@@ -1,3 +1,9 @@
+# Fresh UCAT v0.8.2 — Section workspaces and lectures
+
+Dedicated VR, DM, QR and SJT workspaces with study notes, assigned lectures, timed practice and question bank links. 21 original study notes and self-checks, including a new DM interpreting-information lesson. 32 existing practice questions retained. The three newly supplied playlists are assigned to VR, DM interpreting information, and SJT. The earlier playlist remains under Additional until its section is confirmed; QR has no confirmed playlist. Each collection has related independently written topic notes where available and a locally saved personal note field. No transcript was retrieved or reproduced; original captions are available via YouTube when the publisher provides them. Individual lecture titles, creator, captions and playback remain unverified. No implication of endorsement. SJT content remains provisional.
+
+---
+
 # Fresh UCAT v0.8.1 — Study notes and lectures
 
 20 independently authored study notes, five per section, each with a technique, worked example, common trap, and interactive knowledge check. Search and filter by section; completion stored locally. Related practice uses the existing 32-question bank (separate from the 20 checks). The supplied YouTube playlist is embedded on demand with the original video ID and playlist ID; no videos are downloaded or rehosted. Playlist contents, creator, timestamps and playback are not verified. Some lectures may use historical UCAT formats.

@@ -1,4 +1,4 @@
-/* Original Fresh teaching material; not a reproduction of commercial notes. */
+/* Original Fresh teaching material; not lecture transcripts or commercial notes. */
 window.FRESH_UCAT_LESSONS=[
   {
     "id": "VR01",
@@ -178,6 +178,25 @@ window.FRESH_UCAT_LESSONS=[
     "answer": 1,
     "why": "The evidence connects the proposal to its intended outcome.",
     "topic": "Argument evaluation"
+  },
+  {
+    "id": "DM06",
+    "section": "DM",
+    "title": "Interpreting information: guaranteed conclusions",
+    "concept": "A conclusion is guaranteed only if it holds for every arrangement consistent with the data. Separate known counts, possible values and missing information.",
+    "method": "Identify the population and the exact subgroup measured. Represent unknown counts as variables or intervals. Construct an extreme admissible case to test each proposed conclusion. Reject any statement that fails in even one admissible case.",
+    "example": "A survey of 90 people finds that 54 use a train. Of the train users, 30 also cycle. The other 36 people were not asked about cycling. The total number of cyclists can be any integer from 30 to 66, inclusive. At least 30 cycle, but exactly 30 is not guaranteed.",
+    "trap": "Do not treat an unmeasured subgroup as zero. A count in a subgroup is not automatically the count in the whole population.",
+    "question": "Of 100 people, 65 read online news. Of those 65, 25 also read print news. No data on print reading among the other 35 people were collected. What is the greatest possible number of print readers?",
+    "options": [
+      "25",
+      "35",
+      "60",
+      "65"
+    ],
+    "answer": 2,
+    "why": "The 25 known print readers and all 35 unmeasured people could read print news, giving 60.",
+    "topic": "Interpreting information"
   },
   {
     "id": "QR01",
