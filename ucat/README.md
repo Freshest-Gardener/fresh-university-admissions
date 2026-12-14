@@ -1,3 +1,9 @@
+# Fresh UCAT v0.9.1 — Skills Lab
+
+Ten native technique trainers. VR reading pace with recall, scanning and qualifiers; QR generated arithmetic, percentages, rounding and ratios; DM deduction and interactive ordering; SJT professional priorities (provisional). Immediate feedback, elapsed time and browser-local session history. Core/Stretch numeric drills. Four original reading passages and small fixed pools for qualitative skills. Not an adaptive course or official score prediction. Existing practice bank and storage keys preserved. Reference: https://www.ucat.ac.uk/prepare/question-tutorials/ .
+
+---
+
 # Fresh UCAT v0.9.0 — consolidated practice release
 
 442 added screens, 768 total practice screens, 20 existing mini-mock items and 21 notes/checks. New Digital Library, bookmarks, mistake history, reflections, retries and five visual chart sets. Previous progress retained. All draft clinical content and SJT require review; no official scaled scores or official paper text. Missing 30 viewpoint and 4 SJT questions are not included. See `question-bank/INTAKE-090.md`.
