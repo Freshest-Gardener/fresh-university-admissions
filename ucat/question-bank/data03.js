@@ -509,16 +509,16 @@ window.FRESH_UCAT_BANK.push(...[
         ]
       ]
     },
-    "prompt": "What is the overall average speed of the train for the entire journey, including stops?",
+    "prompt": "What is the overall average speed of the train for the entire journey, including stops (to one decimal place)?",
     "options": [
       "88.4 km/h",
-      "91.0 km/h",
+      "90.9 km/h",
       "93.6 km/h",
       "96.0 km/h",
       "98.2 km/h"
     ],
     "answer": 1,
-    "explanation": "Time = 5+5+5+50/60 hours; 1,440 ÷ (15+50/60) ≈ 90.95 km/h.",
+    "explanation": "Time = 5 + 5 + 5 + 50/60 hours. Average speed = 1,440 ÷ (15 + 50/60) = 90.947… km/h, or 90.9 km/h to one decimal place.",
     "difficulty": "Stretch",
     "source": "Edited maintainer-supplied fictional dataset"
   },
