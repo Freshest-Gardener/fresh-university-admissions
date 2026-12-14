@@ -1,3 +1,9 @@
+# Fresh UCAT v0.8.3 — All four lecture collections
+
+QR playlist now correctly assigned, and all four collections credit Joyel George, as identified by the maintainer. The former general collection keeps its internal ID to preserve personal notes. Two individual DM videos are indexed with six chapter bookmarks from their public YouTube descriptions: [text questions](https://www.youtube.com/watch?v=7YGTOF1SS3U) and [data questions](https://www.youtube.com/watch?v=VXL9VW_K3lU). No claim is made that these two videos are verified members of the supplied playlist. The full playlist titles and transcripts were inaccessible to the research tool. Players, chapter controls, original study notes, personal notes and practice operate within the Fresh interface. Internet access and publisher embedding permissions are required. No full transcript copied. 21 existing notes and 32 practice questions retained. SJT provisional. See [question source intake](question-bank/SOURCE-INTAKE.md).
+
+---
+
 # Fresh UCAT v0.8.2 — Section workspaces and lectures
 
 Dedicated VR, DM, QR and SJT workspaces with study notes, assigned lectures, timed practice and question bank links. 21 original study notes and self-checks, including a new DM interpreting-information lesson. 32 existing practice questions retained. The three newly supplied playlists are assigned to VR, DM interpreting information, and SJT. The earlier playlist remains under Additional until its section is confirmed; QR has no confirmed playlist. Each collection has related independently written topic notes where available and a locally saved personal note field. No transcript was retrieved or reproduced; original captions are available via YouTube when the publisher provides them. Individual lecture titles, creator, captions and playback remain unverified. No implication of endorsement. SJT content remains provisional.
