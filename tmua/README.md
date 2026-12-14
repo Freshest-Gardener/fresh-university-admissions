@@ -1,16 +1,16 @@
-# Fresh TMUA — development workspace
+# Fresh TMUA — v0.7.9.4
 
-Reserved directory for organising the existing TMUA course in a future release, alongside `ucat/`.
+The active course and all existing source files are organised here. Open `index.html` (or the repository root, which redirects here). The active runtime is `fresh-app-v078.js`, the stylesheet is `assets/fresh-style-v078.css`, and the chapter overlay is `video-solutions/tmua-timestamps.js`. The runtime bundle and chapter overlay were moved without content changes; only HTML asset paths and root forwarding pages were changed.
 
-The live TMUA v0.7.9.4 implementation remains in the repository root (`index.html`, `fresh-app-v078.js`, `fresh-style-v078.css`, `tmua-timestamps.js`). No existing files have been moved, copied, or removed. This scaffold does not change live routes or local progress.
+- `course/`: original lesson and advanced source modules, including `course.js` and `advanced.js`.
+- `question-bank/`: original question bank and library/search source modules.
+- `exam-studio/`: historical archive and mock source modules.
+- `video-solutions/`: timestamp overlay and video metadata.
+- `assets/`: stylesheets.
+- `runtime-source/`: shared shell and application source modules.
+- `legacy/`: older versioned bundle and stylesheet.
+- `analytics/`: reserved for future extraction of analytics from the current bundle.
+- `video-check.html`: playback diagnostics.
+- `RELEASE-NOTES.md`: preserved historical documentation; old paths in those notes describe earlier releases.
 
-## Planned organisation
-
-- `course/`: interactive lessons, logic and proof.
-- `question-bank/`: original practice questions and worked solutions.
-- `exam-studio/`: native mocks and historical answer workspaces.
-- `video-solutions/`: historical video index and acknowledgements.
-- `assets/`: TMUA-specific styles and visual assets.
-- `analytics/`: performance tracking, adaptive practice and mistake notebook.
-
-Before migrating the live implementation, verify routes, embedded playback, question IDs, and compatibility with existing browser storage.
+The separate source modules are retained for maintenance; they are not loaded individually by the active HTML. Do not assume concatenating them reproduces the latest runtime. UCAT and STEP starter content remains in the shared runtime until separate implementations are ready. No question IDs or localStorage keys were changed. GitHub Pages deployment and actual browser playback still require verification.
