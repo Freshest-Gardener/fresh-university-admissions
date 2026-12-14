@@ -1,3 +1,9 @@
+# Fresh UCAT v0.9.0 — consolidated practice release
+
+442 added screens, 768 total practice screens, 20 existing mini-mock items and 21 notes/checks. New Digital Library, bookmarks, mistake history, reflections, retries and five visual chart sets. Previous progress retained. All draft clinical content and SJT require review; no official scaled scores or official paper text. Missing 30 viewpoint and 4 SJT questions are not included. See `question-bank/INTAKE-090.md`.
+
+---
+
 # Fresh UCAT v0.8.8 — Logic and data library
 
 180 added practice screens: 100 logic (35 formal, 35 necessary/sufficient, 30 argument flaws) and 80 data/statistics (25 table questions, 25 statistics/probability, 30 data fallacies). Bank total 326, plus 20 mock items and 21 notes/checks. 19 advanced statistics items are clearly marked extension. Original data tables retained as fictional scenarios; repaired answer options and shuffled positions; AI closing text removed. Audit: `question-bank/INTAKE-LOGIC-DATA-02.md`. Native topic library, practice and review. Not official or calibrated; SJT provisional.
