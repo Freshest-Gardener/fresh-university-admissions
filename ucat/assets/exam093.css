@@ -1,0 +1,46 @@
+/* Independent Fresh exam mode, based on supplied interaction references. */
+.fx-exam{position:fixed;inset:0;z-index:900;background:#fff;color:#171717;display:flex;flex-direction:column;font:16px Arial,Helvetica,sans-serif;overflow:hidden;text-align:left}
+.fx-exam *{box-sizing:border-box}
+.fx-exam h1,.fx-exam h2,.fx-exam h3,.fx-exam p{color:inherit;line-height:1.4;margin:0 0 16px}
+.fx-exam .fx-top,.fx-exam .fx-toolbar,.fx-exam .fx-footer{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#086b9b;color:#fff;flex-shrink:0}
+.fx-exam .fx-top{justify-content:space-between;font-size:20px;min-height:48px}
+.fx-exam .fx-toolbar{background:#4274b2;flex-wrap:wrap;padding:4px 12px}
+.fx-exam .fx-spacer{flex:1}
+.fx-exam button,.fx-exam select{font:inherit;cursor:pointer}
+.fx-exam .fx-top button,.fx-exam .fx-toolbar button,.fx-exam .fx-footer button,.fx-exam .fx-toolbar select{background:transparent;border:1px solid #fff;color:#fff;border-radius:0;padding:7px 12px;box-shadow:none}
+.fx-exam .fx-toolbar select option{color:#111;background:#fff}
+.fx-exam button:disabled{opacity:.45;cursor:default}
+.fx-exam button:focus-visible,.fx-exam input:focus-visible,.fx-exam select:focus-visible{outline:3px solid #ebac00;outline-offset:2px}
+.fx-exam .fx-body{flex:1;min-height:0;overflow:auto;padding:22px}
+.fx-exam .fx-split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);flex:1;min-height:0}
+.fx-exam .fx-split>div{overflow:auto;padding:22px;min-width:0}
+.fx-exam .fx-split>div+div{border-left:5px solid #086b9b}
+.fx-exam .fx-stimulus{white-space:pre-wrap}
+.fx-exam .fx-option{display:flex;align-items:flex-start;gap:16px;padding:14px 10px;cursor:pointer;line-height:1.4}
+.fx-exam .fx-option input{flex-shrink:0;width:17px;height:17px;margin-top:2px}
+.fx-exam .fx-letter{min-width:26px}
+.fx-exam .fx-table{overflow:auto;margin:12px 0 20px}
+.fx-exam table{border-collapse:collapse;width:auto;max-width:100%;color:inherit;background:transparent}
+.fx-exam th,.fx-exam td{border:1px solid currentColor;padding:8px 12px;text-align:center;color:inherit;background:transparent}
+.fx-exam .fx-statement{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:14px;align-items:stretch;margin:12px 0;max-width:850px}
+.fx-exam .fx-statement>span,.fx-exam .fx-drop{border:1px solid currentColor;padding:15px;display:flex;align-items:center;justify-content:center;text-align:center}
+.fx-exam .fx-drop{background:#d6d2d2;color:#111;border-radius:0}
+.fx-exam .fx-palette{display:flex;gap:8px;margin:16px 0}
+.fx-exam .fx-palette button,.fx-exam .fx-modal button,.fx-exam .fx-nav button{border:1px solid #777;color:inherit;background:transparent;border-radius:0;padding:8px 12px}
+.fx-exam .fx-palette button[aria-pressed=true]{outline:3px solid #086b9b}
+.fx-exam .fx-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(65px,1fr));gap:8px;margin:16px 0}
+.fx-exam .fx-nav button.answered{border-bottom:5px solid #26925d}
+.fx-exam .fx-nav button.flagged{border-top:5px solid #ce7b11}
+.fx-exam .fx-nav button.current{outline:2px solid #086b9b}
+.fx-exam .fx-footer{justify-content:flex-end;min-height:50px}
+.fx-exam .fx-shade{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0005;z-index:10;padding:18px}
+.fx-exam .fx-modal{background:#fff;color:#111;width:min(780px,100%);max-height:85vh;overflow:auto;padding:20px;border-top:8px solid #086b9b;box-shadow:0 10px 45px #0004}
+.fx-exam .fx-modal h2{font-size:20px}
+.fx-exam .fx-modal .fx-actions{display:flex;gap:8px;flex-wrap:wrap}
+.fx-exam .fx-answer{border-left:4px solid #086b9b;padding:12px;background:#eaf4ff;color:#111}
+.fx-exam[data-scheme=contrast]{background:#111;color:#fff}
+.fx-exam[data-scheme=cream]{background:#fff6db;color:#111}
+.fx-exam .fresh-calc-window{z-index:30}
+.fx-exam .fx-chart{max-width:650px;margin:0 0 20px}
+.fx-exam .fx-chart svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.fx-exam .fx-split{display:block;overflow:auto}.fx-exam .fx-split>div{overflow:visible;padding:16px}.fx-exam .fx-split>div+div{border-left:0;border-top:4px solid #086b9b}.fx-exam .fx-top{font-size:16px}.fx-exam .fx-toolbar button,.fx-exam .fx-footer button{font-size:13px;padding:6px}.fx-exam .fx-body{padding:16px}.fx-exam .fx-statement{grid-template-columns:minmax(0,1fr) 80px}}
