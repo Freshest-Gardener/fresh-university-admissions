@@ -128,3 +128,14 @@ q(118,"£4200 is shared among P,Q,R. P=2/5 of Q+R; Q=3/7 of P+R. What is R?","£
 q(119,"36 L of syrup and water has ratio 5:1. How much water is added to reach 1:5?","144 L","120 L|132 L|156 L|168 L","Syrup 30 L; desired water 150 L; current 6 L.");
 q(120,"Cars:motorcycles=8:3; motorcycles:bicycles=6:5. There are 15 bicycles. Total wheels, assuming four per car and two per other vehicle?",258,"222|238|254|270","18 motorcycles, 48 cars, 15 bicycles; 192+36+30=258.");
 })();
+
+/* Two independent draft SJT items demonstrate the paired response format. */
+(()=>{
+function pair(id,stimulus,actions,most,least,explanation){
+ const options=[];let answer=-1;
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!==j){if(i===most&&j===least)answer=options.length;options.push("Most: "+actions[i]+" | Least: "+actions[j])}
+ window.FRESH_UCAT_BANK.push({id,section:"SJT",topic:"Professional judgement",stimulus,prompt:"Select the most appropriate and the least appropriate action.",actions,options,answer,explanation,difficulty:"Stretch",source:"Fresh original paired-response demonstration",reviewStatus:"Draft — professional review pending"})
+}
+pair("U093-SJT01","At a fictional training workshop, a student realises that their group's shared presentation includes an error shortly before it is due. They have time to contact the group.",["Tell the group promptly, check the evidence together and correct the slide.","Correct the slide independently and tell the group afterwards.","Leave the error in place and blame another group member if it is noticed."],0,2,"Prompt and collaborative correction demonstrates integrity; knowingly leaving an error and shifting blame is inappropriate.");
+pair("U093-SJT02","A student is given an unfamiliar non-clinical task during a placement. The supervisor is available, and the task can wait briefly.",["Guess how the task should be completed without asking.","Explain the uncertainty and ask the supervisor for guidance.","Read the written instructions first, then clarify anything uncertain."],1,0,"Being open about uncertainty and seeking supervision is appropriate. Guessing creates avoidable risk. The written instructions are also useful; the preferred answer prioritises the available supervisor.");
+})();
