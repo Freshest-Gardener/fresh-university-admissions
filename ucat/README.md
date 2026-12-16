@@ -1,3 +1,17 @@
+# Fresh UCAT v0.9.3 — Exam interface and question bank expansion
+
+**Current release: 933 practice questions, plus 20 separate mini-mock items.**
+
+- New exam-style interface based on supplied design references, including instructions, start confirmation, split-screen passages, flags, navigator, review and colour schemes.
+- Native floating calculator in DM and QR, with keyboard input and memory; five-statement DM answers and paired SJT responses.
+- 120 adapted questions: 40 sets/Venn diagrams, 40 numerical reasoning and 40 ratios/proportions, plus two original draft SJT items.
+- Section-length timed practice for all four sections; existing study notes, lectures, question library and mistake history retained.
+- Simulated interaction checks passed; real-browser testing, official-style scoring and professional SJT review remain outstanding.
+
+[Full v0.9.3 release notes, corrections and test results](RELEASE-0.9.3.md) · [Open Fresh UCAT](https://freshest-gardener.github.io/fresh-university-admissions/ucat/)
+
+---
+
 # Fresh UCAT v0.9.2 — Native calculator and data interpretation
 
 Adds 39 QR questions and four DM five-statement questions (20 statements), total 811 practice screens. DM interpretation now 5 screens; QR interpretation 64. Native floating TI-108-style calculator in DM/QR practice, library retries and mini-mocks. Supports mouse, keyboard, Alt+C, sequential operations, memory and whole-entry clear. Original recreation, not Pearson software; exact display/edge-case parity not verified. Calculator closes when changing questions; mental arithmetic skills remain calculator-free. Existing bank and history retained.
