@@ -1,0 +1,10 @@
+# Fresh UCAT 0.9.5
+
+- Workspace: persistent navigation, compact subject dashboard, organised learning and progress links, responsive mobile navigation.
+- Mock tests: full four-section simulation; independent section clocks and timed instruction periods, save/resume, flags, navigator and post-test review. Section tests repeat the corresponding form in the full test; untimed content is distinct. Full test = 184 questions, 111 minutes of questions plus up to 6m30s instructions.
+- Inventory: 1,136 untimed (VR 328, DM 363, QR 258, SJT 187), 11 available sectional tests (3 VR, 3 DM, 4 QR, 1 SJT), 69 notes. The new SJT content is 69 exam-only items and 70 untimed items in 28 distinct scenarios adapted from the submitted 250 questions. The previous unreviewed SJT form is not active. New SJT ratings are educational, provisional and not calibrated to UCAT bands or clinical/legal guidance. Original user submissions not selected are withheld rather than added automatically.
+- Lessons: 20 corrected interactive advanced notes covering all four sections. Use the official [standard UCAT format](https://www.ucat.ac.uk/about-ucat/test-format-and-scoring/) and [timings](https://www.ucat.ac.uk/about-ucat/test-format-and-scoring/test-timings/). General professionalism principles reflect [GMC guidance](https://www.gmc-uk.org/professional-standards/good-medical-practice-2024), not authoritative ratings for individual scenarios.
+- Review: exact-match feedback only. No official scaled score, SJT band or partial-credit estimate. Results are stored locally in the student's browser, with the latest 30 mock attempts retained.
+- Development QA: run `node tools/test095.cjs` for inventory, isolation, full mock flow, resume, navigator, flags, section tests, review, time expiry and study/library navigation. This lightweight DOM test is not a substitute for cross-browser visual testing.
+
+The original five batches contain 250 submitted questions. The 139 added items are editorial adaptations and replacements, not a verbatim import. Retain original source material separately for qualified review; do not publish rejected specialist/ambiguous scenarios automatically.
