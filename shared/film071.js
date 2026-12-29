@@ -1,47 +1,79 @@
-/* Fresh v0.7.1 · finite, silent entrance films */
+/* Fresh v0.7.1 · finite entrance films with original soundtracks */
 (()=>{
- const med=location.pathname.includes('/ucat/'),name=med?'UCAT':'TMUA';
- const lessons=window.FreshFoundations;
- if(med&&lessons){
-   const open=lessons.open;
-   lessons.open=(which,force)=>force?open(which,true):false;
+ const script=document.currentScript;
+ const chooser=script?.hasAttribute('data-chooser');
+ const musicBase=new URL('soundtracks/',script?.src||location.href);
+ const tracks=new Map();
+ function soundtrack(med){
+   if(!tracks.has(med)){
+     const track=new Audio(new URL(med?'ucat-brass.mp3':'tmua-brass.mp3',musicBase).href);
+     track.preload='auto';track.volume=.85;tracks.set(med,track)
+   }
+   return tracks.get(med)
  }
- if(!med){
-   const home=()=>{if(location.hash==='#home')location.replace('../')};
-   window.addEventListener('hashchange',home);home();
-   document.addEventListener('click',e=>{if(e.target.closest('a[href="#home"]')){e.preventDefault();location.assign('../')}},true);
-   const header=document.querySelector('.main071 header');
-   if(header&&lessons){const b=document.createElement('button');b.className='fi-launch';b.textContent='Foundations mini-class';b.onclick=()=>lessons.open('tmua',true);header.append(b)}
-   if(location.hash&&location.hash!=='#TMUA')return;
- }
+ function openFilm(med,after){
+ const name=med?'UCAT':'TMUA';
+ if(document.getElementById('fresh-film'))return;
  const film=document.createElement('dialog');
  film.setAttribute('aria-label',name+' opening film');
- film.innerHTML='<canvas aria-hidden="true"></canvas><div class="film-title"><h1>'+name+'</h1><span class="film-phrase"></span><p></p></div><aside class="film-symbol" aria-hidden="true"></aside><button type="button">Skip</button>';
+ film.innerHTML='<canvas aria-hidden="true"></canvas><div class="film-title"><h1>'+name+'</h1><span class="film-phrase"></span><p></p></div><aside class="film-symbol" aria-hidden="true"></aside><span class="film-audio-hint" aria-live="polite" hidden>Tap the animation to enable sound</span><button type="button">Skip</button>';
  film.id='fresh-film';
  const style=document.createElement('style');
  style.textContent=`
  #fresh-film{position:fixed!important;inset:0!important;margin:0!important;max-width:none;max-height:none;width:100%;height:100%;padding:0;border:0;border-radius:0;background:#040915;overflow:hidden;color:white;box-sizing:border-box;overscroll-behavior:none}
  #fresh-film::backdrop{background:#040915}
- #fresh-film canvas{display:block;width:100%;height:100%;touch-action:none}
- #fresh-film .film-title{position:absolute;bottom:6%;left:6%;max-width:88%;pointer-events:none;text-shadow:0 3px 35px #030612}
+ #fresh-film canvas{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;touch-action:none}
+ #fresh-film .film-title{position:absolute;z-index:1;bottom:6%;left:6%;max-width:88%;pointer-events:none;text-shadow:0 3px 35px #030612}
  #fresh-film h1{color:#fff;font:600 clamp(54px,8vw,132px)/1 system-ui;letter-spacing:-.075em;margin:0}
  #fresh-film .film-phrase{display:block;color:#fff;font:400 clamp(20px,3vw,46px)/1.12 system-ui;letter-spacing:-.04em;margin:14px 0 0;max-width:24ch}
  #fresh-film p{font:500 clamp(11px,1.12vw,16px)/1.5 system-ui;color:#e4edff;letter-spacing:.12em;margin:9px 0 0;text-transform:uppercase}
- #fresh-film .film-symbol{position:absolute;top:max(28px,env(safe-area-inset-top));left:6%;max-width:68%;color:#d6e9ff;font:italic 400 clamp(14px,2.05vw,29px)/1.3 Georgia,serif;letter-spacing:.035em;pointer-events:none}
+ #fresh-film .film-symbol{position:absolute;z-index:1;top:max(28px,env(safe-area-inset-top));left:6%;max-width:68%;color:#d6e9ff;font:italic 400 clamp(14px,2.05vw,29px)/1.3 Georgia,serif;letter-spacing:.035em;pointer-events:none}
  @media(max-width:600px){#fresh-film .film-title{bottom:8%}#fresh-film .film-phrase{max-width:22ch}#fresh-film p{max-width:32ch}}
- #fresh-film button{position:absolute;top:max(24px,env(safe-area-inset-top));right:5%;font:600 15px system-ui;color:white;background:#08132880;border:1px solid #ffffff65;border-radius:50px;padding:12px 26px;cursor:pointer}
+ #fresh-film .film-audio-hint{position:absolute;z-index:1;right:5%;bottom:6%;font:400 12px/1.4 system-ui;color:#bdd1e6;text-align:right;max-width:32%;pointer-events:none;margin:0}
+ @media(max-width:600px){#fresh-film .film-audio-hint{bottom:2%;max-width:90%}}
+ #fresh-film button{position:absolute;z-index:2;top:max(24px,env(safe-area-inset-top));right:5%;font:600 15px system-ui;color:white;background:#08132880;border:1px solid #ffffff65;border-radius:50px;padding:12px 26px;cursor:pointer}
  #fresh-film button:hover,#fresh-film button:focus-visible{background:white;color:#071227}
  html:has(#fresh-film[open]){overflow:hidden}
  `;
  document.head.append(style);document.body.append(film);
  const cv=film.querySelector('canvas'),c=cv.getContext('2d'),label=film.querySelector('p'),phrase=film.querySelector('.film-phrase'),symbol=film.querySelector('.film-symbol');
- if(!c||!film.showModal){film.remove();style.remove();return}
+ if(!c||!film.showModal){film.remove();style.remove();after?.();return}
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let frame,done=false,w,h,r,g,start,dx=0,dy=0;
- const finish=()=>{if(done)return;done=true;cancelAnimationFrame(frame);clearTimeout(limit);window.removeEventListener('resize',size);film.close();film.remove();style.remove()};
+ const track=still?null:soundtrack(med),hint=film.querySelector('.film-audio-hint'),skip=film.querySelector('button');
+ if(track){track.hidden=true;track.setAttribute('aria-hidden','true');film.append(track)}
+ let playPending=false;
+ const stopMusic=()=>{if(!track)return;track.pause();try{track.currentTime=0}catch{}};
+ const playMusic=()=>{
+   if(!track||done||playPending||!track.paused)return;
+   playPending=true;
+   // A chooser click invokes this synchronously inside the original user gesture.
+   // On direct URLs, a rejected autoplay request can be retried by tapping the canvas.
+   Promise.resolve(track.play()).then(()=>{
+     playPending=false;
+     if(done){stopMusic();return}
+     hint.hidden=true;
+     const elapsed=start===undefined?0:(performance.now()-start)/1000;
+     if(elapsed>.45&&elapsed<23.9&&Math.abs(track.currentTime-elapsed)>.35){
+       try{track.currentTime=elapsed}catch{}
+     }
+   }).catch(err=>{
+     playPending=false;
+     if(!done&&err?.name==='NotAllowedError')hint.hidden=false;
+   });
+ };
+ const leave=()=>finish(false);
+ const finish=(navigate=true)=>{
+   if(done)return;done=true;stopMusic();cancelAnimationFrame(frame);clearTimeout(limit);
+   window.removeEventListener('resize',size);window.removeEventListener('pagehide',leave);
+   film.close();film.remove();style.remove();
+   if(navigate!==false)after?.()
+ };
  const limit=setTimeout(finish,still?3000:24500);
- film.querySelector('button').onclick=finish;film.oncancel=finish;
- film.showModal();
+ skip.onclick=()=>finish();film.oncancel=e=>{e.preventDefault();finish()};
+ cv.addEventListener('click',()=>{if(!hint.hidden)playMusic()});
+ window.addEventListener('pagehide',leave,{once:true});
+ film.showModal();playMusic();
  const {sin,cos,PI,exp,pow}=Math,T=2*PI;
  const palette=med?['#53ffe0','#7fc5ff','#ffc491']:['#c19aff','#77deff','#ffd599'];
  const names=med?['Neural pathways','The iris','The rhythm of a heartbeat','Red blood cells','The double helix','The bronchial tree']:['A torus knot','A tesseract','Waves in superposition','A cardioid','The golden angle','A ruled hyperboloid'];
@@ -269,4 +301,40 @@
  function tick(now){if(done)return;start??=now;const t=(now-start)/1000;if(t>=24)return finish();paint(t);frame=requestAnimationFrame(tick)}
  cv.onpointermove=e=>{if(!still){dx=e.clientX/w-.5;dy=e.clientY/h-.5}};
  window.addEventListener('resize',size);size();if(!still)frame=requestAnimationFrame(tick);
+ }
+ if(chooser){
+   // Load both compact audio files while the chooser is displayed.
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){soundtrack(false);soundtrack(true)}
+   document.addEventListener('click',e=>{
+     const link=e.target.closest('a[data-fresh-film]');
+     if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+     e.preventDefault();
+     const target=new URL(link.href);
+     openFilm(link.dataset.freshFilm==='ucat',()=>{
+       target.searchParams.set('fresh-film','played');location.assign(target.href)
+     })
+   });
+   return;
+ }
+ const med=location.pathname.includes('/ucat/'),name=med?'UCAT':'TMUA';
+ const lessons=window.FreshFoundations;
+ if(med&&lessons){
+   const open=lessons.open;
+   lessons.open=(which,force)=>force?open(which,true):false;
+ }
+ if(!med){
+   const home=()=>{if(location.hash==='#home')location.replace('../')};
+   window.addEventListener('hashchange',home);home();
+   document.addEventListener('click',e=>{if(e.target.closest('a[href="#home"]')){e.preventDefault();location.assign('../')}},true);
+   const header=document.querySelector('.main071 header');
+   if(header&&lessons){const b=document.createElement('button');b.className='fi-launch';b.textContent='Foundations mini-class';b.onclick=()=>lessons.open('tmua',true);header.append(b)}
+   if(location.hash&&location.hash!=='#TMUA')return;
+ }
+ // Remove the one-time navigation marker so Refresh or a new direct visit still plays the intro.
+ const url=new URL(location.href);
+ if(url.searchParams.get('fresh-film')==='played'){
+   url.searchParams.delete('fresh-film');history.replaceState(history.state,'',url.href);return
+ }
+ openFilm(med);
 })();
+
