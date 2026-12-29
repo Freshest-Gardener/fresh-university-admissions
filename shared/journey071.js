@@ -96,7 +96,13 @@ function demo(p,lesson,subject,navigate,model){
  case "quantifiers":{
  let m=7;const people=add(p,"div","fi-token-grid");const tokens=Array.from({length:10},(_,i)=>add(people,"div","fi-token",String(i+1)));const out=live(p);function draw(){tokens.forEach((t,i)=>{t.dataset.active=String(i<m);t.setAttribute("aria-label","Sample "+(i+1)+(i<m?" passed":" did not pass"))});out.textContent=m+" out of 10 passed. "+(m>5?"Most passed. ":"Most did not pass or only half passed. ")+(m===10?"All passed too.":m>5?"Not all passed.":"")}slider(p,"Number passing",0,10,1,m,v=>{m=v;draw()});draw();add(p,"p","fi-hint","Set the count to 6, then 10. Both satisfy 'most', but the second also satisfies 'all'.");break}
  case "venn":{
- let o=20;const cv=graph(p,"Interactive Venn diagram for groups A and B");const out=live(p);function draw(){const c=context(cv);if(c){c.clearRect(0,0,800,440);c.strokeStyle="#6f859a";c.strokeRect(42,40,716,350);c.globalAlpha=.22;c.fillStyle=colors.blue;c.beginPath();c.arc(315,215,153,0,Math.PI*2);c.fill();c.fillStyle=colors.violet;c.beginPath();c.arc(485,215,153,0,Math.PI*2);c.fill();c.globalAlpha=1;for(const [x,col] of [[315,colors.blue],[485,colors.violet]]){c.strokeStyle=col;c.lineWidth=3;c.beginPath();c.arc(x,215,153,0,Math.PI*2);c.stroke()}c.textAlign="center";c.fillStyle=colors.ink;c.font="20px system-ui";c.fillText("A: 60",220,72);c.fillText("B: 45",580,72);c.font="bold 35px system-ui";c.fillText(60-o,248,225);c.fillText(o,400,225);c.fillText(45-o,552,225);c.font="18px system-ui";c.fillText("Neither: "+(o-5),650,365);c.textAlign="start"}out.textContent="A only "+(60-o)+" · Both "+o+" · B only "+(45-o)+" · Neither "+(o-5)+". Union = "+(105-o)+".";cv.setAttribute("aria-label",out.textContent)}slider(p,"Intersection A ∩ B",5,45,1,o,v=>{o=v;draw()});draw();add(p,"p","fi-hint","Diagram positions are schematic, not proportional to population. Total 100; both group sizes stay fixed.");break}
+ let o=20;const cv=graph(p,"Interactive Venn diagram for groups A and B");const out=live(p);function draw(){const c=context(cv);if(c){c.clearRect(0,0,800,440);const ra=145,rb=ra*Math.sqrt(45/60),scale=Math.PI*ra*ra/60,target=o*scale;
+ function overlap(d){if(d<=ra-rb)return Math.PI*rb*rb;if(d>=ra+rb)return 0;const aa=Math.acos((d*d+ra*ra-rb*rb)/(2*d*ra)),bb=Math.acos((d*d+rb*rb-ra*ra)/(2*d*rb));return ra*ra*aa+rb*rb*bb-.5*Math.sqrt(Math.max(0,(-d+ra+rb)*(d+ra-rb)*(d-ra+rb)*(d+ra+rb)))}
+ let lo=ra-rb,hi=ra+rb;for(let j=0;j<40;j++){const mid=(lo+hi)/2;if(overlap(mid)>target)lo=mid;else hi=mid}const d=(lo+hi)/2,xa=400-(d+rb-ra)/2,xb=xa+d,y=205;
+ c.strokeStyle="#6f859a";c.strokeRect(42,30,716,365);for(const [x,r,col] of [[xa,ra,colors.blue],[xb,rb,colors.violet]]){c.globalAlpha=.26;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=3;c.stroke()}
+ c.textAlign="center";c.fillStyle=colors.ink;c.font="20px system-ui";c.fillText("A: 60",215,58);c.fillText("B: 45",585,58);
+ c.font="bold 28px system-ui";if(60-o>0)c.fillText(60-o,(xa-ra+xb-rb)/2,y+8);c.fillText(o,(Math.max(xa-ra,xb-rb)+Math.min(xa+ra,xb+rb))/2,y+8);if(45-o>0&&xb+rb-xa-ra>28)c.fillText(45-o,(xa+ra+xb+rb)/2,y+8);
+ c.font="17px system-ui";c.fillText("A only: "+(60-o)+"     Both: "+o+"     B only: "+(45-o)+"     Neither: "+(o-5),400,378);c.textAlign="start"}out.textContent="A only "+(60-o)+" · Both "+o+" · B only "+(45-o)+" · Neither "+(o-5)+". Union = "+(105-o)+".";cv.setAttribute("aria-label",out.textContent)}slider(p,"Intersection A ∩ B",5,45,1,o,v=>{o=v;draw()});draw();add(p,"p","fi-hint","Circle areas represent the fixed group sizes. Drag the slider to change their overlap. Total population: 100.");break}
  case "percent":{
  let rise=20,drop=20;const stats=add(p,"div","fi-stats");const a=stat(stats,"Original","100"),b=stat(stats,"After increase","120"),c=stat(stats,"After decrease","96");const bars=add(p,"div","fi-bars");const B=[bar(bars,"Original",100,160,colors.blue),bar(bars,"After increase",120,160,colors.mint),bar(bars,"After decrease",96,160,colors.violet)];const out=live(p);function draw(){const mid=100*(1+rise/100),end=mid*(1-drop/100);b.textContent=fmt(mid);c.textContent=fmt(end);B[1](mid);B[2](end);out.textContent="100 × "+fmt(1+rise/100)+" × "+fmt(1-drop/100)+" = "+fmt(end)+" · net change "+(end>=100?"+":"")+fmt(end-100)+"%."}slider(p,"Increase (%)",0,60,5,rise,v=>{rise=v;draw()});slider(p,"Decrease (%)",0,60,5,drop,v=>{drop=v;draw()});draw();break}
  case "pace":{
@@ -143,7 +149,7 @@ function demo(p,lesson,subject,navigate,model){
 function heroArt(parent,which,reduced){
  const surface=add(parent,"div","fj-art");const cv=add(surface,"canvas","fj-art-canvas");cv.setAttribute("role","img");
  const modes=which==="tmua"?[
-  ["Parametric helix","A rotating curve: x = cos t, y = sin t, z = t. One parameter specifies three coordinates."],
+  ["Parametric helix","A helix follows x = cos t, y = sin t, z = t (shown with scaled axes). One parameter specifies three coordinates."],
   ["Torus knot","A closed curve can wind around a torus in two directions. Two different frequencies create its shape."],
   ["Saddle surface","The surface z = x² − y² rises along one axis and falls along the other."]
  ]:[
@@ -231,7 +237,7 @@ function open(which,force=false){
   const dot=button(dotList,"",()=>jump(i),"fj-dot");dot.setAttribute("aria-label",ch.name);dot.title=ch.name;buttons.push(dot);
   if(i===0){
    const copy=add(section,"div","fj-hero-copy");add(copy,"p","fj-eyebrow",which==="tmua"?"Mathematical admissions · interactive introduction":"Medical admissions · interactive introduction");
-   const h=add(copy,"h1","",which==="tmua"?"See the mathematics move.":"Find the signal in the noise.");h.tabIndex=-1;add(copy,"p","fj-hero-lead",subject.sub);
+   const h=add(copy,"h1","",which==="tmua"?"Watch maths take shape.":"Find the signal in the noise.");h.tabIndex=-1;add(copy,"p","fj-hero-lead",subject.sub);
    const row=add(copy,"div","fj-actions");button(row,"Begin the journey ↓",()=>jump(1),"fi-btn fi-primary");button(row,"Open practice →",close,"fi-btn fi-quiet");add(copy,"p","fj-intro-note","Scroll at your own pace. Each concept includes a live model, a worked example and a short check.");
    art=heroArt(section,which,reduced);const cue=add(section,"div","fj-scrollcue");add(cue,"span","","↓");add(cue,"span","","Scroll to explore");return;
   }
