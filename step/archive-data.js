@@ -48,3 +48,19 @@ function sectionOf(p,q){
  if(p.year===2019&&p.paper===1)return 'Applied Mathematics';
  return q<=(p.year<2019?11:10)?'Mechanics':'Probability / Statistics';
 }
+// Public educational video links indexed by the creators' own listing. Playback is optional
+// and depends on YouTube/creator embed settings; no video media is copied.
+const VIDEO_SOLUTIONS={
+ '2018-1-1':['Zg87_cOdUXg','Mathsaurus'],'2018-1-2':['8zgAvCqRs9s','Mathsaurus'],
+ '2018-1-3':['sSX3kXIpP_4','Mathsaurus'],'2018-1-4':['xS3edNGstQc','Mathsaurus'],
+ '2018-1-5':['JT60pwjnjzo','Mathsaurus'],'2018-1-6':['xpg3H6CqI2A','Mathsaurus'],
+ '2018-1-7':['trIZEvm9Dfs','Mathsaurus'],'2018-1-8':['NRYChRHGqoI','Mathsaurus'],
+ '2018-1-9':['HltxSijLPGM','Mathsaurus'],'2018-1-12':['csF9x3AW8PA','Mathsaurus'],
+ '2018-1-13':['IT8RUMT3ZbU','Mathsaurus'],'2016-1-1':['7zEQMKnQTxY','Mathsaurus'],
+ '2016-1-2':['WjmX31yFPqQ','Mathsaurus'],'2016-1-12':['C4FBCUuA7ZE','Mathsaurus'],
+ '2016-1-13':['YKjQ2RTfltU','Mathsaurus'],'2019-2-1':['s-luwikX5AA','Mathsaurus'],
+ '2019-2-2':['PV37SDQq4YY','Mathsaurus'],'2019-2-11':['pmVC4BBEreA','Mathsaurus'],
+ '2017-2-12':['YqQsxLWLPzU','Mathsaurus'],'2021-3-11':['eRlasgRqNkM','Mathsaurus'],
+ '2015-3-2':['Uq3unQaAdKE','Mathematics at Cambridge'],
+ '2022-3-11':['hJD8SCojvx0','Square Root Maths']
+};

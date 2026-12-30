@@ -20,11 +20,29 @@ const markedCount=s=>entries(s).filter(marked).length;
 const running=s=>!!(s?.deadline&&!s.finished);
 function expire(s){if(running(s)&&Date.now()>=s.deadline){s.finished=s.deadline;save();return true}return false}
 function progressFor(p){let all=new Map();for(const s of [data.practice[p.id],data.mocks[p.id]])for(const [n,x] of Object.entries(s?.questions||{})){if(touched(x)){const a=all.get(n)||{flag:false,marked:false};all.set(n,{flag:a.flag||!!x.flag,marked:a.marked||marked(x)})}}return {attempted:all.size,flagged:[...all.values()].filter(x=>x.flag).length,marked:[...all.values()].filter(x=>x.marked).length}}
-function showView(view){for(const id of ['library','studio','progress'])$('#'+id).hidden=id!==view;$('#library-tab').setAttribute('aria-pressed',view!=='progress');$('#progress-tab').setAttribute('aria-pressed',view==='progress')}
-function resetReader(){if(localURL){URL.revokeObjectURL(localURL);localURL=null}$('#viewer').src='about:blank';$('#viewer').hidden=true;$('#localpdf').value='';$('#viewer-note').textContent='';$('#preview').textContent='Show source PDF'}
+function showView(view){for(const id of ['library','studio','progress'])$('#'+id).hidden=id!==view;$('#library-tab').setAttribute('aria-pressed',view!=='progress');$('#progress-tab').setAttribute('aria-pressed',view==='progress');$('#topics-nav').hidden=view==='studio'&&running(session)}
+function topicHref(t,p,n,kind){return 'topics.html?paper='+p.id+'&mode='+kind+'&q='+n+'#'+t.id}
+function topicChip(t,p,n,kind,locked=false){const c=el(locked?'span':'a',t.name,'topic-chip');c.style.setProperty('--topic',t.color);if(locked)c.setAttribute('aria-disabled','true');else c.href=topicHref(t,p,n,kind);return c}
+function renderChips(box,p,n,kind,locked=false){box.replaceChildren(...questionTopics(p.id,n).map(t=>topicChip(t,p,n,kind,locked)))}
+function primaryFor(p,n,x){return canonicalTopic(x?.topic)||questionTopics(p.id,n)[0]?.id||''}
+function enterReview(n){q=Math.max(1,Math.min(current.count,n));$('#results-summary').hidden=true;$('#work-area').hidden=false;$('#score-sheet').hidden=false;renderQuestion()}
+function showResults(){
+ if(mode!=='mock'||running(session))return;resetVideo();
+ $('#results-summary').hidden=false;$('#work-area').hidden=true;$('#score-sheet').hidden=true;
+ $('#results-intro').textContent=current.year+' STEP '+current.paper+' · '+count(session)+' questions started. Your exam working is preserved. Use the mark scheme to self-assess.';
+ const m=$('#results-metrics');m.replaceChildren();for(const [label,value] of [['Best six marks',best(session)+' / 120'],['Self-marked',markedCount(session)+' / '+current.count],['Flagged',entries(session).filter(x=>x.flag).length]]){const card=el('div',undefined,'metric');card.append(el('strong',String(value)),el('span',label,'quiet'));m.append(card)}
+ const rows=$('#results-rows');rows.replaceChildren();
+ for(let n=1;n<=current.count;n++){const x=item(session,n),row=el('div',undefined,'summary-row'),chips=el('div',undefined,'topic-chips');renderChips(chips,current,n,mode,false);
+  row.append(el('strong','Q'+n),chips,el('span',marked(x)?x.mark+'/20':touched(x)?'Unmarked':'Not attempted','quiet'),btn('Review',()=>enterReview(n)));rows.append(row)}
+}
+
+let currentVideo=null;
+function resetVideo(){currentVideo=null;$('#video-frame').src='about:blank';$('#video-frame').hidden=true;$('#video-load').textContent='Play video walkthrough';$('#question-video').hidden=true}
+function renderVideo(){const v=!running(session)&&VIDEO_SOLUTIONS[current.id+'-'+q];if(!v){resetVideo();return}if(currentVideo===v[0])return;resetVideo();currentVideo=v[0];$('#question-video').hidden=false;$('#video-credit').textContent='External educational video · '+v[1];$('#video-fallback').href='https://www.youtube.com/watch?v='+currentVideo}
+function resetReader(){resetVideo();if(localURL){URL.revokeObjectURL(localURL);localURL=null}$('#viewer').src='about:blank';$('#viewer').hidden=true;$('#localpdf').value='';$('#viewer-note').textContent='';$('#preview').textContent='Show source PDF'}
 function goLibrary(){current=null;session=null;resetReader();showView('library');renderLibrary()}
 function goProgress(){current=null;session=null;resetReader();showView('progress');renderProgress()}
-function openPaper(p,kind,n=1,forceNew=false){
+function openPaper(p,kind,n=1,forceNew=false,results=false){
  let s;
  if(kind==='mock'){
   s=data.mocks[p.id];expire(s);
@@ -33,17 +51,19 @@ function openPaper(p,kind,n=1,forceNew=false){
    if(!s||forceNew){s=data.mocks[p.id]={questions:{},deadline:Date.now()+10800000,finished:null};save()}
   }
  }else s=data.practice[p.id]||=( {questions:{}} );
- current=p;mode=kind;session=s;q=Math.min(p.count,Math.max(1,n));resetReader();showView('studio');renderStudio();window.scrollTo(0,0);
+ current=p;mode=kind;session=s;q=Math.min(p.count,Math.max(1,n));resetReader();showView('studio');renderStudio();if(results&&mode==='mock'&&!running(session))showResults();window.scrollTo(0,0);
 }
 function renderLibrary(){
- const box=$('#papers');box.replaceChildren();const year=$('#year').value,level=$('#level').value,filter=$('#filter').value;
- const list=PAPERS.filter(p=>{const a=progressFor(p);return(year==='all'||p.year==year)&&(level==='all'||p.paper==level)&&(filter==='all'||filter==='started'&&a.attempted>0||filter==='review'&&a.flagged>0||filter==='new'&&a.attempted===0)});
- $('#result-count').textContent=list.length+' papers · '+list.reduce((n,p)=>n+p.count,0)+' questions';
+ const box=$('#papers');box.replaceChildren();const year=$('#year').value,level=$('#level').value,filter=$('#filter').value,topicFilter=$('#topic-filter').value;
+ const list=PAPERS.filter(p=>{const a=progressFor(p);return(topicFilter==='all'||QUESTION_TAGS[p.id]?.some(ts=>ts.includes(topicFilter)))&&(year==='all'||p.year==year)&&(level==='all'||p.paper==level)&&(filter==='all'||filter==='started'&&a.attempted>0||filter==='review'&&a.flagged>0||filter==='new'&&a.attempted===0)});
+ $('#result-count').textContent=list.length+' papers · '+list.reduce((n,p)=>n+(topicFilter==='all'?p.count:QUESTION_TAGS[p.id].filter(t=>t.includes(topicFilter)).length),0)+(topicFilter==='all'?' questions':' matching questions');
  for(const p of list){
   const a=progressFor(p),m=data.mocks[p.id];expire(m);
   const c=el('div',undefined,'paper');c.append(el('div',p.year+(p.paper===1?' · Historical paper':''),'eyebrow'),el('h3','STEP '+p.paper),el('div',p.count+' questions · 180 min · 120 marks','quiet'));
   const bar=el('div',undefined,'bar'),fill=el('i');fill.style.width=100*a.attempted/p.count+'%';bar.append(fill);c.append(bar,el('div',a.attempted+' / '+p.count+' started · '+a.flagged+' flagged','quiet'));
-  const row=el('div',undefined,'row');row.append(btn('Practise',()=>openPaper(p,'practice')),btn(m?(m.finished?'Review mock':'Resume mock'):'Start mock',()=>openPaper(p,'mock')),link('Paper',p.url));
+  const first=topicFilter==='all'?1:QUESTION_TAGS[p.id].findIndex(t=>t.includes(topicFilter))+1;
+  if(topicFilter!=='all'){const matched=QUESTION_TAGS[p.id].map((t,i)=>t.includes(topicFilter)?i+1:null).filter(Boolean);c.append(el('div','Matches: Q'+matched.join(', Q'),'quiet'))}
+  const row=el('div',undefined,'row');row.append(btn('Practise',()=>openPaper(p,'practice',first)),btn(m?(m.finished?'Review mock':'Resume mock'):'Start mock',()=>openPaper(p,'mock',1,false,!!m?.finished)),link('Paper',p.url));
   if(m?.finished)row.append(btn('New mock',()=>openPaper(p,'mock',1,true)));c.append(row);box.append(c)
  }
  if(!list.length)box.append(el('p','No matching papers. Change a filter.','quiet'));
@@ -51,22 +71,22 @@ function renderLibrary(){
 function drawQuestions(){
  const box=$('#questions');box.replaceChildren();
  for(let n=1;n<=current.count;n++){
-  const a=item(session,n),b=btn(String(n),()=>{q=n;renderQuestion()});b.setAttribute('aria-label','Question '+n+(a.flag?', flagged':'')+(marked(a)?', '+a.mark+' marks':a.attempted?', attempted':''));b.setAttribute('aria-pressed',n===q);
-  if(a.flag)b.classList.add('flagged');if(marked(a))b.classList.add('marked');else if(a.attempted||a.working?.trim())b.classList.add('attempted');box.append(b)
+  const a=item(session,n),b=btn(String(n),()=>enterReview(n));b.setAttribute('aria-label','Question '+n+(a.flag?', flagged':'')+(marked(a)?', '+a.mark+' marks':a.attempted?', attempted':''));b.setAttribute('aria-pressed',n===q);
+  const primary=questionTopics(current.id,n)[0];if(primary)b.style.setProperty('--topic',primary.color);b.classList.add('question-number');if(a.flag)b.classList.add('flagged');if(marked(a))b.classList.add('marked');else if(a.attempted||a.working?.trim())b.classList.add('attempted');box.append(b)
  }
 }
 function scoreText(){const n=markedCount(session);$('#paper-score').textContent=running(session)?count(session)+' questions started':n?('Best six: '+best(session)+' / 120 · '+n+' self-marked'+(n<6?' (provisional)':'')):'No questions self-marked yet'}
-function renderBeyond(){const t=TECHNIQUES.find(t=>t[0]===$('#topic').value),box=$('#beyond-link');box.replaceChildren();if(t?.[2])box.append(link('Study in Fresh Beyond: '+t[1],BX+t[2]));else box.append(el('small','Choose a technique to get a relevant Beyond lesson.','quiet'))}
+function renderBeyond(){const id=$('#topic').value||questionTopics(current.id,q)[0]?.id,t=TOPIC_BY_ID[id],box=$('#beyond-link');box.replaceChildren();if(t){const l=el('a','Practise '+t.name+' on STEP →','action');l.href=topicHref(t,current,q,mode);box.append(l)}}
 function renderQuestion(){
  const a=item(session,q),active=running(session),readOnly=mode==='mock'&&!active;
- $('#question-title').textContent='Question '+q;$('#question-section').textContent=sectionOf(current,q);
+ $('#question-title').textContent='Question '+q;$('#question-section').textContent=sectionOf(current,q);renderChips($('#question-topics'),current,q,mode,active);$('#topic-lock').hidden=!active;
  $('#working').value=a.working||'';$('#working').readOnly=readOnly;
  $('#attempt').textContent=a.attempted?'✓ Attempted':'Mark attempted';$('#attempt').setAttribute('aria-pressed',!!a.attempted);$('#attempt').disabled=readOnly;
  $('#flag').textContent=a.flag?'✓ Flagged':'Flag to revisit';$('#flag').setAttribute('aria-pressed',!!a.flag);
  $('#prev').disabled=q===1;$('#next').disabled=q===current.count;
  $('#review-controls').hidden=active;
- $('#mark').value=marked(a)?a.mark:'';$('#topic').value=a.topic||'';$('#reflection').value=a.reflection||'';
- renderBeyond();drawQuestions();scoreText();
+ $('#mark').value=marked(a)?a.mark:'';$('#topic').value=canonicalTopic(a.topic)||'';$('#reflection').value=a.reflection||'';
+ renderBeyond();renderVideo();drawQuestions();scoreText();
 }
 function renderStudio(){
  expire(session);const p=current;
@@ -74,7 +94,7 @@ function renderStudio(){
  $('#paper-title').textContent=p.year+' STEP '+p.paper;$('#source').href=p.url;
  $('#paper-instruction').textContent=p.count+' questions. Work towards six complete answers; each is marked out of 20. The best six marks count.';
  $('#mode').textContent=mode==='practice'?'Untimed practice':running(session)?'Timed mock':'Mock review';
- $('#finish').hidden=!running(session);$('#clock').hidden=!running(session);
+ $('#finish').hidden=!running(session);$('#clock').hidden=!running(session);$('#summary-button').hidden=mode!=='mock'||running(session);$('#topics-nav').hidden=running(session);$('#results-summary').hidden=true;$('#work-area').hidden=false;$('#score-sheet').hidden=false;
  $('#resources').replaceChildren(...p.resources.map(([label,url])=>link(label,url)));
  renderQuestion();tick()
 }
@@ -82,7 +102,7 @@ function tick(){
  for(const s of Object.values(data.mocks))expire(s);
  if(!current||mode!=='mock')return;
  if(!running(session)){
-  if(!$('#clock').hidden)renderStudio();
+  if(!$('#clock').hidden){renderStudio();showResults()}
   return
  }
  const seconds=Math.max(0,Math.ceil((session.deadline-Date.now())/1000));
@@ -97,11 +117,13 @@ $('#topic').onchange=()=>{if(running(session))return;mutate(a=>{a.topic=$('#topi
 $('#reflection').oninput=()=>{if(running(session))return;mutate(a=>{a.reflection=$('#reflection').value})};
 $('#prev').onclick=()=>{if(q>1){q--;renderQuestion()}};
 $('#next').onclick=()=>{if(q<current.count){q++;renderQuestion()}};
-$('#finish').onclick=()=>{if(running(session)&&confirm('Finish this timed mock? Your working will become read-only and marking resources will be unlocked.')){session.finished=Date.now();save();renderStudio()}};
+$('#finish').onclick=()=>{if(running(session)&&confirm('Finish this timed mock? Your working will become read-only and marking resources will be unlocked.')){session.finished=Date.now();save();renderStudio();showResults()}};
+$('#video-load').onclick=()=>{if(!currentVideo||running(session))return;const f=$('#video-frame');if(f.hidden){f.src='https://www.youtube-nocookie.com/embed/'+currentVideo;f.hidden=false;$('#video-load').textContent='Close video'}else{f.hidden=true;f.src='about:blank';$('#video-load').textContent='Play video walkthrough'}};
+$('#summary-button').onclick=showResults;$('#review-paper').onclick=()=>enterReview(Array.from({length:current.count},(_,i)=>i+1).find(n=>touched(item(session,n)))||1);
 $('#preview').onclick=()=>{if($('#viewer').hidden){$('#viewer').src=localURL||current.url+'#toolbar=1';$('#viewer').hidden=false;$('#preview').textContent='Hide source PDF';$('#viewer-note').textContent='If the browser cannot display the document, use Original paper or load a local PDF.'}else{$('#viewer').hidden=true;$('#preview').textContent='Show source PDF'}};
 $('#localpdf').onchange=()=>{const f=$('#localpdf').files[0];if(!f)return;if(f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf')){$('#viewer-note').textContent='Choose a PDF file.';return}if(localURL)URL.revokeObjectURL(localURL);localURL=URL.createObjectURL(f);$('#viewer').src=localURL;$('#viewer').hidden=false;$('#preview').textContent='Hide source PDF';$('#viewer-note').textContent='Local copy shown only on this device. It is not uploaded or stored by Fresh.'};
 function renderProgress(){
- let total=0,markedTotal=0,review=[];
+ let total=0,markedTotal=0,review=[],performance=new Map();
  const summary=[];
  for(const p of PAPERS){
   const a=progressFor(p);total+=a.attempted;markedTotal+=a.marked;
@@ -109,7 +131,8 @@ function renderProgress(){
    if(!s)continue;expire(s);
    if(kind==='mock'&&s.finished)summary.push({id:p.id,finished:s.finished,score:best(s),marked:markedCount(s)});
    if(kind==='mock'&&running(s))continue;
-   for(const [n,x] of Object.entries(s.questions||{}))if(x.flag||(marked(x)&&x.mark<12))review.push({p,kind,n:Number(n),x})
+   for(const [n,x] of Object.entries(s.questions||{})){if(x.flag||(marked(x)&&x.mark<12))review.push({p,kind,n:Number(n),x});
+    if(marked(x)){const id=questionTopics(p.id,Number(n))[0]?.id;if(id){const agg=performance.get(id)||{sum:0,n:0};agg.sum+=x.mark;agg.n++;performance.set(id,agg)}}}
   }
  }
  const m=$('#metrics');m.replaceChildren();
@@ -120,14 +143,22 @@ function renderProgress(){
  if(results.some(x=>x.marked<6))tr.append(el('small','* Provisional: fewer than six questions self-marked.','quiet'));
  const queue=$('#queue');queue.replaceChildren();
  if(!review.length)queue.append(el('p','Flag a question or self-mark below 12/20 to add it here.','quiet'));
- for(const {p,kind,n,x} of review){const row=el('div',undefined,'queue-row');row.append(el('span',p.year+' STEP '+p.paper+' · Q'+n+' · '+kind+(marked(x)?' · '+x.mark+'/20':'')+(x.flag?' · flagged':'')),btn('Revisit',()=>openPaper(p,kind,n)));queue.append(row)}
+ for(const {p,kind,n,x} of review){const row=el('div',undefined,'queue-row');const chips=el('div',undefined,'topic-chips');renderChips(chips,p,n,kind,false);row.append(el('span',p.year+' STEP '+p.paper+' · Q'+n+' · '+kind+(marked(x)?' · '+x.mark+'/20':'')+(x.flag?' · flagged':'')),chips,btn('Revisit',()=>openPaper(p,kind,n)));queue.append(row)}
  const rec=$('#recommend');rec.replaceChildren();const tally=new Map();
- for(const {x} of review)if(x.topic)tally.set(x.topic,(tally.get(x.topic)||0)+1);
- if(!tally.size)rec.append(el('p','Tag techniques on your review questions to receive targeted links.','quiet'));
- for(const [id,n] of [...tally].sort((a,b)=>b[1]-a[1])){const t=TECHNIQUES.find(t=>t[0]===id);if(!t)continue;const row=el('div',undefined,'rec-row');row.append(el('span',t[1]+' · '+n+' review item'+(n===1?'':'s')),link('Fresh Beyond lesson',BX+t[2]));rec.append(row)}
+ for(const {p,n,x} of review){const id=primaryFor(p,n,x);if(id)tally.set(id,(tally.get(id)||0)+1)}
+ if(!tally.size)rec.append(el('p','Flag questions or record marks below 12/20 to get topic recommendations automatically.','quiet'));
+ for(const [id,n] of [...tally].sort((a,b)=>b[1]-a[1])){const t=TOPIC_BY_ID[id];if(!t)continue;const row=el('div',undefined,'rec-row'),a=el('a','Practise topic →','action');a.href='topics.html#'+id;row.append(el('span',t.name+' · '+n+' review item'+(n===1?'':'s')),a);rec.append(row)}
+ const bars=$('#topic-performance');bars.replaceChildren();
+ if(!performance.size)bars.append(el('p','Self-mark your questions to see topic averages here.','quiet'));
+ for(const [id,agg] of [...performance].sort((a,b)=>a[1].sum/a[1].n-b[1].sum/b[1].n)){const t=TOPIC_BY_ID[id],row=el('div',undefined,'topic-bar'),name=el('a',t.name+' ('+agg.n+')','topic-chip'),bar=el('div',undefined,'bar'),fill=el('i');name.href='topics.html#'+id;row.style.setProperty('--topic',t.color);fill.style.width=(agg.sum/agg.n/20*100)+'%';bar.append(fill);row.append(name,bar,el('span',(agg.sum/agg.n).toFixed(1)+'/20'));bars.append(row)}
+
 }
 for(let y=2015;y<=2022;y++){const o=el('option',String(y));o.value=String(y);$('#year').append(o)}
-for(const [id,label] of TECHNIQUES){const o=el('option',label);o.value=id;$('#topic').append(o)}
-for(const id of ['year','level','filter'])$('#'+id).onchange=renderLibrary;
+const auto=el('option','Use question’s primary topic');auto.value='';$('#topic').append(auto);for(const t of TOPICS){const o=el('option',t.name);o.value=t.id;$('#topic').append(o);const f=el('option',t.name);f.value=t.id;$('#topic-filter').append(f)}
+for(const id of ['year','level','filter','topic-filter'])$('#'+id).onchange=renderLibrary;
 $('#library-tab').onclick=goLibrary;$('#back').onclick=goLibrary;$('#progress-tab').onclick=goProgress;
-setInterval(tick,500);goLibrary();
+setInterval(tick,500);
+const initial=new URLSearchParams(location.search),initialPaper=PAPERS.find(p=>p.id===initial.get('paper')),initialQ=Number(initial.get('q')),initialMode=initial.get('mode');
+if(initial.get('view')==='progress')goProgress();
+else if(initialPaper&&Number.isInteger(initialQ)&&initialQ>=1&&initialQ<=initialPaper.count&&['mock','practice'].includes(initialMode)){openPaper(initialPaper,initialMode==='mock'&&data.mocks[initialPaper.id]?'mock':'practice',initialQ)}
+else goLibrary();

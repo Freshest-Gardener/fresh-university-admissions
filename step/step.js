@@ -74,7 +74,7 @@ function show(){
  '<details><summary>Worked solution</summary><ol></ol></details><div class="row"><button id="done"></button><button id="retry"></button><button id="status" class="primary">Next problem →</button></div>';
  $('#question').textContent=q;
  const lessons=['c1-4-6','c2-5-4','cm-1-1','pr-2-1','cx-1-1','c2-1-2','cm-1-2','pr-3-3','c2-5-2','c2-1-2','cm-1-2','pr-2-1','la-2-1','cx-1-1','de-1-1','pr-3-3'];
- const beyond=document.createElement('a');beyond.href='https://gisfresh.me/beyond/#'+lessons[i];beyond.target='_blank';beyond.rel='noopener';beyond.textContent='Explore the underlying technique in Fresh Beyond ↗';$('article').append(beyond);
+ const beyond=document.createElement('a');beyond.href='https://gisfresh.me/beyond/#'+lessons[i];beyond.target='_blank';beyond.rel='noopener';beyond.textContent='Explore the underlying technique in Fresh Beyond ↗';const topics=['calculus','sequences','motion','probability','complex','integrals','energy','statistics','sequences','integrals','energy','probability','matrices','complex','de','statistics'];const practice=document.createElement('a');practice.href='topics.html#'+topics[i];practice.textContent='More practice on this STEP topic →';practice.style.display='block';practice.style.margin='14px 0';$('article').append(practice,beyond);
  document.querySelectorAll('.hint').forEach((p,j)=>p.textContent=hints[j]);
  for(const step of steps){const li=document.createElement('li');li.textContent=step;$('ol').append(li)}
  if(visual){$('#param').oninput=()=>chart(i);chart(i)}
@@ -88,4 +88,4 @@ function show(){
  for(const key of ['done','retry'])$('#'+key).onclick=()=>{s[key]=!s[key];s[key==='done'?'retry':'done']=false;persist(i);list();flags()};
  $('#status').onclick=()=>pick(ids[(ids.indexOf(i)+1)%ids.length])
 }
-window.addEventListener('hashchange',()=>{show();$('nav').scrollIntoView()});show();
+window.addEventListener('hashchange',()=>{show();$('nav').scrollIntoView()});show();if(/^#p\d+$/.test(location.hash))requestAnimationFrame(()=>$('nav').scrollIntoView());
