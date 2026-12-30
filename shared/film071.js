@@ -2,14 +2,86 @@
 (()=>{
  const script=document.currentScript;
  const chooser=script?.hasAttribute('data-chooser');
- const musicBase=new URL('soundtracks/',script?.src||location.href);
- const tracks=new Map();
- function soundtrack(med){
-   if(!tracks.has(med)){
-     const track=new Audio(new URL(med?'ucat-brass.mp3':'tmua-brass.mp3',musicBase).href);
-     track.preload='auto';track.volume=.85;tracks.set(med,track)
+ const goldenAngle=Math.PI*(3-Math.sqrt(5));
+ const ecgRate=.9,ecgPeak=.35;
+ // Generate a soundscape from the same clock and geometry as the film.
+ function score(ctx,med,offset){
+   const start=ctx.currentTime+.025, zero=start-offset;
+   const bus=ctx.createGain(),end=zero+24;
+   bus.connect(ctx.destination);
+   bus.gain.setValueAtTime(0,start);
+   bus.gain.linearRampToValueAtTime(.64,Math.min(start+.8,zero+22.8));
+   bus.gain.linearRampToValueAtTime(0,end);
+   function voice(time,hz,ratio,level,attack,length,pan){
+     if(time<offset||time>=23.85)return;
+     const t=zero+time,osc=ctx.createOscillator(),env=ctx.createGain();
+     osc.frequency.setValueAtTime(hz,t);
+     osc.frequency.exponentialRampToValueAtTime(hz*ratio,t+Math.min(.17,length*.65));
+     env.gain.setValueAtTime(0,t);
+     env.gain.linearRampToValueAtTime(level,t+attack);
+     env.gain.exponentialRampToValueAtTime(.00005,t+length);
+     osc.connect(env);
+     if(ctx.createStereoPanner){
+       const panner=ctx.createStereoPanner();panner.pan.value=pan;
+       env.connect(panner);panner.connect(bus)
+     }else env.connect(bus);
+     osc.start(t);osc.stop(t+length+.01)
    }
-   return tracks.get(med)
+   const root=med?146.83:123.47;
+   // Slow independent swells over a spacious, consonant foundation.
+   const ratios=med?[1,1.5,2,2.4,3]:[1,1.5,2,2.5,3.75];
+   ratios.forEach((ratio,i)=>{
+     const osc=ctx.createOscillator(),gain=ctx.createGain();
+     osc.frequency.value=root*ratio;
+     for(let t=offset;t<24.5;t+=.45){
+       const level=(.036+.017*Math.sin(t*(.48+.09*i)+i*1.7))/(1+i*.3);
+       gain.gain.linearRampToValueAtTime(level,zero+t)
+     }
+     osc.connect(gain);gain.connect(bus);osc.start(start);osc.stop(end)
+   });
+   // Each scene opens with a rising glassy accent and its softer reflection.
+   for(let j=0;j<6;j++){
+     const hz=root*ratios[(j*3+1)%5]*2;
+     voice(4*j+.15,hz,med?1.32:1.5,.052,.05,1.42,.38*Math.sin(j));
+     voice(4*j+.51,hz*1.5,1.005,.022,.08,1.6,-.38*Math.sin(j))
+   }
+   if(med){
+     // Network impulses, dilating iris, ECG, flow, paired strands and breath.
+     for(let i=0;i<7;i++){
+       voice(.62+i*.46,root*(3+i%3),1.13,.036,.018,.48,.7*Math.sin(i*2))
+     }
+     for(let i=0;i<3;i++)voice(4.36+i*1.12,root*3,1.42,.046,.14,1.05,0);
+     // Align the low double pulse with each central R peak on the moving trace.
+     for(let k=7;k<11;k++){
+       const t=(k+.048-ecgPeak)/ecgRate;
+       if(t<8||t>=12)continue;
+       voice(t,108,.62,.14,.022,.38,0);
+       voice(t+.19,91,.73,.085,.018,.32,0)
+     }
+     for(let i=0;i<8;i++)voice(12.2+i*.47,root*(2+i%3),.86,.04,.12,.84,.6*Math.sin(i));
+     for(let i=0;i<6;i++){
+       const pitch=root*(i%2?3:4);
+       voice(16.1+i*.62,pitch,1.05,.045,.055,.83,-.48);
+       voice(16.33+i*.62,pitch*1.5,.99,.032,.055,.87,.48)
+     }
+     for(let i=0;i<3;i++)voice(20.2+i*.48,root*ratios[i+1],1.01,.052,.68,2.38,(i-1)*.5)
+   }else{
+     for(let j=0;j<6;j++){
+       if(j===4)continue;
+       for(let i=0;i<4;i++){
+         const angle=(i+j)*goldenAngle;
+         voice(j*4+.68+i*.81,root*2*ratios[(i*2+j)%5],1.008,.043,.045,1.14,.66*Math.cos(angle))
+       }
+     }
+     // Sample the plotted seeds. Radius controls pitch, horizontal position controls stereo.
+     for(let i=0;i<13;i++){
+       const time=16.08+i*.292,seed=1+149*i,radius=Math.sqrt(seed/1850);
+       const angle=seed*goldenAngle+time*.56;
+       const hz=root*2*[1,1.125,1.25,1.5,1.875,2,2.25,2.5,3][Math.floor(radius*9)];
+       voice(time,hz,1.018,.058,.025,.89,radius*Math.cos(angle));
+       voice(time+.074,hz*2,1,.013,.032,.62,radius*Math.sin(angle))
+     }
+   }
  }
  function openFilm(med,after){
  const name=med?'UCAT':'TMUA';
@@ -40,28 +112,32 @@
  if(!c||!film.showModal){film.remove();style.remove();after?.();return}
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let frame,done=false,w,h,r,g,start,dx=0,dy=0;
- const track=still?null:soundtrack(med),hint=film.querySelector('.film-audio-hint'),skip=film.querySelector('button');
- if(track){track.hidden=true;track.setAttribute('aria-hidden','true');film.append(track)}
- let playPending=false;
- const stopMusic=()=>{if(!track)return;track.pause();try{track.currentTime=0}catch{}};
- const playMusic=()=>{
-   if(!track||done||playPending||!track.paused)return;
-   playPending=true;
-   // A chooser click invokes this synchronously inside the original user gesture.
-   // On direct URLs, a rejected autoplay request can be retried by tapping the canvas.
-   Promise.resolve(track.play()).then(()=>{
-     playPending=false;
-     if(done){stopMusic();return}
-     hint.hidden=true;
-     const elapsed=start===undefined?0:(performance.now()-start)/1000;
-     if(elapsed>.45&&elapsed<23.9&&Math.abs(track.currentTime-elapsed)>.35){
-       try{track.currentTime=elapsed}catch{}
-     }
-   }).catch(err=>{
-     playPending=false;
-     if(!done&&err?.name==='NotAllowedError')hint.hidden=false;
-   });
- };
+ const hint=film.querySelector('.film-audio-hint'),skip=film.querySelector('button');
+ let context=null,scheduled=false;
+ function stopMusic(){
+   if(!context)return;
+   context.onstatechange=null;
+   context.close().catch(()=>{});
+   context=null
+ }
+ function startScore(){
+   if(done||scheduled||start===undefined||context?.state!=='running')return;
+   const elapsed=Math.max(0,(performance.now()-start)/1000);
+   if(elapsed>=22.7)return;
+   scheduled=true;hint.hidden=true;
+   try{score(context,med,elapsed)}catch{stopMusic()}
+ }
+ function playMusic(){
+   const AC=window.AudioContext||window.webkitAudioContext;
+   if(still||done||!AC)return;
+   try{
+     context??=new AC();
+     context.onstatechange=startScore;
+     if(context.state==='running'){startScore();return}
+     hint.hidden=false;
+     context.resume().then(startScore).catch(()=>{})
+   }catch{hint.hidden=true;stopMusic()}
+ }
  const leave=()=>finish(false);
  const finish=(navigate=true)=>{
    if(done)return;done=true;stopMusic();cancelAnimationFrame(frame);clearTimeout(limit);
@@ -240,7 +316,7 @@
  }
  c.scale(1+.035*sin(2*u),1+.05*sin(2*u));branch(0,-.93,0,.62,8);
  }else if(med&&scene===2){
- for(let j=0;j<24;j++){let pts=[];for(let i=0;i<=520;i++){let x=i/260-1,v=(x*1.65-t*.9+j*.004+20)%1;const pulse=(m,s)=>exp(-(((v-m)/s)**2));let y=.07*pulse(.13,.05)-.15*pulse(.31,.025)+.83*pulse(.35,.017)-.26*pulse(.39,.024)+.18*pulse(.63,.09);pts.push([x,-y+(j-12)*.012+.03*sin(4*x+t)])}line(pts,palette[j%2],alpha*(j===12?.95:.15),j===12?.008:.002)}
+ for(let j=0;j<24;j++){let pts=[];for(let i=0;i<=520;i++){let x=i/260-1,v=(x*1.65-t*ecgRate+j*.004+20)%1;const pulse=(m,s)=>exp(-(((v-m)/s)**2));let y=.07*pulse(.13,.05)-.15*pulse(.31,.025)+.83*pulse(ecgPeak,.017)-.26*pulse(.39,.024)+.18*pulse(.63,.09);pts.push([x,-y+(j-12)*.012+.03*sin(4*x+t)])}line(pts,palette[j%2],alpha*(j===12?.95:.15),j===12?.008:.002)}
  }else if(med){
  for(let j=0;j<=110;j++){const y=j/55-1,z=y*8+t*2.1+dx,p=.33*cos(z),q=.33*sin(z),P=[p+y*.37,y*.89-p*.4],Q=[-p+y*.37,y*.89+p*.4];if(j%3===0)line([P,Q],palette[1],alpha*.54,.004);
  for(const [i,[x,v]] of [P,Q].entries()){const s=.018+(i?-q:q)*.027;dot(x,v,s*1.8,palette[i],alpha*.13);dot(x,v,s,palette[i],alpha*.88)}}
@@ -277,7 +353,7 @@
  }else if(scene===2){
  for(let j=0;j<56;j++){let pts=[];for(let i=0;i<=150;i++){let x=i/75-1,z=j/33-1,y=.26*sin(6*x+t*1.6)*cos(z*4-t)+.16*cos(7*z-t*1.3);pts.push([x*.85+z*.23,y+z*.49+x*.13])}line(pts,palette[j%3],alpha*.38,.003)}
  }else{
- for(let i=1;i<=1850;i++){let v=i*PI*(3-Math.sqrt(5))+t*.56,d=Math.sqrt(i/1850);dot(d*cos(v),d*sin(v),.003+.009*d,palette[Math.floor(d*9+t*.35)%3],alpha*(.55+.34*cos(d*16-t*2)))}
+ for(let i=1;i<=1850;i++){let v=i*goldenAngle+t*.56,d=Math.sqrt(i/1850);dot(d*cos(v),d*sin(v),.003+.009*d,palette[Math.floor(d*9+t*.35)%3],alpha*(.55+.34*cos(d*16-t*2)))}
  }
  c.restore();c.globalAlpha=1
  }
@@ -298,13 +374,11 @@
    label.style.opacity=phrase.style.opacity=symbol.style.opacity=captionOpacity;
    if(!still)phrase.style.transform='translateY('+((1-captionOpacity)*8)+'px)';
  }
- function tick(now){if(done)return;start??=now;const t=(now-start)/1000;if(t>=24)return finish();paint(t);frame=requestAnimationFrame(tick)}
+ function tick(now){if(done)return;start??=now;startScore();const t=(now-start)/1000;if(t>=24)return finish();paint(t);frame=requestAnimationFrame(tick)}
  cv.onpointermove=e=>{if(!still){dx=e.clientX/w-.5;dy=e.clientY/h-.5}};
  window.addEventListener('resize',size);size();if(!still)frame=requestAnimationFrame(tick);
  }
  if(chooser){
-   // Load both compact audio files while the chooser is displayed.
-   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){soundtrack(false);soundtrack(true)}
    document.addEventListener('click',e=>{
      const link=e.target.closest('a[data-fresh-film]');
      if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
