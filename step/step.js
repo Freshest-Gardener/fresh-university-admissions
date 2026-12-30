@@ -50,12 +50,12 @@ function chart(i){
 function pick(i){location.hash='p'+(i+1)}
 function show(){
  let i=problems.findIndex((_,k)=>location.hash==='#p'+(k+1));if(i<0)i=0;
- const [paper,topic,title,q,hints,steps]=problems[i],group=paper===2?0:4;
- const ids=[0,1,2,3].map(k=>k+group),s=state[i];
+ const [paper,topic,title,q,hints,steps]=problems[i];
+ const ids=problems.map((p,k)=>p[0]===paper?k:-1).filter(k=>k>=0),s=state[i];
  $('#two').onclick=()=>pick(0);$('#three').onclick=()=>pick(4);
  $('#two').setAttribute('aria-pressed',paper===2);$('#three').setAttribute('aria-pressed',paper===3);
  function list(){
-  $('#count').textContent=ids.filter(k=>state[k].done).length+' of 4 marked solved';
+  $('#count').textContent=ids.filter(k=>state[k].done).length+' of '+ids.length+' marked solved';
   $('aside').replaceChildren();
   for(let k of ids){
    const b=document.createElement('button');b.className=k===i?'active':'';
@@ -67,12 +67,14 @@ function show(){
  }
  list();
  const visual=i===0||i===4;
- $('article').innerHTML='<div class="tag">STEP '+paper+' · '+topic+'</div><h2>'+title+'</h2><p id="question"></p>'+
+ $('article').innerHTML='<div class="tag">STEP '+paper+' · '+topic+'</div><h2>'+title+'</h2><p id="question" style="white-space:pre-line"></p>'+
  (visual?'<details><summary>Explore the graph</summary><canvas id="plot" width="900" height="490" role="img" aria-label="'+(i?'Complex locus and unit circle':'Cubic and turning points')+'"></canvas><label class="row"><input id="param" type="range" min="'+(i ? .2 : -3)+'" max="3" step=".05" value="'+(i ? .55 : .5)+'"><output id="value"></output></label><small>'+(i?'The unit circle is mint. Watch the gold locus as k passes through 1.':'Watch the two mint turning points as you move a.')+'</small></details>':'')+
  '<label>Your working<textarea placeholder="Write your argument here or record the key steps from your paper…"></textarea></label><small id="save"></small>'+
  hints.map((_,j)=>'<details><summary>Hint '+(j+1)+'</summary><p class="hint"></p></details>').join('')+
  '<details><summary>Worked solution</summary><ol></ol></details><div class="row"><button id="done"></button><button id="retry"></button><button id="status" class="primary">Next problem →</button></div>';
  $('#question').textContent=q;
+ const lessons=['c1-4-6','c2-5-4','cm-1-1','pr-2-1','cx-1-1','c2-1-2','cm-1-2','pr-3-3','c2-5-2','c2-1-2','cm-1-2','pr-2-1','la-2-1','cx-1-1','de-1-1','pr-3-3'];
+ const beyond=document.createElement('a');beyond.href='https://gisfresh.me/beyond/#'+lessons[i];beyond.target='_blank';beyond.rel='noopener';beyond.textContent='Explore the underlying technique in Fresh Beyond ↗';$('article').append(beyond);
  document.querySelectorAll('.hint').forEach((p,j)=>p.textContent=hints[j]);
  for(const step of steps){const li=document.createElement('li');li.textContent=step;$('ol').append(li)}
  if(visual){$('#param').oninput=()=>chart(i);chart(i)}
@@ -84,6 +86,6 @@ function show(){
  }
  flags();
  for(const key of ['done','retry'])$('#'+key).onclick=()=>{s[key]=!s[key];s[key==='done'?'retry':'done']=false;persist(i);list();flags()};
- $('#status').onclick=()=>pick(group+(i+1)%4)
+ $('#status').onclick=()=>pick(ids[(ids.indexOf(i)+1)%ids.length])
 }
 window.addEventListener('hashchange',()=>{show();$('nav').scrollIntoView()});show();
