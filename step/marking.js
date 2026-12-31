@@ -110,8 +110,8 @@ async function section(doc,num,gen,questions,formatted){
  const node=add($('reading'),'section','','entry'),head=add(node,'div','','heading-row');
  const title=questions.length?'Q'+questions[0]+(questions.length>1?'–'+questions.at(-1):'')+' · ':''; 
  add(head,'span',title+'Page '+num,'eyebrow');
- const toggle=add(head,'button',''),body=add(node,'div','');
- let exact=formatted,busy=false,pieces=[];
+ const body=add(node,'div','',formatted?'facsimile':'prose'),pieces=[];
+ let busy=false;
  const entry={num,text:plain,node,show:async()=>{
   if(busy||gen!==version)return;
   busy=true;
@@ -130,32 +130,25 @@ async function section(doc,num,gen,questions,formatted){
    }
   }finally{busy=false}
  }};
- function display(){
-  observer.unobserve(node);body.replaceChildren();pieces=[];
-  body.className=exact?'facsimile':'prose';toggle.textContent=exact?'Read as text':'Show typeset maths';
-  toggle.hidden=!formatted||!plain.trim();
   const v=page.getViewport({scale:1});
-  if(exact){
+  if(formatted){
    body.style.aspectRatio=v.width+'/'+v.height;
    pieces.push({target:add(body,'div','Loading notation…')})
   }else{
-   body.style.aspectRatio='';
-   if(formatted)add(body,'div','Check equations and tables in the typeset view.','quiet');
    for(const block of blocks){
-    if(block.bottom&&!formatted){
+    if(block.bottom){
      const target=add(body,'div','','math-line');
      target.style.aspectRatio=(v.width-64)+'/'+(block.bottom-block.top);
      pieces.push({target,block})
     }else{
-     const label=!formatted&&block.s.match(/^(Q(?:uestion|s\.?)?\s*\d+(?:\s*[-&–]\s*\d+)?[.:]?|\d+\.)\s+(.+)$/i);
+     const label=block.s.match(/^(Q(?:uestion|s\.?)?\s*\d+(?:\s*[-&–]\s*\d+)?[.:]?|\d+\.)\s+(.+)$/i);
      if(label){add(body,'h3',label[1]);add(body,'p',label[2])}
      else add(body,block.heading?'h3':'p',block.s)
     }
    }
   }
-  if(pieces.length)observer.observe(node)
- }
- entries.push(entry);display()
+ entries.push(entry);
+ if(pieces.length)observer.observe(node)
 }
 async function open(full=false){
  const gen=++version,p=paper,kind=type,urls=sources(p),url=urls[kind];
