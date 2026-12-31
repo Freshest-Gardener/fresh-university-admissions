@@ -28,7 +28,10 @@ window.FreshReader=(()=>{
  // the glyphs, while rules, figures and other non-text paths use a separate layer.
  async function question(id,n,box){
   const [,,,number,top,end]=FreshParts[id][n-1],page=await (await book(id)).getPage(number);
-  const scale=2, viewport=page.getViewport({scale}),left=40,width=viewport.width/scale-75;
+  return renderPage(page,box,'Question '+n,top,end,40,35)
+ }
+ async function renderPage(page,box,label,top=0,end=page.getViewport({scale:1}).height,left=0,right=0){
+  const scale=2, viewport=page.getViewport({scale}),width=viewport.width/scale-left-right;
   const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
   c.width=Math.ceil(width*scale);c.height=(end-top)*scale;
   const ns='http://www.w3.org/2000/svg',make=t=>document.createElementNS(ns,t),svg=make('svg');
@@ -53,14 +56,14 @@ window.FreshReader=(()=>{
    last.end=m.e+w;last.t.setAttribute('textLength',Math.max(.1,last.end-last.x));count++
   };
   await page.render({canvasContext:ctx,viewport,transform:[1,0,0,1,-left*scale,-top*scale]}).promise;
-  if(!count)throw Error('Text unavailable');
+  if(!count&&left)throw Error('Text unavailable');
   const pixels=ctx.getImageData(0,0,c.width,c.height).data;
   let bottom=0;
   for(let i=pixels.length-4;i>=0;i-=4)if(pixels[i]<190){bottom=Math.floor(i/4/c.width)+1;break}
   for(const t of svg.children)bottom=Math.max(bottom,+t.getAttribute('y')+parseFloat(t.style.fontSize)*.35);
   const h=Math.min(c.height,Math.ceil(bottom+12));
   svg.setAttribute('viewBox','0 0 '+c.width+' '+h);
-  svg.setAttribute('aria-label','Question '+n);
+  svg.setAttribute('aria-label',label);
   const paper=document.createElement('div');paper.className='fresh-extract';
   paper.style.aspectRatio=c.width+'/'+h;c.style.height=(100*c.height/h)+'%';
   c.setAttribute('aria-hidden','true');for(const item of text.items){
@@ -100,5 +103,5 @@ window.FreshReader=(()=>{
   }
   draw()
  }
- return {mount,available,question}
+ return {mount,available,question,renderPage}
 })();

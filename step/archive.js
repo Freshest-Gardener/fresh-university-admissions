@@ -20,7 +20,7 @@ const markedCount=s=>entries(s).filter(marked).length;
 const running=s=>!!(s?.deadline&&!s.finished);
 function expire(s){if(running(s)&&Date.now()>=s.deadline){s.finished=s.deadline;save();return true}return false}
 function progressFor(p){let all=new Map();for(const s of [data.practice[p.id],data.mocks[p.id]])for(const [n,x] of Object.entries(s?.questions||{})){if(touched(x)){const a=all.get(n)||{flag:false,marked:false};all.set(n,{flag:a.flag||!!x.flag,marked:a.marked||marked(x)})}}return {attempted:all.size,flagged:[...all.values()].filter(x=>x.flag).length,marked:[...all.values()].filter(x=>x.marked).length}}
-function showView(view){for(const id of ['library','studio','progress'])$('#'+id).hidden=id!==view;$('#library-tab').setAttribute('aria-pressed',view!=='progress');$('#progress-tab').setAttribute('aria-pressed',view==='progress');$('#topics-nav').hidden=view==='studio'&&running(session)}
+function showView(view){if(view!=='studio')$('#marking-nav').href='marking.html';for(const id of ['library','studio','progress'])$('#'+id).hidden=id!==view;$('#library-tab').setAttribute('aria-pressed',view!=='progress');$('#progress-tab').setAttribute('aria-pressed',view==='progress');$('#marking-nav').hidden=$('#topics-nav').hidden=view==='studio'&&running(session)}
 function topicHref(t,p,n,kind){return 'topics.html?paper='+p.id+'&mode='+kind+'&q='+n+'#'+t.id}
 function topicChip(t,p,n,kind,locked=false){const c=el(locked?'span':'a',t.name,'topic-chip');c.style.setProperty('--topic',t.color);if(locked)c.setAttribute('aria-disabled','true');else c.href=topicHref(t,p,n,kind);return c}
 function renderChips(box,p,n,kind,locked=false){box.replaceChildren(...questionTopics(p.id,n).map(t=>topicChip(t,p,n,kind,locked)))}
@@ -91,6 +91,16 @@ function renderQuestion(){
  $('#flag').textContent=a.flag?'✓ Flagged':'Flag to revisit';$('#flag').setAttribute('aria-pressed',!!a.flag);
  $('#prev').disabled=q===1;$('#next').disabled=q===current.count;
  $('#review-controls').hidden=active;
+ const base='marking.html?paper='+paper.id+'&q='+q+'&mode='+mode;
+ $('#marking-nav').href=base;
+ const tabs=[['Examiner report','report']];
+ if(paper.year!==2020)tabs.push(['Mark scheme','scheme']);
+ if(paper.year<2021)tabs.push(['Worked solutions','solutions']);
+ $('#resources').replaceChildren(...(active?[]:tabs.map(([label,type])=>{
+  const a=el('a',label+' →');a.href=base+'&type='+type;return a
+ })));
+ const worked=paper.resources.find(([title])=>title==='Cambridge worked paper');
+ if(!active&&worked)$('#resources').append(link(...worked));
  $('#mark').value=marked(a)?a.mark:'';$('#topic').value=canonicalTopic(a.topic)||'';$('#reflection').value=a.reflection||'';
  renderBeyond();renderVideo();drawQuestions();scoreText();
 }
@@ -100,8 +110,8 @@ function renderStudio(){
  $('#paper-title').textContent=p.year+' STEP '+p.paper;$('#source').href=p.url;
  $('#paper-instruction').textContent=p.count+' questions. Work towards six complete answers; each is marked out of 20. The best six marks count.';
  $('#mode').textContent=mode==='practice'?'Untimed practice':running(session)?'Timed mock':'Mock review';
- $('#finish').hidden=!running(session);$('#clock').hidden=!running(session);$('#summary-button').hidden=mode!=='mock'||running(session);$('#topics-nav').hidden=running(session);$('#results-summary').hidden=true;$('#work-area').hidden=false;$('#score-sheet').hidden=false;
- $('#resources').replaceChildren(...p.resources.map(([label,url])=>link(label,url)));
+ $('#finish').hidden=!running(session);$('#clock').hidden=!running(session);$('#summary-button').hidden=mode!=='mock'||running(session);$('#marking-nav').hidden=$('#topics-nav').hidden=running(session);$('#results-summary').hidden=true;$('#work-area').hidden=false;$('#score-sheet').hidden=false;
+
  renderQuestion();tick()
 }
 function tick(){

@@ -34,12 +34,10 @@ for(let year=2015;year<=2022;year++)for(let paper=year<2020?1:2;paper<=3;paper++
  const id=year+'-'+paper,stem=year+'%20STEP%20'+paper,base=year<=2017?String(year):stem;
  const count=year<2019?13:paper===1?11:12;
  const resources=[];
- if(year<2022) resources.push(['Worked solutions',REPORT_ROOT+base+'%20Solutions.pdf']);
+ if(year<2022) resources.push([year===2021?'Official mark scheme':'Worked solutions',REPORT_ROOT+base+'%20Solutions.pdf']);
  if(year<=2019) resources.push(['Official mark scheme',REPORT_ROOT+base+'%20Mark%20Scheme.pdf']);
  if(year===2022) resources.push(['Report & mark scheme',REPORT_ROOT+base+'%20Examiners%27%20Report%20and%20Mark%20Scheme.pdf']);
- else if(id!=='2019-1') resources.push(['Examiner report',REPORT_ROOT+base+'%20Examiners%27%20Report.pdf']);
- // 2019 STEP 1 report listing was present; source retrieval did not resolve, so keep the verified index.
- else resources.push(['Source archive & reports','https://www.physicsandmathstutor.com/admissions/step/']);
+ else resources.push(['Examiner report',REPORT_ROOT+base+(id==='2019-1'?"%20Examiners'%20Report.pdf":"%20Examiners%27%20Report.pdf")]);
  if(CAMBRIDGE_WORKED[id])resources.push(['Cambridge worked paper','https://step.maths.org/sites/default/files/2023-06/'+CAMBRIDGE_WORKED[id]]);
  PAPERS.push({id,year,paper,count,url:PAPER_ROOT+'Papers/'+stem+'.pdf',resources});
 }
