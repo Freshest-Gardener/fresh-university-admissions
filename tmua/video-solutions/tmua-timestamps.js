@@ -144,7 +144,7 @@ questionVideos076=function(area){
  const credits=add(area,'section',undefined,'card');add(credits,'h3','Acknowledgements');add(credits,'p','Special thanks to R2Drew2 for the TMUA video walkthroughs that support our historical question navigator. Videos remain the property of their original creators and are streamed from YouTube. Fresh is independent and is not endorsed by the creators.','muted');external(credits,'R2Drew2 on YouTube','https://www.youtube.com/@rtwodrew2');add(credits,'p','Additional TMUA preparation resource featured in R2Drew2’s videos:','muted');external(credits,'Explore TMUA.co.uk','https://tmua.co.uk/');
  link(area,'Playback diagnostics','video-check.html');add(area,'p','Videos are streamed by their original publishers; internet access and permission to embed are required. Chapter times are supplied by the maintainer or publisher descriptions; playback has not been independently tested.','muted');
 };
-function release079(){const r=document.querySelector('.release-line');if(r)r.textContent='v0.7.9.6 · Question text, video solutions and practice';}
+function release079(){const r=document.querySelector('.release-line');if(r)r.textContent='v0.7.9.7 · Question text, video solutions and practice';}
 window.addEventListener('hashchange',release079);
 // MAT is retired from the active admissions workspace; legacy routes return home.
 delete data.MAT;

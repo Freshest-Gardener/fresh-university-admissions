@@ -10,3 +10,23 @@
 .paper-text input[type=file]{max-width:100%}.paper-text [hidden]{display:none!important}
 .native-options.pt-answers button{white-space:pre-wrap;text-align:left;overflow-wrap:anywhere}
 .pt-answers button[hidden]{display:none!important}
+.fresh-prompt{overflow:auto;border-radius:12px;margin:12px 0;max-width:100%}
+.fresh-extract{position:relative;background:white;overflow:hidden;min-width:460px;container-type:inline-size}
+.fresh-extract>*{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;margin:0;padding:0}
+.fresh-extract svg{fill:#101628;user-select:none;pointer-events:none}
+.fresh-words span{font:normal 1em/1 Georgia,serif;position:absolute;white-space:pre;color:transparent;cursor:text;user-select:text}
+.fresh-words span::selection{background:#59bafa66;color:transparent}
+.paper-text .pt-actions{font-size:12px}
+.fw-part{min-width:0;margin-bottom:20px;border-bottom:1px solid #8795aa55;padding-bottom:14px}
+.fw-part .fw-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.fw-bar strong{margin-right:auto}
+.fw-part .fw-bar :is(button,select,input,label){margin:0;width:auto;min-height:32px;font:600 13px/1.25 system-ui;padding:6px 9px;box-sizing:border-box}
+.fw-part .fw-bar button[aria-pressed=true]{background:#b3edff;color:#092746}
+.fw-part .fw-bar input[type=color]{width:40px;padding:2px}
+.fw-part .fw-bar input[type=number]{width:72px}
+.fw-board canvas{width:100%;height:auto;display:block;border-radius:10px;cursor:crosshair}
+.fw-part textarea{resize:vertical;width:100%;box-sizing:border-box;padding:12px;min-height:80px;font:1rem/1.5 Georgia,serif;border:1px solid #8290a880;border-radius:10px;background:transparent;color:inherit}
+.fw-table{display:grid;overflow:auto;margin-bottom:10px}
+.fw-table input{padding:8px;margin:0;width:100%;box-sizing:border-box;min-width:0;border-radius:0}
+.workspace{align-items:start}
+@media(min-width:950px) and (min-height:650px){.workspace>.reader{position:sticky;top:10px;max-height:94vh;overflow:auto}}

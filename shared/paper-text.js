@@ -9,7 +9,8 @@ window.FreshText=(()=>{
   }
   return cache.get(id);
  }
- function get(id,n){const v=read(id)[n]||window.FRESH_PUBLISHED_TEXT?.[id]?.[n];return typeof v==='string'?v:''}
+ function get(id,n){const v=read(id)[n]||window.FRESH_PUBLISHED_TEXT?.[id]?.[n]||(id==='step-2015-1'&&n===1&&
+  '(i) Sketch y = eˣ(2x² − 5x + 2).\n\nFor each possible value of k, how many real solutions does eˣ(2x² − 5x + 2) = k have? Use your sketch to justify each case.\n\nYou may use xⁿeˣ → 0 as x → −∞ for any integer n.\n\n(ii) Sketch y = exp(x²)(2x⁴ − 5x² + 2).');return typeof v==='string'?v:''}
  function count(id,total){return Array.from({length:total},(_,i)=>get(id,i+1)).filter(Boolean).length}
  function save(id,change){
   const data=read(id);
@@ -51,11 +52,11 @@ window.FreshText=(()=>{
     const b=action(top,name,()=>{size=Math.max(.85,Math.min(1.7,size+d*.15));body.style.fontSize=(size*1.18)+'rem'});
     b.setAttribute('aria-label',d<0?'Smaller question text':'Larger question text')
    }
-  }else node(root,'p','No published text for this question. Add your permitted copy below or use the original paper link.','pt-note');
-  node(root,'small',count(id,total)+' of '+total+' questions available as text'+(temporary.has(id)?' · Storage unavailable, session only':''));
-  if(locked&&raw)return mc;
-  const details=node(root,'details');details.open=!raw;
-  node(details,'summary',raw?'Manage question text':'Add question text');
+  }else FreshReader.mount(root,id,n,top);
+  if(temporary.has(id))node(root,'small','Storage unavailable, session only');
+  if(locked)return mc;
+  const details=node(root,'details');
+  node(details,'summary','Manage question text');
   node(details,'p','Use text you have permission to use. Saved in this browser only. Check equations and diagrams against the source.','pt-note');
   const tabs=node(details,'div','','pt-actions');
   const edit=node(details,'label'),label=node(edit,'span'),input=node(edit,'textarea');input.spellcheck=false;

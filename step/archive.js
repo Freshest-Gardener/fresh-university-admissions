@@ -11,7 +11,7 @@ $('#storage-warning').hidden=storageOK;
 let current=null,q=1,session=null,mode='practice';
 const qs=s=>s.questions||={};
 const item=(s,n)=>qs(s)[n]||={};
-const touched=x=>!!(x.attempted||x.working?.trim()||x.flag||Number.isInteger(x.mark)||x.reflection?.trim());
+const touched=x=>!!(x.attempted||FreshWork.has(x)||x.flag||Number.isInteger(x.mark)||x.reflection?.trim());
 const marked=x=>Number.isInteger(x.mark)&&x.mark>=0&&x.mark<=20;
 const entries=s=>Object.values(s?.questions||{});
 const best=s=>entries(s).filter(marked).map(x=>x.mark).sort((a,b)=>b-a).slice(0,6).reduce((a,b)=>a+b,0);
@@ -47,7 +47,6 @@ function openPaper(p,kind,n=1,forceNew=false,results=false){
  if(kind==='mock'){
   s=data.mocks[p.id];expire(s);
   if(forceNew||!s){
-   if(FreshText.count('step-'+p.id,p.count)<p.count&&!confirm('Some questions have no text loaded. Start the timer using your own paper? Cancel to add text in Practise first.'))return;
    if(s?.finished){if(!confirm('Start a new mock? Your previous self-marked result will stay in your history; its per-question workspace will be replaced.'))return;data.past.push({id:p.id,finished:s.finished,score:best(s),marked:markedCount(s)})}
    if(!s||forceNew){s=data.mocks[p.id]={questions:{},deadline:Date.now()+10800000,finished:null};save()}
   }
@@ -61,7 +60,7 @@ function renderLibrary(){
  for(const p of list){
   const a=progressFor(p),m=data.mocks[p.id];expire(m);
   const c=el('div',undefined,'paper');c.append(el('div',p.year+(p.paper===1?' · Historical paper':''),'eyebrow'),el('h3','STEP '+p.paper),el('div',p.count+' questions · 180 min · 120 marks','quiet'));
-  c.append(el('small',FreshText.count('step-'+p.id,p.count)+' / '+p.count+' available as text','quiet'));
+  c.append(el('small',FreshParts['step-'+p.id].reduce((sum,x)=>sum+x[1].split(',').length,0)+' answer spaces · Interactive working','quiet'));
   const bar=el('div',undefined,'bar'),fill=el('i');fill.style.width=100*a.attempted/p.count+'%';bar.append(fill);c.append(bar,el('div',a.attempted+' / '+p.count+' started · '+a.flagged+' flagged','quiet'));
   const first=topicFilter==='all'?1:QUESTION_TAGS[p.id].findIndex(t=>t.includes(topicFilter))+1;
   if(topicFilter!=='all'){const matched=QUESTION_TAGS[p.id].map((t,i)=>t.includes(topicFilter)?i+1:null).filter(Boolean);c.append(el('div','Matches: Q'+matched.join(', Q'),'quiet'))}
@@ -74,7 +73,7 @@ function drawQuestions(){
  const box=$('#questions');box.replaceChildren();
  for(let n=1;n<=current.count;n++){
   const a=item(session,n),b=btn(String(n),()=>enterReview(n));b.setAttribute('aria-label','Question '+n+(a.flag?', flagged':'')+(marked(a)?', '+a.mark+' marks':a.attempted?', attempted':''));b.setAttribute('aria-pressed',n===q);
-  const primary=questionTopics(current.id,n)[0];if(primary)b.style.setProperty('--topic',primary.color);b.classList.add('question-number');if(a.flag)b.classList.add('flagged');if(marked(a))b.classList.add('marked');else if(a.attempted||a.working?.trim())b.classList.add('attempted');box.append(b)
+  const primary=questionTopics(current.id,n)[0];if(primary)b.style.setProperty('--topic',primary.color);b.classList.add('question-number');if(a.flag)b.classList.add('flagged');if(marked(a))b.classList.add('marked');else if(a.attempted||FreshWork.has(a))b.classList.add('attempted');box.append(b)
  }
 }
 function scoreText(){const n=markedCount(session);$('#paper-score').textContent=running(session)?count(session)+' questions started':n?('Best six: '+best(session)+' / 120 · '+n+' self-marked'+(n<6?' (provisional)':'')):'No questions self-marked yet'}
@@ -84,7 +83,10 @@ function renderQuestion(){
  $('#question-title').textContent='Question '+q;$('#question-section').textContent=sectionOf(current,q);renderChips($('#question-topics'),current,q,mode,active);$('#topic-lock').hidden=!active;
  const paper=current,num=q;
  FreshText.mount($('#question-text'),{id:'step-'+paper.id,n:num,total:paper.count,title:paper.year+' STEP '+paper.paper,locked:active,refresh:()=>{if(current===paper&&q===num)renderQuestion()}});
- $('#working').value=a.working||'';$('#working').readOnly=readOnly;
+ const spec=FreshParts['step-'+paper.id][num-1];
+ $('#source').href=paper.url+'#page='+spec[3];
+ $('#source').textContent='Original · p. '+spec[3]+' ↗';
+ FreshWork.mount($('#answers'),spec,a,readOnly,()=>{if(paper!==current||num!==q||mode==='mock'&&!running(session))return;save();drawQuestions();scoreText()});
  $('#attempt').textContent=a.attempted?'✓ Attempted':'Mark attempted';$('#attempt').setAttribute('aria-pressed',!!a.attempted);$('#attempt').disabled=readOnly;
  $('#flag').textContent=a.flag?'✓ Flagged':'Flag to revisit';$('#flag').setAttribute('aria-pressed',!!a.flag);
  $('#prev').disabled=q===1;$('#next').disabled=q===current.count;
@@ -113,7 +115,7 @@ function tick(){
  $('#clock').textContent=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(x=>String(x).padStart(2,'0')).join(':');
 }
 function mutate(fn){if(!session)return;const a=item(session,q);fn(a);save();drawQuestions();scoreText()}
-$('#working').addEventListener('input',()=>{if(mode==='mock'&&!running(session))return;mutate(a=>{a.working=$('#working').value})});
+
 $('#attempt').onclick=()=>{if(mode==='mock'&&!running(session))return;mutate(a=>{a.attempted=!a.attempted});renderQuestion()};
 $('#flag').onclick=()=>{mutate(a=>{a.flag=!a.flag});$('#flag').textContent=item(session,q).flag?'✓ Flagged':'Flag to revisit';$('#flag').setAttribute('aria-pressed',!!item(session,q).flag)};
 $('#mark').onchange=()=>{if(running(session))return;const v=$('#mark').value,n=Number(v);mutate(a=>{if(v===''||!Number.isInteger(n)||n<0||n>20)delete a.mark;else a.mark=n});renderQuestion()};
