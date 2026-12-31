@@ -174,5 +174,5 @@ $('#library-tab').onclick=goLibrary;$('#back').onclick=goLibrary;$('#progress-ta
 setInterval(tick,500);
 const initial=new URLSearchParams(location.search),initialPaper=PAPERS.find(p=>p.id===initial.get('paper')),initialQ=Number(initial.get('q')),initialMode=initial.get('mode');
 if(initial.get('view')==='progress')goProgress();
-else if(initialPaper&&Number.isInteger(initialQ)&&initialQ>=1&&initialQ<=initialPaper.count&&['mock','practice'].includes(initialMode)){openPaper(initialPaper,initialMode==='mock'&&data.mocks[initialPaper.id]?'mock':'practice',initialQ)}
+else if(initialPaper&&Number.isInteger(initialQ)&&initialQ>=1&&initialQ<=initialPaper.count&&['mock','practice'].includes(initialMode)){openPaper(initialPaper,initialMode,initialQ)}
 else goLibrary();

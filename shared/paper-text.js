@@ -54,7 +54,7 @@ window.FreshText=(()=>{
    }
   }else FreshReader.mount(root,id,n,top);
   if(temporary.has(id))node(root,'small','Storage unavailable, session only');
-  if(locked)return mc;
+  if(locked||id.startsWith('step-'))return mc;
   const details=node(root,'details');
   node(details,'summary','Manage question text');
   node(details,'p','Use text you have permission to use. Saved in this browser only. Check equations and diagrams against the source.','pt-note');

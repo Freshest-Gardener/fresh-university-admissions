@@ -26,11 +26,77 @@ window.FreshReader=(()=>{
  }
  // Preserve mathematical baselines and embedded fonts. Browser text nodes carry
  // the glyphs, while rules, figures and other non-text paths use a separate layer.
+// Reflow prose while preserving the exact glyph positions inside mathematical runs.
+function stepFlow(box,page,top,left,scale,text,c,svg,pixels,h,n){
+ const H=page.getViewport({scale:1}).height,W=c.width;
+ const article=document.createElement('article');article.className='step-copy';
+ const tokens=[];
+ for(const item of text.items){
+  if(!item.str?.trim())continue;
+  const [a,b,,,x,y]=item.transform,Y=(H-y-top)*scale,X=(x-left)*scale,size=Math.hypot(a,b)*scale;
+  if(Y<0||Y>h||X<0||X>W)continue;
+  tokens.push({x:X,y:Y,r:X+item.width*scale,t:Y-.79*size,b:Y+.21*size,s:item.str.trim(),size})
+ }
+ const glyphs=[...svg.children].map(el=>({el,x:+el.getAttribute('x'),y:+el.getAttribute('y'),r:+el.getAttribute('x')+Number(el.getAttribute('textLength'))}));
+ // Include fraction bars and diagram strokes even where there are no letters.
+ const marks=[];
+ for(let y=0;y<h;y++){
+  let l=W,r=-1;
+  for(let x=0;x<W;x++)if(pixels[(y*W+x)*4]<205){l=Math.min(l,x);r=x}
+  if(r<0)continue;
+  const last=marks.at(-1);
+  if(last&&last.b>=y-1){last.b=y+1;last.x=Math.min(last.x,l);last.r=Math.max(last.r,r)}
+  else marks.push({x:l,r:r+1,t:y,b:y+1,mark:true})
+ }
+ const rows=[];
+ for(const token of [...tokens,...marks].sort((a,b)=>a.t-b.t)){
+  let row=rows.at(-1);
+  if(!row||token.t>row.b-2){row={t:token.t,b:token.b,items:[]};rows.push(row)}
+  row.items.push(token);row.b=Math.max(row.b,token.b)
+ }
+ function fragment(group){
+  const x=Math.max(0,Math.floor(Math.min(...group.map(i=>i.x)))-2),r=Math.min(W,Math.ceil(Math.max(...group.map(i=>i.r)))+3);
+  const t=Math.max(0,Math.floor(Math.min(...group.map(i=>i.t)))-4),b=Math.min(h,Math.ceil(Math.max(...group.map(i=>i.b)))+3);
+  const wrap=document.createElement('span');wrap.className='step-equation';
+  const cut=svg.cloneNode(false);cut.setAttribute('viewBox',[x,t,r-x,b-t].join(' '));
+  const label=group.filter(i=>i.s).map(i=>i.s).join(' ');
+  wrap.setAttribute('aria-label',label||'Question diagram');wrap.setAttribute('role','img');
+  for(const g of glyphs)if(g.y>=t&&g.y<=b&&g.x>=x-2&&g.x<r-1)cut.append(g.el.cloneNode(true));
+  if(group.some(i=>i.mark)){
+   const pic=document.createElement('canvas');pic.width=r-x;pic.height=b-t;
+   pic.getContext('2d').drawImage(c,x,t,r-x,b-t,0,0,r-x,b-t);wrap.append(pic)
+  }
+  wrap.style.width=(r-x)/22+'em';wrap.style.aspectRatio=(r-x)+'/'+(b-t);cut.setAttribute('aria-hidden','true');wrap.append(cut);if(label){const copy=document.createElement('span');copy.className='math-copy';copy.textContent=label;wrap.append(copy)}return wrap
+ }
+ let para,prev;
+ for(const row of rows){
+  const items=row.items.sort((a,b)=>a.x-b.x);
+  const isText=i=>i.s&&i.size>17&&/[a-zA-Z]{2,}/.test(i.s)&&!/[^\x20-\x7e’‘“”–—£°±π]/.test(i.s)&&!row.items.some(j=>j.mark&&j.r>i.x&&j.x<i.r);
+  const diagram=row.b-row.t>90;
+  const display=diagram||!items.some(isText);
+  if(!para||display||row.t-prev>17||/^\([ivxabc]+\)$/.test(items[0].s||'')){
+   para=document.createElement('p');article.append(para)
+  }
+  prev=row.b;
+  if(display){para.className='step-display';para.append(fragment(items));para=null;continue}
+  let pending=[];
+  function flush(){if(pending.length){para.append(fragment(pending),' ');pending=[]}}
+  for(const i of items){
+   if(i.s===String(n)&&i.x<55&&row===rows[0])continue;
+   if(isText(i)||i.s&&/^\([iIvVxabc]+\)$/.test(i.s)||i.s&&/^[.,;:!?]$/.test(i.s)){
+    flush();para.append(document.createTextNode(i.s+' '))
+   }else pending.push(i)
+  }
+  flush()
+ }
+ if(!article.textContent.trim())throw Error('No readable text');
+ box.replaceChildren(article)
+}
  async function question(id,n,box){
   const [,,,number,top,end]=FreshParts[id][n-1],page=await (await book(id)).getPage(number);
-  return renderPage(page,box,'Question '+n,top,end,40,35)
+  return renderPage(page,box,'Question '+n,top,end,40,35,id.startsWith("step-")?n:0)
  }
- async function renderPage(page,box,label,top=0,end=page.getViewport({scale:1}).height,left=0,right=0){
+ async function renderPage(page,box,label,top=0,end=page.getViewport({scale:1}).height,left=0,right=0,stepNumber=0){
   const scale=2, viewport=page.getViewport({scale}),width=viewport.width/scale-left-right;
   const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
   c.width=Math.ceil(width*scale);c.height=(end-top)*scale;
@@ -62,6 +128,7 @@ window.FreshReader=(()=>{
   for(let i=pixels.length-4;i>=0;i-=4)if(pixels[i]<190){bottom=Math.floor(i/4/c.width)+1;break}
   for(const t of svg.children)bottom=Math.max(bottom,+t.getAttribute('y')+parseFloat(t.style.fontSize)*.35);
   const h=Math.min(c.height,Math.ceil(bottom+12));
+  if(stepNumber)return stepFlow(box,page,top,left,scale,text,c,svg,pixels,h,stepNumber);
   svg.setAttribute('viewBox','0 0 '+c.width+' '+h);
   svg.setAttribute('aria-label',label);
   const paper=document.createElement('div');paper.className='fresh-extract';
@@ -90,12 +157,13 @@ window.FreshReader=(()=>{
     if(!available(id))throw Error();
     await question(id,n,box);
     let z=100;
-    for(const [label,d] of [['A−',-20],['A+',20]])button(top,label,()=>{z=Math.max(100,Math.min(240,z+d));box.firstChild.style.width=z+'%'});
+    for(const [label,d] of [['A−',-20],['A+',20]])button(top,label,()=>{z=Math.max(100,Math.min(240,z+d));if(id.startsWith('step-'))box.firstChild.style.fontSize=1.15*z/100+'rem';else box.firstChild.style.width=z+'%'});
     controls.textContent='© UCLES · '+(local.has(id)?'Your copy':'Source via PMT');
    }catch(e){
     if(local.has(id)){local.delete(id);current=null;box.textContent='Could not read this edition. Check the year, paper number and page count.'}
     else box.textContent=source(id)?'Question text could not load. Check your connection or use your own copy.':'This publisher blocks direct reading. Choose your copy once for this session to display each question here.';
     if(source(id))button(controls,'Retry',draw);
+    if(id.startsWith('step-')){box.textContent='Question unavailable. Check your internet connection and retry.';return}
     const input=document.createElement('input');input.type='file';input.accept='application/pdf';input.hidden=true;
     controls.append(input);button(controls,'Read my copy',()=>input.click());
     input.onchange=()=>{const f=input.files[0];if(!f)return;local.set(id,f);current=null;draw()};
