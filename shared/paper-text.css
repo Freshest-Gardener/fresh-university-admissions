@@ -1,0 +1,12 @@
+.paper-text{min-width:0;margin:0 0 1.2rem;overflow-wrap:anywhere;text-align:left;color:inherit}
+.pt-top,.pt-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:9px 0}
+.pt-top strong{flex:1;font-size:.84rem;min-width:115px;color:var(--accent,var(--gold))}
+.paper-text button{padding:6px 11px;font-size:.88rem;min-height:34px;margin:0}
+.paper-text button[aria-pressed=true]{border-color:var(--accent,var(--gold));box-shadow:inset 0 -2px var(--accent,var(--gold))}
+.pt-body{white-space:pre-wrap;font:1.18rem/1.7 Georgia,serif;padding:16px 0;user-select:text;border-block:1px solid var(--line,var(--border));margin-bottom:12px}
+.paper-text small,.paper-text .pt-note{font-size:.89rem;color:var(--muted,var(--quiet));line-height:1.5}
+.paper-text details{margin:12px 0}.paper-text summary{font-weight:650;cursor:pointer;color:var(--accent,var(--gold))}
+.paper-text label{display:block;font-size:.9rem}.paper-text textarea{box-sizing:border-box;display:block;min-height:9rem;width:100%;padding:10px;font:1rem/1.5 Georgia,serif;border:1px solid var(--line,var(--border));border-radius:10px;color:inherit;background:transparent;margin:8px 0}
+.paper-text input[type=file]{max-width:100%}.paper-text [hidden]{display:none!important}
+.native-options.pt-answers button{white-space:pre-wrap;text-align:left;overflow-wrap:anywhere}
+.pt-answers button[hidden]{display:none!important}

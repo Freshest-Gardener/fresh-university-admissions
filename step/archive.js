@@ -8,7 +8,7 @@ let data={practice:{},mocks:{},past:[]},storageOK=true;
 try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(raw&&typeof raw==='object')data={practice:raw.practice||{},mocks:raw.mocks||{},past:Array.isArray(raw.past)?raw.past:[]}}catch{storageOK=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(data));storageOK=true}catch{storageOK=false}$('#storage-warning').hidden=storageOK;$('#saved-status').textContent=storageOK?'Work saves on this device.':'Storage unavailable. Copy your working.'}
 $('#storage-warning').hidden=storageOK;
-let current=null,q=1,session=null,mode='practice',localURL=null;
+let current=null,q=1,session=null,mode='practice';
 const qs=s=>s.questions||={};
 const item=(s,n)=>qs(s)[n]||={};
 const touched=x=>!!(x.attempted||x.working?.trim()||x.flag||Number.isInteger(x.mark)||x.reflection?.trim());
@@ -39,7 +39,7 @@ function showResults(){
 let currentVideo=null;
 function resetVideo(){currentVideo=null;$('#video-frame').src='about:blank';$('#video-frame').hidden=true;$('#video-load').textContent='Play video walkthrough';$('#question-video').hidden=true}
 function renderVideo(){const v=!running(session)&&VIDEO_SOLUTIONS[current.id+'-'+q];if(!v){resetVideo();return}if(currentVideo===v[0])return;resetVideo();currentVideo=v[0];$('#question-video').hidden=false;$('#video-credit').textContent='External educational video · '+v[1];$('#video-fallback').href='https://www.youtube.com/watch?v='+currentVideo}
-function resetReader(){resetVideo();if(localURL){URL.revokeObjectURL(localURL);localURL=null}$('#viewer').src='about:blank';$('#viewer').hidden=true;$('#localpdf').value='';$('#viewer-note').textContent='';$('#preview').textContent='Show source PDF'}
+function resetReader(){resetVideo();$('#question-text').replaceChildren()}
 function goLibrary(){current=null;session=null;resetReader();showView('library');renderLibrary()}
 function goProgress(){current=null;session=null;resetReader();showView('progress');renderProgress()}
 function openPaper(p,kind,n=1,forceNew=false,results=false){
@@ -47,6 +47,7 @@ function openPaper(p,kind,n=1,forceNew=false,results=false){
  if(kind==='mock'){
   s=data.mocks[p.id];expire(s);
   if(forceNew||!s){
+   if(FreshText.count('step-'+p.id,p.count)<p.count&&!confirm('Some questions have no text loaded. Start the timer using your own paper? Cancel to add text in Practise first.'))return;
    if(s?.finished){if(!confirm('Start a new mock? Your previous self-marked result will stay in your history; its per-question workspace will be replaced.'))return;data.past.push({id:p.id,finished:s.finished,score:best(s),marked:markedCount(s)})}
    if(!s||forceNew){s=data.mocks[p.id]={questions:{},deadline:Date.now()+10800000,finished:null};save()}
   }
@@ -60,6 +61,7 @@ function renderLibrary(){
  for(const p of list){
   const a=progressFor(p),m=data.mocks[p.id];expire(m);
   const c=el('div',undefined,'paper');c.append(el('div',p.year+(p.paper===1?' · Historical paper':''),'eyebrow'),el('h3','STEP '+p.paper),el('div',p.count+' questions · 180 min · 120 marks','quiet'));
+  c.append(el('small',FreshText.count('step-'+p.id,p.count)+' / '+p.count+' available as text','quiet'));
   const bar=el('div',undefined,'bar'),fill=el('i');fill.style.width=100*a.attempted/p.count+'%';bar.append(fill);c.append(bar,el('div',a.attempted+' / '+p.count+' started · '+a.flagged+' flagged','quiet'));
   const first=topicFilter==='all'?1:QUESTION_TAGS[p.id].findIndex(t=>t.includes(topicFilter))+1;
   if(topicFilter!=='all'){const matched=QUESTION_TAGS[p.id].map((t,i)=>t.includes(topicFilter)?i+1:null).filter(Boolean);c.append(el('div','Matches: Q'+matched.join(', Q'),'quiet'))}
@@ -80,6 +82,8 @@ function renderBeyond(){const id=$('#topic').value||questionTopics(current.id,q)
 function renderQuestion(){
  const a=item(session,q),active=running(session),readOnly=mode==='mock'&&!active;
  $('#question-title').textContent='Question '+q;$('#question-section').textContent=sectionOf(current,q);renderChips($('#question-topics'),current,q,mode,active);$('#topic-lock').hidden=!active;
+ const paper=current,num=q;
+ FreshText.mount($('#question-text'),{id:'step-'+paper.id,n:num,total:paper.count,title:paper.year+' STEP '+paper.paper,locked:active,refresh:()=>{if(current===paper&&q===num)renderQuestion()}});
  $('#working').value=a.working||'';$('#working').readOnly=readOnly;
  $('#attempt').textContent=a.attempted?'✓ Attempted':'Mark attempted';$('#attempt').setAttribute('aria-pressed',!!a.attempted);$('#attempt').disabled=readOnly;
  $('#flag').textContent=a.flag?'✓ Flagged':'Flag to revisit';$('#flag').setAttribute('aria-pressed',!!a.flag);
@@ -111,7 +115,7 @@ function tick(){
 function mutate(fn){if(!session)return;const a=item(session,q);fn(a);save();drawQuestions();scoreText()}
 $('#working').addEventListener('input',()=>{if(mode==='mock'&&!running(session))return;mutate(a=>{a.working=$('#working').value})});
 $('#attempt').onclick=()=>{if(mode==='mock'&&!running(session))return;mutate(a=>{a.attempted=!a.attempted});renderQuestion()};
-$('#flag').onclick=()=>{mutate(a=>{a.flag=!a.flag});renderQuestion()};
+$('#flag').onclick=()=>{mutate(a=>{a.flag=!a.flag});$('#flag').textContent=item(session,q).flag?'✓ Flagged':'Flag to revisit';$('#flag').setAttribute('aria-pressed',!!item(session,q).flag)};
 $('#mark').onchange=()=>{if(running(session))return;const v=$('#mark').value,n=Number(v);mutate(a=>{if(v===''||!Number.isInteger(n)||n<0||n>20)delete a.mark;else a.mark=n});renderQuestion()};
 $('#topic').onchange=()=>{if(running(session))return;mutate(a=>{a.topic=$('#topic').value});renderBeyond()};
 $('#reflection').oninput=()=>{if(running(session))return;mutate(a=>{a.reflection=$('#reflection').value})};
@@ -120,8 +124,6 @@ $('#next').onclick=()=>{if(q<current.count){q++;renderQuestion()}};
 $('#finish').onclick=()=>{if(running(session)&&confirm('Finish this timed mock? Your working will become read-only and marking resources will be unlocked.')){session.finished=Date.now();save();renderStudio();showResults()}};
 $('#video-load').onclick=()=>{if(!currentVideo||running(session))return;const f=$('#video-frame');if(f.hidden){f.src='https://www.youtube-nocookie.com/embed/'+currentVideo;f.hidden=false;$('#video-load').textContent='Close video'}else{f.hidden=true;f.src='about:blank';$('#video-load').textContent='Play video walkthrough'}};
 $('#summary-button').onclick=showResults;$('#review-paper').onclick=()=>enterReview(Array.from({length:current.count},(_,i)=>i+1).find(n=>touched(item(session,n)))||1);
-$('#preview').onclick=()=>{if($('#viewer').hidden){$('#viewer').src=localURL||current.url+'#toolbar=1';$('#viewer').hidden=false;$('#preview').textContent='Hide source PDF';$('#viewer-note').textContent='If the browser cannot display the document, use Original paper or load a local PDF.'}else{$('#viewer').hidden=true;$('#preview').textContent='Show source PDF'}};
-$('#localpdf').onchange=()=>{const f=$('#localpdf').files[0];if(!f)return;if(f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf')){$('#viewer-note').textContent='Choose a PDF file.';return}if(localURL)URL.revokeObjectURL(localURL);localURL=URL.createObjectURL(f);$('#viewer').src=localURL;$('#viewer').hidden=false;$('#preview').textContent='Hide source PDF';$('#viewer-note').textContent='Local copy shown only on this device. It is not uploaded or stored by Fresh.'};
 function renderProgress(){
  let total=0,markedTotal=0,review=[],performance=new Map();
  const summary=[];
