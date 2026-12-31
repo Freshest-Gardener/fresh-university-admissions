@@ -43,8 +43,9 @@ function setProblem(p){
  $('#note').textContent=p.note||topic.method;
  $('#draft').parentElement.hidden=!!p.num;$('#work').replaceChildren();
  if(p.num)FreshWork.mount($('#work'),[p.title,p.labels||'Working',p.board||''],s,false,()=>persist(p));
+ $('#written summary').textContent=p.check?'Analysis & assumptions':'Solution & method';
  $('#written').hidden=!p.solution.length;$('#guided').hidden=p.solution.length<2;
- $('#difficulty').textContent=p.num?'Question '+p.num+' · '+p.group:'STEP '+p.level+' · Original challenge';$('#problem-title').textContent=p.title;rich($('#problem-text'),p.question);
+ $('#difficulty').textContent=p.num?(p.check?'Check the assumptions · Question ':'Question ')+p.num+' · '+p.group:'STEP '+p.level+' · Original challenge';$('#problem-title').textContent=p.title;rich($('#problem-text'),p.question);
  $('#draft').value=s.draft||'';$('#written').open=false;$('#guided').open=false;$('#hints').replaceChildren();$('#solution-steps').replaceChildren();
  p.hints.forEach((h,i)=>{const d=make('details');d.append(make('summary','Hint '+(i+1)),rich(make('p'),h));$('#hints').append(d)});
  p.solution.forEach(x=>$('#solution-steps').append(rich(make('li'),x)));
@@ -59,7 +60,7 @@ function refreshStatus(){
  $('#jump').onchange=e=>setProblem(subset.find(p=>p.id===e.target.value));
  $('#prev-q').disabled=idx===0;$('#next-q').disabled=idx===subset.length-1;
  $('#prev-q').onclick=()=>setProblem(subset[idx-1]);$('#next-q').onclick=()=>setProblem(subset[idx+1]);
- box.replaceChildren();for(const p of subset){const ps=state(p),b=button(p.title,()=>selectProblem(p));b.setAttribute('aria-pressed',p.id===problem.id);b.prepend(make('small',(p.num?'Q'+p.num:'STEP '+p.level)+(ps.done?' · Solved':ps.retry?' · Revisit':'')));box.append(b)}
+ box.replaceChildren();for(const p of subset){const ps=state(p),b=button(p.title,()=>selectProblem(p));b.setAttribute('aria-pressed',p.id===problem.id);b.prepend(make('small',(p.num?'Q'+p.num+(p.check?' · Check assumptions':''):'STEP '+p.level)+(ps.done?' · Solved':ps.retry?' · Revisit':'')));box.append(b)}
 }
 function renderTopic(t){
  topic=t;$('#catalogue').hidden=true;$('#topic-detail').hidden=false;
