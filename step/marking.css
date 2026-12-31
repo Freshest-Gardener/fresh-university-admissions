@@ -17,3 +17,7 @@ aside.sheet{position:sticky;top:12px;max-height:94vh;overflow:auto;margin:0}
 #status{color:var(--mint);margin:10px 0}
 #status button{margin-left:10px}
 @media(max-width:810px){.columns{display:block}aside.sheet{position:static;max-height:none;margin-bottom:24px}.hero{display:block}.pick>*{flex:1}#tabs{display:flex;flex-wrap:wrap}#tabs button{font-size:14px}#back{float:right;margin-top:-46px}.pick select{min-width:0}}
+
+.math-line{overflow:auto;margin:5px 0;max-width:100%;min-height:1.35em}
+.math-line .fresh-extract{filter:invert(1);mix-blend-mode:screen;width:var(--width);min-width:540px}
+.prose h3{scroll-margin-top:24px}

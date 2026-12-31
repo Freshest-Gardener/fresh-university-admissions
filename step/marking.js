@@ -60,19 +60,42 @@ function search(){
  if(!m.childElementCount)m.textContent='No matching passages'
 }
 $('find').oninput=search;
-function paragraphs(text){
+function paragraphs(text,height,num){
  const rows=[];let prev;
  for(const item of text.items){
   const s=item.str?.replace(/[\x00-\x1f\u00a0]/g,' ').trim();if(!s)continue;
   const [a,b,,,x,y]=item.transform,size=Math.hypot(a,b);
   if(y<47&&/^\d+$/.test(s))continue;
+  const bad=/[\u0500-\u1fff\ue000-\uf8ff\ufffd\u{1d400}-\u{1d7ff}]/u.test(s)||size<8&&/\d/.test(s)||/^[=+÷×∫√]$/.test(s);
+  const top=height-y-size*.85,bottom=height-y+size*.22;
   if(!prev||Math.abs(prev.y-y)>Math.max(3,size*.45)||x<prev.x-20){
-   prev={s,x,y,size,end:x+item.width};rows.push(prev)
-  }else{prev.s+=(x-prev.end>1.3?' ':'')+s;prev.end=x+item.width}
+   prev={s,x,y,size,end:x+item.width,top,bottom,bad};rows.push(prev)
+  }else{
+   prev.s+=(x-prev.end>1.3?' ':'')+s;prev.end=x+item.width;prev.bad||=bad;
+   prev.top=Math.min(prev.top,top);prev.bottom=Math.max(prev.bottom,bottom)
+  }
+ }
+ // Keep stacked fractions, powers and the inline illustration together.
+ rows.sort((a,b)=>a.top-b.top);
+ const bands=[];
+ for(const row of rows){
+  const prior=bands.at(-1);
+  if(prior&&row.top<prior.bottom-2.5){
+   prior.s+=' '+row.s;prior.bad=true;prior.bottom=Math.max(prior.bottom,row.bottom)
+  }else bands.push(row)
  }
  const out=[];let last;
- for(const row of rows){
-  const s=row.s.replace(/\s+/g,' ');
+ for(let i=0;i<bands.length;i++){
+  const row=bands[i],s=row.s.replace(/\s+/g,' ');
+  const illustration=paper.id==='2021-3'&&type==='report'&&num===9&&row.top<278&&row.bottom>254;
+  if(row.bad||illustration){
+   const top=Math.max(0,Math.floor(illustration?253:Math.max(row.top-4,((bands[i-1]?.bottom||0)+row.top)/2)));
+   const bottom=Math.min(height,Math.ceil(illustration?279:Math.min(row.bottom+4,((bands[i+1]?.top||height)+row.bottom)/2)));
+   if(out.at(-1)?.bottom&&top-out.at(-1).bottom<6){
+    out.at(-1).bottom=bottom;out.at(-1).s+=' '+s
+   }else out.push({s,top,bottom});
+   last=null;continue
+  }
   const heading=/^(?:Q(?:uestion|s\.?)?\s*\d+(?:\s*[-&–]\s*\d+)?[.:]?|general comments?|\d+\.)$/i.test(s)||(/^STEP\b/i.test(s)&&s.length<75);
   if(!last||heading||last.heading||last.y-row.y>row.size*1.6||row.y>last.y+5||last.end<410||row.size>14)out.push({heading,s});
   else out.at(-1).s+=' '+s;
@@ -83,32 +106,55 @@ function paragraphs(text){
 async function section(doc,num,gen,questions,formatted){
  const page=await doc.getPage(num),text=await page.getTextContent();
  if(gen!==version)return;
- const blocks=paragraphs(text),plain=blocks.map(b=>b.s).join(' ');
+ const blocks=paragraphs(text,page.getViewport({scale:1}).height,num),plain=blocks.map(b=>b.s).join(' ');
  const node=add($('reading'),'section','','entry'),head=add(node,'div','','heading-row');
  const title=questions.length?'Q'+questions[0]+(questions.length>1?'–'+questions.at(-1):'')+' · ':''; 
  add(head,'span',title+'Page '+num,'eyebrow');
  const toggle=add(head,'button',''),body=add(node,'div','');
- const mathLayout=blocks.some(b=>/^[=+÷×∫√]$/.test(b.s))||text.items.some(x=>x.str?.trim()&&Math.hypot(...x.transform.slice(0,2))<8&&/[0-9]/i.test(x.str)&&x.transform[5]>55);
- let exact=formatted||mathLayout||plain.length<30||/[\u0500-\u1fff\ue000-\uf8ff\ufffd\u{1d400}-\u{1d7ff}]/u.test(plain),busy=false,ready=false;
+ let exact=formatted,busy=false,pieces=[];
  const entry={num,text:plain,node,show:async()=>{
-  if(!exact||busy||ready||gen!==version)return;
-  busy=true;const target=add(body,'div','Loading notation…');
-  try{await FreshReader.renderPage(page,target,'Page '+num);ready=true}
-  catch{target.textContent='Unable to format this page. ';add(target,'button','Retry').onclick=()=>{target.remove();entry.show()}}
-  finally{busy=false}
+  if(busy||gen!==version)return;
+  busy=true;
+  try{
+   for(const piece of pieces){
+    if(gen!==version||piece.ready)continue;
+    const {target,block}=piece;
+    try{
+     if(block)await FreshReader.renderPage(page,target,'Mathematical notation',block.top,block.bottom,32,32);
+     else await FreshReader.renderPage(page,target,'Page '+num);
+     piece.ready=true
+    }catch{
+     target.textContent='Unable to load notation. ';
+     add(target,'button','Retry').onclick=()=>entry.show()
+    }
+   }
+  }finally{busy=false}
  }};
  function display(){
-  body.replaceChildren();ready=false;
+  observer.unobserve(node);body.replaceChildren();pieces=[];
   body.className=exact?'facsimile':'prose';toggle.textContent=exact?'Read as text':'Show typeset maths';
-  toggle.hidden=!plain.trim();
-  if(exact){const v=page.getViewport({scale:1});body.style.aspectRatio=v.width+'/'+v.height;observer.observe(node)}
-  else{
-   observer.unobserve(node);body.style.aspectRatio='';
-   if(formatted||mathLayout||/[\u0500-\u1fff\ue000-\uf8ff\ufffd\u{1d400}-\u{1d7ff}]/u.test(plain))add(body,'div','Check equations and tables in the typeset view.','quiet');
-   for(const b of blocks)add(body,b.heading?'h3':'p',b.s)
+  toggle.hidden=!formatted||!plain.trim();
+  const v=page.getViewport({scale:1});
+  if(exact){
+   body.style.aspectRatio=v.width+'/'+v.height;
+   pieces.push({target:add(body,'div','Loading notation…')})
+  }else{
+   body.style.aspectRatio='';
+   if(formatted)add(body,'div','Check equations and tables in the typeset view.','quiet');
+   for(const block of blocks){
+    if(block.bottom&&!formatted){
+     const target=add(body,'div','','math-line');
+     target.style.aspectRatio=(v.width-64)+'/'+(block.bottom-block.top);
+     pieces.push({target,block})
+    }else{
+     const label=!formatted&&block.s.match(/^(Q(?:uestion|s\.?)?\s*\d+(?:\s*[-&–]\s*\d+)?[.:]?|\d+\.)\s+(.+)$/i);
+     if(label){add(body,'h3',label[1]);add(body,'p',label[2])}
+     else add(body,block.heading?'h3':'p',block.s)
+    }
+   }
   }
+  if(pieces.length)observer.observe(node)
  }
- toggle.onclick=()=>{if(busy)return;exact=!exact;display();entry.show()};
  entries.push(entry);display()
 }
 async function open(full=false){
