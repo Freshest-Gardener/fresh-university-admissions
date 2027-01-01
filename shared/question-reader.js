@@ -4,6 +4,7 @@ window.FreshReader=(()=>{
  let library,current,documentTask;
  const local=new Map();
  function source(id){
+  if(window.STEP_SOURCES?.[id])return STEP_SOURCES[id];
   if(id.startsWith('step-'))return 'https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/'+id.slice(5).replace('-','%20STEP%20')+'.pdf';
   if(!/^tmua-(2016|2023)/.test(id))return 'https://pmt.physicsandmathstutor.com/download/Admissions/TMUA/Papers/TMUA%20'+encodeURIComponent(id.slice(5))+'.pdf';
  }
@@ -94,6 +95,12 @@ function stepFlow(box,page,top,left,scale,text,c,svg,pixels,h,n){
 }
  async function question(id,n,box){
   const [,,,number,top,end]=FreshParts[id][n-1],page=await (await book(id)).getPage(number);
+  if(id==='step-2023-3'&&n===8){
+   const next=await (await book(id)).getPage(11), extra=document.createElement('div');
+   await renderPage(page,box,'Question 8',top,end,40,35,n);
+   await renderPage(next,extra,'Question 8 continued',80,780,40,35,n);
+   box.firstChild.append(...extra.firstChild.childNodes);return
+  }
   return renderPage(page,box,'Question '+n,top,end,40,35,id.startsWith("step-")?n:0)
  }
  async function renderPage(page,box,label,top=0,end=page.getViewport({scale:1}).height,left=0,right=0,stepNumber=0){
@@ -158,7 +165,7 @@ function stepFlow(box,page,top,left,scale,text,c,svg,pixels,h,n){
     await question(id,n,box);
     let z=100;
     for(const [label,d] of [['A−',-20],['A+',20]])button(top,label,()=>{z=Math.max(100,Math.min(240,z+d));if(id.startsWith('step-'))box.firstChild.style.fontSize=1.15*z/100+'rem';else box.firstChild.style.width=z+'%'});
-    controls.textContent='© UCLES · '+(local.has(id)?'Your copy':'Source via PMT');
+    controls.textContent='© UCLES · '+(local.has(id)?'Your copy':window.STEP_SOURCES?.[id]?'Source via Azim Tutors':'Source via PMT');
    }catch(e){
     if(local.has(id)){local.delete(id);current=null;box.textContent='Could not read this edition. Check the year, paper number and page count.'}
     else box.textContent=source(id)?'Question text could not load. Check your connection or use your own copy.':'This publisher blocks direct reading. Choose your copy once for this session to display each question here.';

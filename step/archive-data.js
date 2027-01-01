@@ -62,3 +62,19 @@ const VIDEO_SOLUTIONS={
  '2015-3-2':['Uq3unQaAdKE','Mathematics at Cambridge'],
  '2022-3-11':['hJD8SCojvx0','Square Root Maths']
 };
+
+PAPERS.push({"id": "2023-2", "year": 2023, "paper": 2, "count": 12, "url": "https://www.azimtutors.org/__l5e/assets-v1/a679d4fc-3985-468b-bb4e-1cee91575ccd/STEP-STEP-2023-STEP-2-Question-paper.pdf", "resources": [["Report & mark scheme", "https://www.azimtutors.org/__l5e/assets-v1/b4e4e2c1-cf18-40d1-930d-55c0705afc1a/STEP-STEP-2023-STEP-2-Mark-scheme.pdf"]]});
+
+PAPERS.push({"id": "2023-3", "year": 2023, "paper": 3, "count": 12, "url": "https://www.azimtutors.org/__l5e/assets-v1/4beda955-7911-46b7-b3c8-23b68261e84a/STEP-STEP-2023-STEP-3-Question-paper.pdf", "resources": [["Report & mark scheme", "https://www.azimtutors.org/__l5e/assets-v1/2e4fb3e3-7dac-4c64-83db-74eb8c655a42/STEP-STEP-2023-STEP-3-Mark-scheme.pdf"]]});
+
+PAPERS.push({"id": "2024-2", "year": 2024, "paper": 2, "count": 12, "url": "https://www.azimtutors.org/__l5e/assets-v1/85cde7d1-3f06-45b8-939a-40baec96986c/STEP-STEP-2024-STEP-2-Question-paper.pdf", "resources": [["Report & mark scheme", "https://www.azimtutors.org/__l5e/assets-v1/86d70f85-265a-420a-ad47-055928fbb130/STEP-STEP-2024-STEP-2-Mark-scheme.pdf"]]});
+
+PAPERS.push({"id": "2024-3", "year": 2024, "paper": 3, "count": 12, "url": "https://www.azimtutors.org/__l5e/assets-v1/3ee0b074-ff31-4a9f-8195-9e62eb18141a/STEP-STEP-2024-STEP-3-Question-paper.pdf", "resources": [["Report & mark scheme", "https://www.azimtutors.org/__l5e/assets-v1/69c3014f-817b-4315-9e1c-138ceeb4e788/STEP-STEP-2024-STEP-3-Mark-scheme.pdf"]]});
+
+PAPERS.push({"id": "2025-2", "year": 2025, "paper": 2, "count": 12, "url": "https://www.azimtutors.org/__l5e/assets-v1/cedd33ad-c8dd-4e72-b891-5a8c9207449c/STEP-STEP-2025-STEP-2-Question-paper.pdf", "resources": [["Examiner report", "https://www.azimtutors.org/__l5e/assets-v1/e919ac03-8fba-464b-bfef-f22d3c30d85b/STEP-STEP-2025-STEP-2-Examiner-report.pdf"], ["Official mark scheme", "https://www.azimtutors.org/__l5e/assets-v1/2a721270-088e-4d1a-8726-87e5c912808e/STEP-STEP-2025-STEP-2-Mark-scheme.pdf"]]});
+
+PAPERS.push({"id": "2025-3", "year": 2025, "paper": 3, "count": 12, "url": "https://www.azimtutors.org/__l5e/assets-v1/8a3d979f-926d-49ed-ba38-f672681e80ed/STEP-STEP-2025-STEP-3-Question-paper.pdf", "resources": [["Examiner report", "https://www.azimtutors.org/__l5e/assets-v1/237e5aad-0b7d-47b2-a8ec-9c2502f816f0/STEP-STEP-2025-STEP-3-Examiner-report.pdf"], ["Official mark scheme", "https://www.azimtutors.org/__l5e/assets-v1/b0c8fcd5-3517-40c7-822b-2b93f2b847c9/STEP-STEP-2025-STEP-3-Mark-scheme.pdf"]]});
+
+PAPERS.push({"id": "2026-2", "year": 2026, "paper": 2, "count": 12, "url": "https://www.azimtutors.org/__l5e/assets-v1/a2359f7d-8852-4c57-bc40-3c98e4c6f0df/STEP-STEP-2026-STEP-2-Question-paper.pdf", "resources": []});
+
+PAPERS.push({"id": "2026-3", "year": 2026, "paper": 3, "count": 12, "url": "https://www.azimtutors.org/__l5e/assets-v1/c3ddf98f-df1a-40ab-96ee-495f52b9663a/STEP-STEP-2026-STEP-3-Question-paper.pdf", "resources": []});

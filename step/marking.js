@@ -3,7 +3,7 @@ function add(parent,tag,text,cls){
  const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e
 }
 const params=new URLSearchParams(location.search);
-const initial=PAPERS.find(p=>p.id===params.get('paper'))||PAPERS.at(-2);
+const initial=PAPERS.find(p=>p.year<2026&&p.id===params.get('paper'))||PAPERS.find(p=>p.id==='2025-2');
 const names={report:'Examiner report',scheme:'Mark scheme',solutions:'Worked solutions'};
 const starts={
  2015:{report:[3,8,11,14],scheme:[4,18,45,71],solutions:[4,10,15,21]},
@@ -12,11 +12,20 @@ const starts={
 };
 // First source page discussing each question, including grouped commentary.
 const locations={
+ '2025-2':[3,5,6,7,9,10,11,12,14,16,17,19],'2025-3':[3,5,7,9,11,12,13,15,16,17,19,21],
  '2015-1':[4,4,5,5,5,5,6,6,6,6,6,7,7],'2015-2':[8,8,8,8,9,9,9,9,10,10,10,10,10],'2015-3':[11,11,11,11,11,11,12,12,12,12,12,13,13],
  '2016-1':[6,6,7,7,7,7,8,8,8,9,9,9,9],'2016-2':[10,10,10,10,11,11,11,11,11,11,12,12,12],'2016-3':[13,13,13,14,14,14,14,15,15,15,15,15,16],
  '2017-1':[5,5,6,6,6,7,7,7,8,8,8,8,9],'2017-2':[11,11,11,12,12,13,13,14,14,14,14,15,15],'2017-3':[16,16,16,17,17,17,18,18,18,19,19,19,19]
 };
-function questionPages(p){return locations[p.id]||Array.from({length:p.count},(_,i)=>i+(p.year===2022||p.paper===1?4:3))}
+const schemeStarts={
+ '2023-2':[17,19,20,21,23,24,25,26,27,28,29,31],
+ '2023-3':[17,20,22,24,27,29,32,34,36,38,40,42],
+ '2024-2':[17,19,20,21,22,23,25,27,29,30,31,32],
+ '2024-3':[17,20,24,27,29,31,34,36,38,42,44,46],
+ '2025-2':[2,9,16,23,31,37,45,51,55,63,68,74],
+ '2025-3':[2,10,16,23,34,47,51,60,66,72,80,88]
+};
+function questionPages(p){if(type==='scheme'&&schemeStarts[p.id])return schemeStarts[p.id];return locations[p.id]||Array.from({length:p.count},(_,i)=>i+(p.year>=2022||p.paper===1?4:3))}
 function sources(p){
  const lookup=label=>p.resources.find(([s])=>s===label)?.[1];
  const both=lookup('Report & mark scheme');
@@ -31,7 +40,7 @@ function setPaper(){
  if(!sources(paper)[type])type='report';
  open()
 }
-for(let y=2022;y>=2015;y--)add($('year'),'option',y).value=y;
+for(let y=2025;y>=2015;y--)add($('year'),'option',y).value=y;
 $('year').value=paper.year;
 $('year').onchange=()=>{const list=PAPERS.filter(p=>p.year===+$('year').value);paper=list.find(p=>p.paper===paper.paper)||list[0];q=0;setPaper()};
 $('paper').onchange=()=>{paper=PAPERS.find(p=>p.id===$('paper').value);q=0;setPaper()};
@@ -156,7 +165,7 @@ async function open(full=false){
  for(const key of ['tabs','jump','reading','matches'])$(key).replaceChildren();
  $('find').value='';$('edition').textContent=p.year+' · STEP '+p.paper;
  $('title').textContent=names[kind];$('status').textContent='Loading marking guidance…';
- $('credit').textContent=p.year+' STEP '+p.paper+' · © UCLES · via Physics & Maths Tutor';
+ $('credit').textContent=p.year+' STEP '+p.paper+(p.year>=2023?' · Cambridge · via Azim Tutors':' · © UCLES · via Physics & Maths Tutor');
  for(const [k,u] of Object.entries(urls))if(u){
   const button=add($('tabs'),'button',names[k]);button.setAttribute('aria-pressed',k===kind);button.onclick=()=>{type=k;open()}
  }
@@ -175,24 +184,24 @@ async function open(full=false){
   const doc=await task.promise;if(gen!==version)return;
   const range=starts[p.year]?.[kind];let first=1,last=doc.numPages;
   if(range&&!full){first=range[p.paper-1];last=range[p.paper]-1}
-  if(p.year===2022){if(kind==='report')last=15;else first=16}
+  if(p.year>=2022&&p.year<=2024){if(kind==='report')last=15;else first=16}
   if(range){
    $('credit').append(' · ');add($('credit'),'button',full?'Only STEP '+p.paper:'Read full year').onclick=()=>open(!full)
   }
-  const qp=questionPages(p),target=kind==='report'&&q&&!full?qp[q-1]:0;
+  const indexed=kind==='report'||kind==='scheme'&&schemeStarts[p.id],qp=questionPages(p),target=indexed&&q&&!full?qp[q-1]:0;
   add($('jump'),'option','Beginning').value=first;
-  if(kind==='report')qp.forEach((n,i)=>add($('jump'),'option','Question '+(i+1)).value='q'+(i+1));
+  if(indexed)qp.forEach((n,i)=>add($('jump'),'option','Question '+(i+1)).value='q'+(i+1));
   for(let i=first;i<=last;i++)add($('jump'),'option','Page '+i).value=i;
   if(target)$('jump').value='q'+q;
   for(let i=first;i<=last;i++){
    if(gen!==version)return;
-   const questions=kind==='report'?qp.flatMap((n,j)=>n===i?[j+1]:[]):[];
+   const questions=indexed?qp.flatMap((n,j)=>n===i?[j+1]:[]):[];
    await section(doc,i,gen,questions,kind!=='report'||full&&(i<range[0]||i>=range[3]));
    if(gen!==version)return;
+   if(i===target)go(target,q);
    $('status').textContent='Reading '+(i-first+1)+' of '+(last-first+1)+' pages…'
   }
   $('status').textContent='';search();
-  if(target)go(target,q)
  }catch{
   if(gen!==version)return;
   task?.destroy().catch(()=>{});task=null;

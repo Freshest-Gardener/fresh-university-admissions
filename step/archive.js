@@ -20,7 +20,7 @@ const markedCount=s=>entries(s).filter(marked).length;
 const running=s=>!!(s?.deadline&&!s.finished);
 function expire(s){if(running(s)&&Date.now()>=s.deadline){s.finished=s.deadline;save();return true}return false}
 function progressFor(p){let all=new Map();for(const s of [data.practice[p.id],data.mocks[p.id]])for(const [n,x] of Object.entries(s?.questions||{})){if(touched(x)){const a=all.get(n)||{flag:false,marked:false};all.set(n,{flag:a.flag||!!x.flag,marked:a.marked||marked(x)})}}return {attempted:all.size,flagged:[...all.values()].filter(x=>x.flag).length,marked:[...all.values()].filter(x=>x.marked).length}}
-function showView(view){if(view!=='studio')$('#marking-nav').href='marking.html?v=035';for(const id of ['library','studio','progress'])$('#'+id).hidden=id!==view;$('#library-tab').setAttribute('aria-pressed',view!=='progress');$('#progress-tab').setAttribute('aria-pressed',view==='progress');$('#marking-nav').hidden=$('#topics-nav').hidden=view==='studio'&&running(session)}
+function showView(view){if(view!=='studio')$('#marking-nav').href='marking.html?v=039';for(const id of ['library','studio','progress'])$('#'+id).hidden=id!==view;$('#library-tab').setAttribute('aria-pressed',view!=='progress');$('#progress-tab').setAttribute('aria-pressed',view==='progress');$('#watch-nav').hidden=$('#marking-nav').hidden=$('#topics-nav').hidden=view==='studio'&&running(session)}
 function topicHref(t,p,n,kind){return 'topics.html?paper='+p.id+'&mode='+kind+'&q='+n+'#'+t.id}
 function topicChip(t,p,n,kind,locked=false){const c=el(locked?'span':'a',t.name,'topic-chip');c.style.setProperty('--topic',t.color);if(locked)c.setAttribute('aria-disabled','true');else c.href=topicHref(t,p,n,kind);return c}
 function renderChips(box,p,n,kind,locked=false){box.replaceChildren(...questionTopics(p.id,n).map(t=>topicChip(t,p,n,kind,locked)))}
@@ -57,7 +57,7 @@ function renderLibrary(){
  const box=$('#papers');box.replaceChildren();const year=$('#year').value,level=$('#level').value,filter=$('#filter').value,topicFilter=$('#topic-filter').value;
  const list=PAPERS.filter(p=>{const a=progressFor(p);return(topicFilter==='all'||QUESTION_TAGS[p.id]?.some(ts=>ts.includes(topicFilter)))&&(year==='all'||p.year==year)&&(level==='all'||p.paper==level)&&(filter==='all'||filter==='started'&&a.attempted>0||filter==='review'&&a.flagged>0||filter==='new'&&a.attempted===0)});
  $('#result-count').textContent=list.length+' papers · '+list.reduce((n,p)=>n+(topicFilter==='all'?p.count:QUESTION_TAGS[p.id].filter(t=>t.includes(topicFilter)).length),0)+(topicFilter==='all'?' questions':' matching questions');
- for(const p of list){
+ for(const p of [...list].reverse()){
   const a=progressFor(p),m=data.mocks[p.id];expire(m);
   const c=el('div',undefined,'paper');c.append(el('div',p.year+(p.paper===1?' · Historical paper':''),'eyebrow'),el('h3','STEP '+p.paper),el('div',p.count+' questions · 180 min · 120 marks','quiet'));
   c.append(el('small',FreshParts['step-'+p.id].reduce((sum,x)=>sum+x[1].split(',').length,0)+' answer spaces · Interactive working','quiet'));
@@ -91,12 +91,14 @@ function renderQuestion(){
  $('#flag').textContent=a.flag?'✓ Flagged':'Flag to revisit';$('#flag').setAttribute('aria-pressed',!!a.flag);
  $('#prev').disabled=q===1;$('#next').disabled=q===current.count;
  $('#review-controls').hidden=active;
- const base='marking.html?v=035&paper='+paper.id+'&q='+q+'&mode='+mode;
- $('#marking-nav').href=base;
+ const base='marking.html?v=039&paper='+paper.id+'&q='+q+'&mode='+mode;
+ $('#marking-nav').href=paper.year===2026?'marking.html?v=039':base;
+ renderPath(paper,num,active);
+ if(paper.year===2026)$('#question-text').append(el('small','Fresh adaptation · 2026 scan via Azim Tutors','quiet'));
  const tabs=[['Examiner report','report']];
  if(paper.year!==2020)tabs.push(['Mark scheme','scheme']);
  if(paper.year<2021)tabs.push(['Worked solutions','solutions']);
- $('#resources').replaceChildren(...(active?[]:tabs.map(([label,type])=>{
+ $('#resources').replaceChildren(...(active||paper.year===2026?[]:tabs.map(([label,type])=>{
   const a=el('a',label+' →');a.href=base+'&type='+type;return a
  })));
  const worked=paper.resources.find(([title])=>title==='Cambridge worked paper');
@@ -110,7 +112,7 @@ function renderStudio(){
  $('#paper-title').textContent=p.year+' STEP '+p.paper;$('#source').href=p.url;
  $('#paper-instruction').textContent=p.count+' questions. Work towards six complete answers; each is marked out of 20. The best six marks count.';
  $('#mode').textContent=mode==='practice'?'Untimed practice':running(session)?'Timed mock':'Mock review';
- $('#finish').hidden=!running(session);$('#clock').hidden=!running(session);$('#summary-button').hidden=mode!=='mock'||running(session);$('#marking-nav').hidden=$('#topics-nav').hidden=running(session);$('#results-summary').hidden=true;$('#work-area').hidden=false;$('#score-sheet').hidden=false;
+ $('#finish').hidden=!running(session);$('#clock').hidden=!running(session);$('#summary-button').hidden=mode!=='mock'||running(session);$('#watch-nav').hidden=$('#marking-nav').hidden=$('#topics-nav').hidden=running(session);$('#results-summary').hidden=true;$('#work-area').hidden=false;$('#score-sheet').hidden=false;
 
  renderQuestion();tick()
 }
@@ -150,7 +152,7 @@ function renderProgress(){
   }
  }
  const m=$('#metrics');m.replaceChildren();
- for(const [label,value] of [['Questions started',total+' / 263'],['Questions self-marked',markedTotal],['To revisit',review.length]]){const c=el('div',undefined,'metric');c.append(el('strong',String(value)),el('span',label,'quiet'));m.append(c)}
+ for(const [label,value] of [['Questions started',total+' / 359'],['Questions self-marked',markedTotal],['To revisit',review.length]]){const c=el('div',undefined,'metric');c.append(el('strong',String(value)),el('span',label,'quiet'));m.append(c)}
  const tr=$('#trend');tr.replaceChildren();const results=[...data.past,...summary].filter(x=>x.marked>0).sort((a,b)=>a.finished-b.finished);
  if(!results.length)tr.append(el('p','Finish a mock and enter marks to build your results history.','quiet'));
  else for(const x of results){const row=el('div',undefined,'trend-row'),bar=el('div',undefined,'bar'),fill=el('i');fill.style.width=x.score/120*100+'%';bar.append(fill);row.append(el('span',x.id.replace('-',' STEP ')+' · '+new Date(x.finished).toLocaleDateString()),bar,el('span',x.score+'/120'+(x.marked<6?'*':'')));tr.append(row)}
@@ -167,7 +169,7 @@ function renderProgress(){
  for(const [id,agg] of [...performance].sort((a,b)=>a[1].sum/a[1].n-b[1].sum/b[1].n)){const t=TOPIC_BY_ID[id],row=el('div',undefined,'topic-bar'),name=el('a',t.name+' ('+agg.n+')','topic-chip'),bar=el('div',undefined,'bar'),fill=el('i');name.href='topics.html#'+id;row.style.setProperty('--topic',t.color);fill.style.width=(agg.sum/agg.n/20*100)+'%';bar.append(fill);row.append(name,bar,el('span',(agg.sum/agg.n).toFixed(1)+'/20'));bars.append(row)}
 
 }
-for(let y=2015;y<=2022;y++){const o=el('option',String(y));o.value=String(y);$('#year').append(o)}
+for(let y=2015;y<=2026;y++){const o=el('option',String(y));o.value=String(y);$('#year').append(o)}
 const auto=el('option','Use question’s primary topic');auto.value='';$('#topic').append(auto);for(const t of TOPICS){const o=el('option',t.name);o.value=t.id;$('#topic').append(o);const f=el('option',t.name);f.value=t.id;$('#topic-filter').append(f)}
 for(const id of ['year','level','filter','topic-filter'])$('#'+id).onchange=renderLibrary;
 $('#library-tab').onclick=goLibrary;$('#back').onclick=goLibrary;$('#progress-tab').onclick=goProgress;
