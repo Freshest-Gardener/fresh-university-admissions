@@ -49,6 +49,23 @@ function plotList(key){
  const out=[],add=(...args)=>out.push(args),unit=[[0,0],[1,0],[1,1],[0,1],[0,0]];
  const f=x=>7-2*A(x),z=x=>S(1+x*x)-x;
  switch(key){
+ case 'old52-4':{
+ const u=x=>x/(1+x*x),w=x=>x/(1-x*x);
+ add('The inverse branch passes through (0, π)',[-6,6,0,6],[x=>P+H(x)],[[0,P,'π']]);
+ add('The inner function turns at −1 and 1',[-5,5,-.8,.8],[u],[[-1,-.5,'min'],[1,.5,'max']]);
+ add('The angle returns towards π at both ends',[-5,5,2.3,4],[x=>P+H(u(x)),x=>P]);
+ add('Three rising branches separated by two poles',[-5,5,-4,4],[[-5,-1.001],[-.999,.999],[1.001,5]].map(([a,b])=>param(x=>[x,w(x)],a,b)));
+ add('Choose the angle continuously through the two joins',[-5,5,-.5,7],[x=>A(x)===1?P+x*P/2:H(w(x))+(x<-1?0:x>1?2*P:P)],[[-1,P/2,'π/2'],[1,1.5*P,'3π/2']]);break}
+ case 'old52-7':add('A diameter of one circle is a chord of the other',[-6.125,6.125,-2.5,4.5],[circle(0,0,2),circle(0,1.5,2.5),[[-2,0],[0,1.5],[2,0],[-2,0]]],[[0,1.5,'centre']]);break;
+ case 'old53-3':for(const [a,b] of [[2,1],[1,2]]){
+ const branch=(sign,l=-1.56,h=1.56)=>param(t=>[a+sign*b*cos(t),a*Math.tan(t)+sign*b*sin(t)],l,h);
+ add(a>b?'Two separate branches when a exceeds b':'The inner branch loops through the origin',[-4,6.5,-3,3],[branch(1),branch(-1),[[a,-3],[a,3]]],[[a,2.6,'x = a']])
+ }break;
+ case 'old53-8':{
+ const spiral=(f,a,b)=>param(t=>[f(t)*cos(t),f(t)*sin(t)],a,b);
+ add('Each turn shrinks the radius by the same factor',[-3.5,3.5,-2,2],[spiral(t=>E(-t),-2,9)]);
+ add('The unit circle separates inward and outward paths',[-3.5,3.5,-2,2],[circle(0,0,1),spiral(t=>1/S(1+E(2*t)),-6,7),spiral(t=>1/S(1-E(2*t)),-6,-.01)]);break}
+
  case '51-3':for(const [a,b] of [[1,4],[2,4]]){
  const d=(b-a)/2,u=b*d/(b-d),h=Math.min(b,b*d/a),w=h*a/(2*d);
  const shape=[[[0,0],[b,0],[b,b],[0,b],[0,0]],[[d,d],[b-d,d],[b-d,b-d],[d,b-d],[d,d]]];

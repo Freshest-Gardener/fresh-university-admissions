@@ -88,26 +88,41 @@ function script(p){
 }
 function speakable(s){return s.replace(/(\d)\/(\d)/g,'$1 over $2').replace(/\^/g,' to the power of ').replace(/\b(e|x)ˣ/g,'$1 to the x').replace(/[=<>≥≤≠²³√π∫Σ×÷→θ−+½¼αβλ∞′]/g,ch=>' '+({'=':'equals','<':'less than','>':'greater than','≥':'at least','≤':'at most','≠':'is not equal to','²':'squared','³':'cubed','√':'square root of','π':'pi','∫':'integral of','Σ':'sum of','×':'times','÷':'over','→':'goes to','θ':'theta','−':'minus','+':'plus','½':'one half','¼':'one quarter','α':'alpha','β':'beta','λ':'lambda','∞':'infinity','′':'prime'})[ch]+' ').replace(/\s+/g,' ')}
 function diagrams(id,n){
+ if(id==='2015-2'||id==='2015-3')return plotList('old'+id.slice(3).replace('-','')+'-'+n);
  if(id==='2015-1'&&n===1){
  const f=x=>Math.exp(x)*(2*x*x-5*x+2);
  return [['The peak and trough set the thresholds for k.',[-6,2.25,-5.6,4.8],[f],[[-1,9/Math.E,'H'],[1.5,-Math.exp(1.5),'L']]],['Replace x by x². Reflect the right branch in the vertical axis.',[-1.5,1.5,-5.6,4.8],[x=>f(x*x)],[[0,2,'2']]]]
  }
  return (+id.slice(0,4)>=2023||id==='2015-1')?plotList(id.slice(3).replace('-','')+'-'+n):[]
 }
+const spokenLessons={
+ '2015-1-1':[
+ 'Imagine you’ve just drawn the axes. What could you put on them straight away? Well, e to the x is always positive. So only the quadratic can make the curve cross the axis.',
+ 'Factor the quadratic. That gives two x minus one, times x minus two. So mark a half and two on the horizontal axis, and two on the vertical. The right end shoots up. On the left, the exponential wins, so the curve hugs the axis from above.',
+ 'Now, where does the curve turn? The product rule gives us a neat shortcut. The exponential is its own derivative, so keep that out front. Inside the brackets, just add the quadratic and its derivative, four x minus five.',
+ 'Factor again. The slope goes from positive to negative at minus one, then back to positive at one and a half. Put those back into the original function. The peak is nine over e. The bottom is negative e to the power of one and a half.',
+ 'Here’s how I like to count the roots. Take a ruler, hold it horizontally, and slide it up the page. Below the lowest point you miss the curve completely. When you just touch the bottom, that counts as one root.',
+ 'Keep sliding up. You cut the curve twice. And when you reach zero, it’s still twice. That left tail is a little deceptive. However close it gets to the axis, it never quite touches it.',
+ 'Just above zero, look over to the left. There’s our third crossing. At the peak, two crossings merge, so we’re back to two roots. Any higher, and only the rising branch on the right is left.',
+ 'For part two, can we reuse the sketch? Absolutely. We’re feeding x squared into the old function. A square can’t be negative, so cover up the left half of your first graph. That takes away the old peak.',
+ 'Each positive input has two square roots of opposite sign. So the new graph is symmetric. The zeros are at plus and minus one over root two, and plus and minus root two. The two low points are at plus and minus the square root of three halves.',
+ 'One last detail. Start at the origin’s horizontal position, where the height is two. Move either way, even a tiny bit, and the height falls. That makes this a local peak. And the chain rule gives us a factor of two x, so the tangent there is flat.'
+ ]};
 function build(id){
  let rows=[],list=[],ms=0;
  function chapter(title,num,steps,kicker){
  const start=rows.length;list.push({title,num,at:ms,start,steps});
  for(const [sourceIndex,[label,body]] of steps.entries()){
  let text=plain(body);
+ const spoken=spokenLessons[id+'-'+num]?.[sourceIndex];
  while(text){
  let at=text.length;
- if(!rows.length&&kicker.includes('Paper')&&text.length>95&&text.search(/[.?!] /)>27&&text.search(/[.?!] /)<95)at=text.search(/[.?!] /)+1;
+ if(spoken&&!rows.length)at=text.indexOf('?')+1;else if(spoken)at=text.length;else if(!rows.length&&kicker.includes('Paper')&&text.length>95&&text.search(/[.?!] /)>27&&text.search(/[.?!] /)<95)at=text.search(/[.?!] /)+1;
  else if(at>192){at=text.lastIndexOf('. ',Math.min(189,text.length-50))+1;if(at<65)at=text.lastIndexOf(' ',Math.min(188,text.length-45));if(at<65)at=188}
  let part=text.slice(0,at).trim();text=text.slice(at).trim();
  const panels=rows.length>start&&rows.at(-1).sourceIndex===sourceIndex?[]:steps[sourceIndex][3]||[];
  const intro=['Let’s look at question ','Let’s start with question ','Now, question ','Here’s question '][num===1?1:num%3===1?0:num%4];
- const words=(rows.length===start&&kicker.includes('Paper')?intro+num+'. ':'')+readMath(part);
+ const words=(rows.length===start&&kicker.includes('Paper')?intro+num+'. ':'')+(spoken&&sourceIndex===0?(rows.length?spoken.split('? ')[1]:spoken.split('? ')[0]+'?'):spoken||readMath(part));
  const seconds=Math.max(6,Math.ceil(2.6+Math.max(words.length/11,words.split(' ').length*.51)));
  const delay=panels.length?Math.min(4500,seconds*300):0;
  let reading=0;

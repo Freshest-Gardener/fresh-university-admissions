@@ -71,7 +71,16 @@ const Talk=(()=>{
   if(!voice||mode()!=='neural'||broken)return;
   try{ctx??=new AudioContext();ctx.resume().catch(()=>{})}catch{broken=true}
  }
+ const recentAudio=new Map();
  function clip(text){
+  if(recentAudio.has(text))return recentAudio.get(text);
+  const pending=synthesise(text);
+  recentAudio.set(text,pending);
+  if(recentAudio.size>10)recentAudio.delete(recentAudio.keys().next().value);
+  pending.catch(()=>{if(recentAudio.get(text)===pending)recentAudio.delete(text)});
+  return pending
+ }
+ function synthesise(text){
   if(!engine){
    engine=new Worker('tutor-worker.js?v=041',{type:'module'});
    engine.onmessage=({data})=>{
@@ -136,7 +145,7 @@ const Talk=(()=>{
   }
   choices();sayEngine?.addEventListener('voiceschanged',choices);
   picker.onchange=()=>{
-   broken=false;voice=true;voiceLabel();warm();status().textContent=mode()==='neural'?'First use downloads about 80 MB.':'Device narration selected';
+   broken=false;voice=true;voiceLabel();warm();status().textContent=mode()==='neural'?'First use downloads about 115 MB.':'Device narration selected';
    if(playing){resume();start()}
   }
  }
@@ -144,14 +153,18 @@ const Talk=(()=>{
 })();
 
 function readMath(line){
- line=line.replace(/ln\|([^|]+)\|/g,'natural log of the absolute value of $1, ').replace(/\|([^|]+)\|/g,' absolute value of $1, ')
+ line=line.replace(/\barctan\b/g,' inverse tangent ').replace(/\barcsin\b/g,' inverse sine ').replace(/\barccos\b/g,' inverse cosine ')
+ .replace(/\bdy\/dx\b/g,' d y by d x ').replace(/\bdx\b/g,' d x ').replace(/\bdy\b/g,' d y ')
+ .replace(/\b([A-Za-z])′′/g,'$1 double prime ').replace(/(\d|[xyz])(?=sin\b|cos\b|tan\b|ln\b)/g,'$1 times ')
+ .replace(/\b(\d+)!/g,'$1 factorial ').replace(/([A-Za-z0-9²³)])-(?=[0-9(])/g,'$1 minus ')
+ .replace(/ln\|([^|]+)\|/g,'natural log of the absolute value of $1, ').replace(/\|([^|]+)\|/g,' absolute value of $1, ')
  .replace(/(\d+)\/(\d+)(?!\d)/g,'$1 over $2').replace(/([a-zA-Z])\^(?!\()(\d+)/g,'$1 to the power of $2 ')
  .replace(/(\d)([a-zA-Z])\b/g,'$1 $2').replace(/(\d)([αβγθλ])/g,'$1 $2').replace(/([A-Za-z])−/g,'$1 minus ')
  .replace(/(\d)−/g,'$1 minus ').replace(/\beˣ/g,'e to the x').replace(/\b([a-zA-Z])!\s*(?=[=+\/,.)])/g,'$1 factorial ')
  .replace(/∫/g,' integral of ').replace(/√/g,' square root of ').replace(/∂/g,' partial ').replace(/∠/g,' angle ').replace(/⅔/g,' two thirds ').replace(/≡/g,' is identical to ');
  const symbols={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':' minus ','ˣ':' x ','ⁿ':' n ','ᵏ':' k ','ᵗ':' t ','ʳ':' r '};
  return speakable(line.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ˣⁿᵏᵗʳ]+/g,m=>m==='²'||m==='³'?m:' to the power of '+[...m].map(c=>symbols[c]).join('')+' ')
- .replace(/([A-Za-z])″/g,'$1 double prime ').replace(/([A-Za-z])'/g,'$1 prime ')
+ .replace(/([A-Za-z])″/g,'$1 double prime ').replace(/([A-Za-z])'(?![A-Za-z])/g,'$1 prime ')
  .replace(/\bln\b/g,' natural log ').replace(/\bcos\b/g,' cosine ').replace(/\bsin\b/g,' sine ').replace(/\btan\b/g,' tangent ')
  .replace(/([A-Za-z])\(/g,'$1 (').replace(/(\d)-(?=\d)/g,'$1 minus ').replace(/°/g,' degrees ').replaceAll('→',' tends to ')
  .replace(/[αβγδθφωμλΣ∑ℤπ±≤≥≠∞∫√₀₁₂₃₄₅₆₇₈₉ₙ∣∈∩∪·÷×≈¾⅓]/g,c=>' '+({'γ':'gamma','δ':'delta','φ':'phi','ω':'omega','μ':'mu','∑':'sum of','ℤ':'integers','±':'plus or minus','₀':'zero','₁':'one','₂':'two','₃':'three','₄':'four','₅':'five','₆':'six','₇':'seven','₈':'eight','₉':'nine','ₙ':'n','∣':'given','∈':'belongs to','∩':'intersection','∪':'union','·':'times','≈':'approximately','¾':'three quarters','⅓':'one third'}[c]||c)+' '))

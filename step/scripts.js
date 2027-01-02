@@ -117,64 +117,104 @@ const PIP={
   "Here is a small trap. A strict inequality can become equality in the limit. Keep the first positive gap ln(4/3)−¼. Every later partial sum stays at least this far below ln 2. Restore the initial 1 to finish."
  ],
  "2015-2-2": [
-  "The third angle is π−3α. The sine rule gives AB/x = sin(3α)/sin α.",
-  "Expand the triple angle to get 4 cos²α−1. Likewise AC/x = 2 cos α.",
-  "Replace lengths by these ratios in the small triangles. Equal sides give equal base angles. The angle you want is π/3−α."
+  "Start with the sine rule. The angle at C is 180°−3α, so AB=x sin(3α)/sin α. Using the triple angle identity gives AB=x(3−4sin²α)=x(1+2cos 2α).",
+  "Drop the perpendicular to AB. The right triangle at B gives BE=x cos 2α, while BD is half of AB. Subtracting gives DE=x/2, with E between D and B.",
+  "Now F is directly above or below D and CF=x. Its horizontal distance from C is x/2. So CF makes a 60° angle with the horizontal. Which of the two possible points do we need?",
+  "The upper choice lies above AC, on the wrong side. Take the one below C. From C, the ray to A points α below the leftward horizontal, and the ray to F points 60° below it.",
+  "Subtract those angles. Angle ACF is 60°−α. Three times this is 180°−3α, the whole angle at C. That proves the trisection."
  ],
  "2015-2-3": [
-  "Count only the triangles newly created when the longest rod is added. Fix the second length b. The smallest length must run from n−b through b−1.",
-  "That gives 2b−n choices whenever positive. For 8 the count is 2+4+6=12. For 7 it is 1+3+5=9.",
-  "So T₈−T₆=21. Even additions give m(m−1) at 2m, odd additions give (m−1)² at 2m−1. Sum these in pairs."
+  "Count only the triangles that use the new longest rod. With length eight fixed, the second longest can be five, six or seven. The shortest must be at least eight minus the second length and strictly smaller than it.",
+  "For five the choices are three and four. For six they run from two through five. For seven they run from one through six. This adds 2+4+6=12 triangles. Equality counts because flat triangles are allowed.",
+  "Adding seven instead gives 1+3+5=9. So the jump from six to eight is 9+12=21. For a new rod of length 2m, put the middle length equal to m+j. The allowed shortest lengths run from m−j to m+j−1.",
+  "There are 2j choices. Sum for j=1 to m−1 to obtain m(m−1). For a new length 2m−1 the corresponding counts are the odd numbers from 1 to 2m−3. They sum to (m−1)².",
+  "Together these increments give (m−1)(2m−1). At m=2 we have T₄=3. Suppose the formula holds at m−1. Adding the increment gives (m−1)[(m−2)(4m−3)+6(2m−1)]/6.",
+  "The bracket simplifies to m(4m+1). That proves T₂ₘ=m(m−1)(4m+1)/6. Subtract the last even increment to obtain T₂ₘ₋₁=m(m−1)(4m−5)/6. For seven rods this gives 22, matching the count."
  ],
  "2015-2-4": [
-  "A tangent value determines the angle only up to multiples of π. The starting value fixes f(x)=π+arctan x.",
-  "For g differentiate x/(1+x²). Its turns at ±1 survive the increasing arctangent transformation.",
-  "For h inspect the two sides of each pole. Shift the inverse tangent by a multiple of π to join its limiting heights continuously."
+  "Tangent repeats every π, so the inverse needs a branch. The continuous choice through (0,π) is f(x)=π+arctan x. It rises between the horizontal limits π/2 and 3π/2.",
+  "Now set u=x/(1+x²). It is odd, tends to zero at both ends, and has derivative (1−x²)/(1+x²)². This gives a minimum −½ at −1 and a maximum ½ at 1.",
+  "The arctangent preserves order. Draw g=π+arctan u with the same turning inputs, heights π minus and plus arctan(½), and horizontal limit π at both ends.",
+  "The last input w=x/(1−x²) has poles at −1 and 1. Its derivative (1+x²)/(1−x²)² is positive wherever defined. All three branches rise. At each pole w jumps from positive infinity to negative infinity.",
+  "On the middle interval use h=π+arctan w. Its endpoint limits are π/2 and 3π/2. Keep those values at the poles. On the left use arctan w, and on the right use 2π+arctan w.",
+  "This joins the pieces smoothly. The far left tends to zero, the far right to 2π. The poles belong to the input graph. The continuous angle itself has no vertical asymptotes."
  ],
  "2015-2-5": [
-  "Try subtracting arctan((m−1)/m) from arctan(m/(m+1)). The tangent subtraction formula gives 1/(2m²).",
-  "Both angles are in the first quadrant and the difference is positive. That verifies the angle itself. The sum telescopes to arctan(n/(n+1)).",
-  "For the triangle use tan(2α) = 2 tan α/(1−tan² α). Take tan α=1/(2n²). The limiting sum is π/4."
+  "For one term we have tan S₁=½. Suppose tan Sₙ=n/(n+1). The next angle has tangent 1/[2(n+1)²]. Use the tangent addition formula.",
+  "Multiply top and bottom by 2(n+1)³. The numerator is (n+1)[2n(n+1)+1]. The denominator is 2(n+1)³−n=(n+2)[2n(n+1)+1]. Cancelling gives (n+1)/(n+2).",
+  "We also need to know which angle this describes. Initially S₁ is below π/4. If Sₙ is below π/4, the added angle is also below π/4. The sum therefore lies below π/2.",
+  "In that interval a positive tangent below one forces the angle below π/4. Induction now justifies Sₙ=arctan(n/(n+1)) with no extra turns.",
+  "The triangle gives tan(2αₙ)=4n²/(4n⁴−1). This is exactly 2t/(1−t²) for t=1/(2n²). Both doubled angles are acute, so αₙ is the corresponding term in Sₙ.",
+  "As n grows the ratio n/(n+1) tends to one. Continuity gives the required infinite sum, arctan 1=π/4."
  ],
  "2015-2-6": [
-  "Use cos² u=(1+cos 2u)/2 with u=π/4−x/2. This changes 1/(1+sin x) into half a secant squared.",
-  "The inner derivative is −½. The primitive is therefore −tan u. Check the minus sign by differentiating.",
-  "For the last integral reflect x to π−x. The denominator stays fixed and the two cubic numerators add to −π³. Average the two versions."
+  "Let u=π/4−x/2. The double angle formula gives 2cos²u=1+cos(π/2−x)=1+sin x. Invert and rearrange to get sec²u=2/(1+sin x).",
+  "Because du=−dx/2, the first integral is −tan u+C. At x=0 and π this primitive has values −1 and 1. The definite integral is therefore 2.",
+  "Write I for the integral of x f(sin x). Reflect x to π−x. Reversing the limits cancels the minus sign, and the sine stays unchanged. Thus I also equals the integral of (π−x)f(sin x).",
+  "Add the two copies. The weights combine to π. Hence I is π/2 times the unweighted integral. For f(t)=1/(1+t) the answer is π.",
+  "For the last part call the numerator P(x). Expand P(π−x). The cubic and quadratic terms cancel against P(x), leaving P(x)+P(π−x)=−π³. The denominator is symmetric.",
+  "So we need −π³/2 times the integral of 1/(1+sin x)². The first substitution turns that integral into half the integral of sec⁴u from −π/4 to π/4.",
+  "Use t=tan u. We get half the integral of 1+t² from −1 to 1, which is 4/3. Multiply by the waiting factor. The final value is −2π³/3."
  ],
  "2015-2-7": [
-  "Put the common diameter on a coordinate axis. Any centre equally far from the endpoints lies on its perpendicular bisector.",
-  "For radius r and half chord a the centre offset is √(r²−a²). Equality would give coincident circles.",
-  "With two prescribed chords write two distance equations for the centre. Subtract them to eliminate the squared centre coordinates, then check the remaining square is nonnegative."
+  "If two opposite points of the first circle lie on the second, they form a chord of length 2a. A circle of radius less than a cannot contain that chord.",
+  "When r=a the chord would have to be a diameter of both circles. The centres would coincide, giving infinitely many common points. We need exactly two.",
+  "For r>a put the new centre at (0,√(r²−a²)). Its equation is x²+(y−√(r²−a²))²=r². Subtract x²+y²=a² to get y=0 and hence x=±a.",
+  "For two circles write the unknown centre as (u,v). Each diameter is a chord of the new circle. The perpendicular from its centre bisects that chord, giving a right triangle.",
+  "Pythagoras gives (u+d)²+v²=r²−a₁² and (u−d)²+v²=r²−a₂². Subtract them. The square terms cancel and 4du=a₂²−a₁².",
+  "Substitute back to get v=±√[r²−a₁²−(d+(a₂²−a₁²)/(4d))²]. The expression inside must be nonnegative.",
+  "Multiply the resulting inequality by 16d². The lower bound for 16d²r² becomes (4d²+a₁²+a₂²)²−4a₁²a₂². Factor as a difference of squares to get [4d²+(a₂−a₁)²][4d²+(a₂+a₁)²]."
  ],
  "2015-2-8": [
-  "Join each centre to the intersection of the outer tangents. The radii to the touching points are perpendicular to the same line.",
-  "The resulting right triangles are similar. The focus divides the centre line externally in the ratio of the radii.",
-  "Write the focus vector as (r₁C₂−r₂C₁)/(r₁−r₂). Apply cyclically. For the midpoint condition impose 2Q=P+R before comparing coefficients."
+  "Draw a radius to each touch point. Each centre is equally distant from the two tangent lines, so the centres lie on the same angle bisector through P. The right triangles at P are similar.",
+  "Their hypotenuses are therefore in the ratio of the radii. In vectors r₂(x₁−P)=r₁(x₂−P). Collect P to obtain P=(r₁x₂−r₂x₁)/(r₁−r₂).",
+  "Now write the same formula for Q and R using the index pairs 1,3 and 2,3. We want the vector through Q as a combination of P and R whose coefficients sum to one.",
+  "Multiply P by r₃(r₁−r₂) and R by r₁(r₂−r₃). The two x₂ terms cancel. What remains is r₂(r₁x₃−r₃x₁), which equals r₂(r₁−r₃)Q.",
+  "The two multipliers add to r₂(r₁−r₃). Divide by this nonzero sum. That proves collinearity because Q is P plus a scalar multiple of R−P.",
+  "For distinct P and R, the midpoint requires equal multipliers. Hence r₃(r₁−r₂)=r₁(r₂−r₃), or r₂=2r₁r₃/(r₁+r₃). This also suffices. If P and R coincide then all three foci coincide."
  ],
  "2015-2-9": [
-  "Use the pivot as the reference for both energy and moments. Light rods add no mass.",
-  "Express the height of each attached mass as the vertical projection of its radius. Add their gravitational energies before maximising.",
-  "Compare the initial kinetic energy with the largest possible increase in potential energy. Strict excess prevents stopping at the top."
+  "Instead of balancing the two masses separately, combine them into a single centre of mass G on BC. Its distance from B is 5a/8, so it is a/8 towards C from the midpoint M.",
+  "The altitude AM is √3 a/2. Pythagoras gives AG²=3a²/4+a²/64=49a²/64. Thus AG=7a/8. In the hanging position AG points vertically down.",
+  "The angle between AG and AM equals the angle of BC to the horizontal because both pairs are perpendicular. Hence sin θ=MG/AG=1/7.",
+  "Both particles are distance a from the hinge, so their speeds have the same magnitude v. Initial kinetic energy is ½(8m)v²=4mv².",
+  "The greatest rise of the centre of mass is twice AG, or 7a/4. Its potential energy increases by 8mg times this height, which is 14mga. The hinge does no work.",
+  "Equate 4mv₀² to 14mga. The threshold is v₀=√(7ga/2). Strictly more speed leaves positive kinetic energy even at the highest point."
  ],
  "2015-2-10": [
-  "A shortening string of length s satisfies s²=h²+x² and s′=−V. Thus the horizontal speed is V/sin θ.",
-  "Differentiate again to obtain acceleration V² cos³ θ/(h sin³ θ). The horizontal component of tension supplies this acceleration.",
-  "At lift-off the vertical tension equals mg. Divide the component equations to get tan⁴ θ=V²/(gh)."
+  "Let x be the horizontal separation from the point under the hole, and let l be the free length. Then l²=x²+h² and l′=−V. Differentiate to get xx′=−Vl.",
+  "The speed towards the hole is u=−x′=Vl/x=V/sin θ. Notice why this can exceed V. Only the component of the speed along the string shortens it.",
+  "To differentiate again use x=h tan θ. We have h sec²θ times θ′ equal to −V/sin θ. Thus θ′=−V cos²θ/(h sin θ).",
+  "Differentiate u=V/sin θ and substitute θ′. The acceleration towards the hole is V²cos³θ/(h sin³θ)=V²cot³θ/h.",
+  "Horizontal balance of forces gives T sin θ=ma. Hence T=mV²cos³θ/(h sin⁴θ). Vertically the reaction is mg−T cos θ while contact lasts.",
+  "At lift-off the reaction reaches zero. Set T cos θ=mg, cancel m and rearrange to obtain tan⁴θ=V²/(gh)."
  ],
  "2015-2-11": [
-  "Sketch each particle separately. The tension on a particle points along its own segment.",
-  "The component of relative velocity along a taut segment vanishes. This is the derivative of the fixed length condition.",
-  "Use total momentum and kinetic energy alongside that constraint. At a limiting angle distinguish a zero angular rate from zero particle speed."
+  "By symmetry A and C have opposite vertical coordinates. A is at (x−a cos θ,a sin θ). Differentiate to get (v+aθ′sin θ,aθ′cos θ). C has the same horizontal velocity and opposite vertical velocity.",
+  "The table supplies no horizontal impulse. Summing horizontal momentum and cancelling m gives 3v+2aθ′sin θ=u. Both strings have fixed length, so their internal forces do no net work.",
+  "Put w=aθ′ and s=sin θ. Twice the kinetic energy divided by mass gives 3v²+4vws+2w²=u². From momentum v=(u−2ws)/3.",
+  "Substitution reduces the energy equation to u²/3+2w²−4w²s²/3=u². Rearranging gives θ′²=u²/[a²(3−2sin²θ)]. This is always positive.",
+  "Initially θ=π/2 and v=u, so θ′ is negative. It cannot reverse continuously because its square never vanishes. The first contact is at zero. The elastic collision reverses the vertical velocities, making θ′ positive.",
+  "The angle then increases until the vertical separation 2a sin θ vanishes again. The next collision is at π. For v=0 the momentum equation requires 2ws=u, in particular w positive between collisions.",
+  "Square this and substitute w²=u²/(3−2s²). We obtain 4s²=3−2s², so s²=½. The angles are π/4 and 3π/4.",
+  "On an increasing pass both work. On a decreasing pass w is negative and v=2u/3 at the same angles. The direction is the information lost by squaring."
  ],
  "2015-2-12": [
-  "Keep only the last two tosses. They determine which pattern could finish next.",
-  "For just HHT and THH, two initial heads ensure A eventually wins. Once a tail appears before that pair, the first later pair of heads completes B.",
-  "So A has probability ¼ in that contest. With all patterns assign a win probability to each two-letter state and average its two successors."
+  "For HHT to precede THH the sequence must start HH. Starting HH, the first subsequent tail completes HHT. Otherwise a pair of heads following a tail would already complete THH. Thus the probability is ¼.",
+  "With all four patterns, starting HH still gives A and starting TT similarly gives C. Each probability is ¼. The two mixed starts have total probability ½. Swapping heads and tails interchanges B and D, so they split this equally.",
+  "Now retain just THH and TTH. From TT the first subsequent head completes TTH with certainty. For each other starting pair, only the most recent two letters matter after another throw.",
+  "From HT a tail gives TT and a head gives TH. Thus p=(1+q)/2. From TH a head ends in THH and a tail gives HT. Thus q=p/2.",
+  "From HH a head returns to HH and a tail gives HT. So r=(r+p)/2, or r=p. Solve the first two equations to get p=2/3 and q=1/3.",
+  "Average over the four equally likely starts. The probability of TTH before THH is (1+p+q+r)/4=2/3."
  ],
  "2015-2-13": [
-  "First mark the support of the annual height. Integrate the density up to the proposed protection level.",
-  "Separate the fixed preparation cost from the random extra cost. An integral over heights exceeding the level accounts for the latter.",
-  "Compute the second moment with the same split. A constant shifts the mean but contributes nothing to variance."
+  "Separate the fixed preparation bill from the random damage. Put Z=max(X−y,0). Then C=ky+aZ. Only heights above y contribute to the expectation of Z.",
+  "In the integral from y to infinity set t=x−y. The density becomes e^(−λy) times λe^(−λt). The integral of tλe^(−λt) is 1/λ by parts. Therefore E(C)=ky+(a/λ)e^(−λy).",
+  "Differentiate with respect to y. The slope is k−a e^(−λy), and its derivative is aλ e^(−λy)>0. The slope increases throughout.",
+  "If a≤k, the slope starts nonnegative and the minimum is y=0. If a>k it crosses zero once at y=ln(a/k)/λ. This is the unique minimum.",
+  "For the second moment use the same substitution with t². Integration by parts gives twice the previous integral divided by λ. Thus E(Z²)=2e^(−λy)/λ².",
+  "The fixed cost has zero variance. Subtract the square of E(Z) and multiply by a². With p=e^(−λy), Var(C)=a²(2p−p²)/λ².",
+  "As y rises, p falls from one towards zero. Since 2p−p²=1−(1−p)², the variance decreases strictly as preparation spending increases."
  ],
  "2015-3-1": [
   "To compare adjacent integrals use the same denominator. Subtracting leaves u²/(1+u²)^(n+1). One factor u belongs with the denominator. Its antiderivative is −(1+u²)^(−n)/(2n).",
@@ -185,64 +225,105 @@ const PIP={
   "For the final integral divide the quartic by x² to get 1+(x−1/x)². This leaves x⁻² in the numerator, precisely our reciprocal form of J. Hence the answer is Iₙ=π(2n−2)!/[2^(2n−1)((n−1)!)²]."
  ],
  "2015-3-2": [
-  "The order only needs to hold eventually. Finitely many exceptions cannot disprove it.",
-  "For transitivity choose the larger of the two starting indices. Both inequalities hold from there on.",
-  "For n² versus 2ⁿ, start at n=4. The factor (1+1/n)² is below 2 thereafter, so induction works."
+  "The special inequality means that after some fixed index the comparison must always hold. We can ignore finitely many exceptions. We cannot keep moving the starting line whenever there is another exception.",
+  "For part one divide 1000n≤n² by positive n. This leaves n≥1000. Choose m=1000 and the statement is true.",
+  "For the second claim try two sequences that keep overtaking each other. Let s alternate between 1 and 3, and let t always be 2. Every tail contains both types of comparison, so neither eventual inequality holds. The claim is false.",
+  "For the third claim let the two comparisons start at indices a and b. Choose m=max(a,b). At every index beyond that point both hold simultaneously, giving s≤t≤u. The claim is true.",
+  "For the final comparison try n=4. Both sides equal 16. Suppose n²≤2ⁿ for some n≥4. We want to multiply by at most two to move on one step.",
+  "The ratio (n+1)²/n² is at most (5/4)²=25/16<2. So (n+1)²≤2·2ⁿ=2^(n+1). Induction proves the claim with m=4."
  ],
  "2015-3-3": [
-  "Find the distance from the pole to the fixed line along a ray. For a line x=a this is a sec θ.",
-  "Add or subtract the fixed distance along that ray. Discard negative radii unless you explicitly change the angle by π.",
-  "Split the area integral where branches start or stop. Squaring the radius gives constant, secant and secant-squared terms."
+  "Remove the absolute value carefully. The two candidates are r=a sec θ+b and r=a sec θ−b. We can only draw portions with r≥0. When a>b and cosine is negative, even the larger candidate is at most −a+b<0.",
+  "Thus sec θ is positive. The line x=a meets the ray from the origin at radius a sec θ. Move distance b in either direction along the ray. This identifies the fixed point as the origin, the line as x=a and the distance as b.",
+  "The curves are symmetric about the horizontal axis. They cross it at a−b and a+b. Since x=a±b cos θ, both branches approach x=a as θ tends to either end of the right half-plane.",
+  "If a<b, the plus branch on the right still exists. The minus branch survives only when 0<cos θ≤a/b. It starts at the origin on each side and approaches x=a.",
+  "On the left only r=b+a sec θ can work. Put θ=π−u for the upper half. Then r=b−a sec u, nonnegative for 0≤u≤arccos(a/b). It starts at x=a−b and closes at the origin. Reflect to complete the loop.",
+  "For a=1 and b=2 the upper limit is π/3. In the area formula the half cancels the two symmetric halves. Integrate (2−sec u)² from zero to π/3.",
+  "Expand and integrate. The primitive is 4u−4ln|sec u+tan u|+tan u. At zero it vanishes. The area is 4π/3−4ln(2+√3)+√3."
  ],
  "2015-3-4": [
-  "A real monic cubic changes sign between its two tails. Continuity gives a real zero.",
-  "Vieta gives a=−S₁ and 2b=S₁²−S₂. Sum the cubic equation over all three roots to obtain S₃+aS₂+bS₁+3c=0.",
-  "For unit modulus roots conjugation reverses the argument. Keep angle equalities modulo a full turn."
+  "A real monic cubic tends to minus infinity on the left and plus infinity on the right. Its graph is continuous, so somewhere it crosses the horizontal axis. That proves a real root exists.",
+  "Compare coefficients after multiplying the three root factors. Their sum gives a=−S₁. Squaring S₁ counts each square once and each pair twice. Therefore b=(S₁²−S₂)/2.",
+  "Every root satisfies the cubic. Add its three equations to obtain S₃+aS₂+bS₁+3c=0. Insert our formulas for a and b, then double. This gives 6c=−S₁³+3S₁S₂−2S₃.",
+  "Now create three complex numbers zₖ=rₖ exp(iθₖ). By de Moivre, the imaginary parts of the first three power sums are exactly the three sine sums in the question. Each vanishes.",
+  "The coefficient formulas therefore make the monic cubic with these roots real. By our first argument at least one root is real. Its radius is positive and the angle interval excludes both ends at ±π, so its angle must be zero.",
+  "If the first angle is zero, divide out that real linear factor. The remaining real quadratic has either two real roots, both at angle zero, or a conjugate pair with opposite arguments. Either way θ₂=−θ₃."
  ],
  "2015-3-5": [
-  "Start with a fraction in lowest terms. Squaring an assumed representation of √2 forces the numerator even, then the denominator even.",
-  "For the cube root compare powers of 2. The equation p³=2q³ gives a multiple of three on the left and remainder one on the right.",
-  "For the cube root of four that remainder becomes two. Either way equality is impossible."
+  "Imagine √2=p/q for positive integers p and q. Then q√2=p is an integer, so the set is nonempty and has a least positive member k.",
+  "Both k and k√2 are integers. Their difference j=(√2−1)k is therefore an integer. Multiply j by √2. The result 2k−k√2 is also an integer, so j passes the membership test.",
+  "But 1<√2<2, so 0<j<k. That contradicts minimality. We never needed to assume the original fraction was in lowest terms.",
+  "Now put t equal to the cube root of two. If t is rational so is t². Conversely if t² is rational, t=2/t² is rational. This establishes the equivalence.",
+  "Assume both are rational. Choose the smallest positive integer k such that kt and kt² are both integers. A product of their denominators shows this is possible.",
+  "Again try j=(t−1)k. We have jt=kt²−kt and jt²=2k−kt², both integers. Because 1<t<2, j is a smaller positive member. The contradiction rules out both rationalities."
  ],
  "2015-3-6": [
-  "Use the sum u and sum of squares v to recover the product wz=(u²−v)/2.",
-  "Both numbers are roots of t²−ut+(u²−v)/2. For real coefficients the discriminant is 2v−u².",
-  "Real coefficients alone allow conjugate roots. Verify the discriminant or construct a conjugate pair before deciding."
+  "The useful identity is 2v−u²=(w−z)². Real w and z give real u and v and a nonnegative square. For the converse, wz=(u²−v)/2, so w and z solve t²−ut+(u²−v)/2=0.",
+  "The discriminant is 2v−u². Real coefficients and a nonnegative discriminant give two real roots, possibly equal. That proves both directions.",
+  "The new equations give w+z=u and w²+z²=u²−2/3. Therefore wz=1/3. Expand the cube of the sum to get w³+z³=u³−3wzu=u³−u.",
+  "Substitute into the last equation. We obtain u³−(1+λ)u+λ=0. Try u=1, then divide out that factor. The result is (u−1)(u²+u−λ)=0.",
+  "The quadratic has discriminant 1+4λ>0. Its two different real roots coincide with the other candidate only if 1+1−λ=0. The exception is λ=2. Each u gives a complex pair by solving the quadratic for w and z.",
+  "Are they always real? Choose u=1, valid for every positive λ. The two numbers solve t²−t+1/3=0. Their discriminant is −1/3. This is a counterexample, even though their sum is real."
  ],
  "2015-3-7": [
-  "The operator x times differentiation preserves the power of a monomial. Applying it n times to xʳ gives rⁿxʳ.",
-  "Expand (1−x)ᵐ before applying the operator. Set x=1 to recover the alternating sum.",
-  "Each application removes at most one factor of 1−x. If n<m at least one remains, so the sum is zero."
+  "Ordinary differentiation lowers the power by one. Multiplying by x puts it straight back. Thus D applied to xᵃ gives axᵃ, and a second application gives a²xᵃ.",
+  "Repeat this observation. A polynomial term cⱼxʲ becomes cⱼjⁿxʲ after n applications. The leading coefficient becomes cᵣrⁿ, nonzero because r≥1. The degree stays r.",
+  "For the divisibility argument suppose the current expression is (1−x)ᵏQ(x) with k positive. Apply the product rule and multiply by x.",
+  "Factor out (1−x)^(k−1). What remains is x[(1−x)Q′−kQ], still a polynomial. So each application removes at most one guaranteed factor.",
+  "Start with k=m and Q=1. After n applications at least m−n factors remain. Since n<m, evaluating at x=1 gives zero.",
+  "Finally expand (1−x)ᵐ by the binomial theorem before applying the operator. Each term gains rⁿ. At x=1 the powers of x disappear and the sum of (−1)ʳ C(m,r) rⁿ must be zero."
  ],
  "2015-3-8": [
-  "Differentiate x=r cos θ and y=r sin θ with respect to θ first.",
-  "Divide the derivatives for the slope. Keep the denominator until you have checked vertical tangents.",
-  "Separate the resulting radial equation. Inspect where the radial derivative vanishes and use the sign of the parameter to classify branches."
+  "Move everything to one side and multiply by dx. Group the result as x dy−y dx plus x dx+y dy. The polar substitution is easier if we simplify those two pieces separately.",
+  "Differentiate x=r cos θ and y=r sin θ. In the first combination the dr terms cancel, leaving r²dθ. In the second the angular terms cancel, leaving r dr.",
+  "Thus r²dθ+r dr=0. Divide by positive r. The equation r′+r=0 gives r=C e^(−θ) with C>0. Each full turn multiplies the radius by e^(−2π), an inward spiral.",
+  "For part two the new terms contribute −r²(x dy−y dx). Hence r dr+(1−r²)r²dθ=0. Divide by r to get r′=r³−r.",
+  "Set u=1/r². Its derivative is −2r′/r³=2u−2. Thus u−1=A e^(2θ), giving r²=1/(1+A e^(2θ)). This substitution keeps the constant solution.",
+  "If A=0 draw the unit circle. For positive A the curve stays inside it. It approaches radius one in the distant past and spirals into the origin as θ increases.",
+  "For negative A the denominator must remain positive. The radius begins just above one and grows without bound as θ approaches ½ln(−1/A) from below. The branch escapes along that limiting direction."
  ],
  "2015-3-9": [
-  "Express the spring length using Pythagoras. Subtract its natural length before squaring for elastic energy.",
-  "Conservation gives speed as a function of displacement. Travel time is the integral of reciprocal speed.",
-  "Scale by the turning displacement to put the upper limit at one. Use symmetry to count all the legs of a period."
+  "At displacement x the length is L=√(a²+x²). The extension is L−a. Elastic energy is λ(L−a)²/(2a). There is no work by the smooth rail, so add this to the kinetic energy and equate to mv²/2.",
+  "Multiplication by 2/m gives speed squared v²−k²(L−a)² with k²=λ/(ma). At the turning point the speed is zero and the extension is positive. Thus L=a+v/k.",
+  "Square and subtract a². The greatest displacement is x₀=√(2av/k+v²/k²). For acceleration at that point use force directly. Dividing an energy derivative by the speed at rest would need extra care.",
+  "The string pulls towards the peg with tension λ(L−a)/a. Its component back along the rail is that tension times x/L. Therefore acceleration at the turn is −kvx₀/(a+v/k).",
+  "Symmetry makes the period four times the outward travel time. Integrate 4 dx/√[v²−k²(√(a²+x²)−a)²] between zero and x₀.",
+  "To keep the endpoint fixed let L−a=(v/k)u². Then u runs from zero to one and speed is exactly v√(1−u⁴). Also x=u√(2av/k+(v/k)²u²).",
+  "When v is much smaller than ka, dx/du is approximately √(2av/k) uniformly over this interval. Pull the constant out. The period is approximately √(32a/(kv)) times the integral of 1/√(1−u⁴) from zero to one."
  ],
  "2015-3-10": [
-  "The two masses have the same gravitational acceleration. Their centre follows a projectile path, and gravity has no moment about it.",
-  "The angular velocity is constant. A quarter turn takes π divided by twice its magnitude.",
-  "Insert that time in the centre’s vertical displacement, then correct for the height of the relevant end."
+  "Use e=(sin θ, cos θ) along the rod and n=(cos θ,−sin θ) perpendicular to it. The two positions are (x,y) plus or minus ae. Differentiating e gives θ′n and differentiating n gives −θ′e.",
+  "The upper velocity is (x′+aθ′cos θ, y′−aθ′sin θ). The lower velocity has both rotational signs reversed. The corresponding accelerations are (x″,y″) plus or minus a(θ″n−θ′²e).",
+  "For the upper particle multiply that acceleration by m and equate it to −Te+(0,−mg). For the lower particle use +Te+(0,−mg). Adding cancels tension and rotation, giving x″=0 and y″=−g.",
+  "Subtract the two equations. The force difference lies along the rod. Dot with n and both the tension and radial acceleration drop out, giving θ″=0.",
+  "Initially θ=0. The horizontal velocities give x′+aθ′=u and x′−aθ′=0. Thus x′=u/2 and θ′=u/(2a). The initial vertical speed of the midpoint is v.",
+  "The angular speed is constant, so a quarter turn takes t=πa/u. Both ends meet the table together when y=h+vt−gt²/2=0. Insert the time and multiply by 2u² to get 2hu²=π²a²g−2πuva."
  ],
  "2015-3-11": [
-  "Static friction must provide inward acceleration rω² for a body at radius r.",
-  "Compare the required horizontal force with μ times the normal reaction. At limiting speed equality holds.",
-  "For two connected masses the shared tension has the same magnitude at both ends. Use separate inward directions before combining the equations."
+  "Take moments on the massless rod about its hinge. The hinge reaction has zero moment. With only one other force, that force must lie along the rod. The rod therefore pushes the particle upwards and towards the rotation axis.",
+  "Call the magnitude F. The vertical equation is F cos α=mg. The horizontal component provides the centripetal force at radius r−d sin α, so F sin α=mω²(r−d sin α).",
+  "Divide horizontally by vertically. We get a tan α=r−d sin α where a=g/ω². Multiplication by cot α yields r cot α=a+d cos α. The hinge pushes the rod upwards and inwards along its length with magnitude mg/cos α.",
+  "With two particles each force need no longer be along the rod. For particle i the rod supplies upward component mᵢg and inward component mᵢω²(r−dᵢ sin β). Reverse these forces to find their action on the rod.",
+  "The moment arms for the vertical and horizontal components are dᵢ sin β and dᵢ cos β respectively. Balance the total moments, then divide by ω² sin β times the sum of mᵢdᵢ.",
+  "This gives r cot β=a+b cos β, where b=(m₁d₁²+m₂d₂²)/(m₁d₁+m₂d₂). As a check this weighted average lies between the two attachment distances."
  ],
  "2015-3-12": [
-  "The six residues of one die modulo six are equally likely. Adding any fixed residue merely permutes them.",
-  "Condition on the previous sum. Each possible previous residue still gives probability 1/6 for any final residue.",
-  "For a different modulus group the six faces by remainder first. Do not assume the groups still have equal size."
+  "For remainders modulo six each value from zero through five occurs once. Thus G=(1+x+x²+x³+x⁴+x⁵)/6. When combining throws reduce exponents modulo six, which means replacing x⁶ by one.",
+  "Multiplication by any power of x simply rotates the six equal coefficients. Hence G² reduces to G. By induction so does every positive power. The constant coefficient, and therefore the probability of divisibility by six, is 1/6.",
+  "Modulo five there is one extra occurrence of remainder one. Put y=1+x+x²+x³+x⁴. Then G₁=(y+x)/6. This time reduce with x⁵=1, so xy=y and y²=5y.",
+  "Squaring gives G₂=(x²+7y)/36. More generally in (x+y)ⁿ every term containing y becomes a multiple of y. Only the term xⁿ remains separate.",
+  "Write Gₙ=(xʲ+Cy)/6ⁿ with j the remainder of n modulo five. Probabilities sum to one. Setting x=1 gives 1+5C=6ⁿ, so C=(6ⁿ−1)/5.",
+  "For j nonzero only Cy contributes to the constant coefficient. The answer is (1−6⁻ⁿ)/5. When j=0 include the extra 1/6ⁿ. The answer becomes (1+4·6⁻ⁿ)/5."
  ],
  "2015-3-13": [
-  "In the unit square the line x+y=s cuts off area s²/2 up to s=1. Above one subtract the opposite triangle of area (2−s)²/2.",
-  "For the reciprocal reverse the inequality and use s=1/t. Split at t=1 and include the lower bound t=½.",
-  "The ratios X/(X+Y) and Y/(X+Y) are identically distributed and sum to one. Each mean is ½."
+  "Think of a uniformly chosen point in the unit square. For S=X+Y and 0≤s≤1 the event S≤s is a triangle with legs s. Its area is s²/2. For 1≤s≤2 subtract the opposite triangle, giving 1−(2−s)²/2.",
+  "Outside this range the distribution function is zero below and one above. Differentiating gives density s below one and 2−s above it.",
+  "For T=1/S, the inequality reverses. The distribution is 1−Fₛ(1/t) for positive t. Differentiating gives fₛ(1/t)/t². Thus the density is zero below ½, then 2/t²−1/t³ up to one, then 1/t³.",
+  "Multiply by t for the mean. From ½ to 1 integrate 2/t−1/t² to obtain 2ln 2−1. From one to infinity integrate 1/t² to obtain 1. The mean is 2ln 2.",
+  "Now put R=Y/X. Below zero its distribution is zero. The area below y=rx is r/2 up to r=1, then 1−1/(2r) by removing the triangle in the upper left.",
+  "We want U=1/(1+R). For 0<u<1 its distribution is 1−Fᵣ((1−u)/u). The switch occurs at u=½. Below that point we have u/[2(1−u)]. Above it we have 1−(1−u)/(2u).",
+  "Differentiate. The density is 1/[2(1−u)²] on the lower half, 1/(2u²) on the upper half and zero outside. Swapping X and Y turns U into 1−U without changing its distribution, so its mean is ½.",
+  "For the requested check integrate u times the density. On the lower half substitute v=1−u to get (1−ln 2)/2. On the upper half the integral of 1/(2u) gives (ln 2)/2. They add to ½."
  ],
  "2016-1-1": [
   "Divide x^(2n+1)+1 by x+1. The quotient alternates signs from x^(2n) down to 1. Multiply back and every interior power cancels. We want the same alternating coefficients in p.",
