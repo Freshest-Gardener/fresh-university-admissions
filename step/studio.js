@@ -59,7 +59,9 @@ function paint(canvas,s,t=0,phase=2){
   c.drawImage(s.image,240,88,s.image.width*scale,s.image.height*scale);
   label('Q'+s.num,35,127,30,gold);label(s.panelName,35,166,17,mint,'bold Arial',188);
  }else if(s.plot){
- const h=document.createElement('div');drawModel(h,...s.plot);
+ const h=document.createElement('div');const [title,bounds,paths,marks,motion]=s.plot;
+ const part=s.animation??1;
+ drawModel(h,title,bounds,paths,marks,motion,part,false);
  c.drawImage(h.querySelector('canvas'),255,221,390,244);
  const words=s.plain.split(' ');let line='',y=255;c.font='20px Georgia';
  for(const w of words){if(c.measureText(line+w).width>255){label(line,660,y,20,mint,'normal Georgia',255);y+=24;line=''}line+=w+' '}

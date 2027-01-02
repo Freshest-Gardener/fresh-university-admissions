@@ -19,10 +19,33 @@ function renderPath(p,n,locked){
   host.append(gallery)
  }
 }
-function drawModel(root,title,bounds,paths,labels=[]){
+function drawModel(root,title,bounds,paths,labels=[],motion=null,progress=1,controls=true){
+ let fraction=progress;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const fig=el('figure'),canvas=el('canvas');canvas.width=960;canvas.height=600;
  canvas.setAttribute('role','img');canvas.setAttribute('aria-label',title);fig.append(el('figcaption',title),canvas);root.append(fig);
  const c=canvas.getContext('2d');c.scale(2,2);
+ if(controls){
+  const tools=el('div',undefined,'row'),replay=el('button','Replay construction'),seek=el('input');
+  replay.type='button';seek.type='range';seek.min=0;seek.max=100;seek.value=100;seek.setAttribute('aria-label',title+' · construction progress');
+  tools.append(replay,seek);fig.append(tools);
+  let token=0;
+  seek.oninput=()=>{token++;fraction=+seek.value/100;replay.textContent='Replay construction';paint()};
+  replay.onclick=()=>{
+   if(replay.textContent==='Pause'){token++;replay.textContent='Resume';return}
+   const serial=++token,from=replay.textContent==='Resume'?fraction:0,start=performance.now();
+   replay.textContent='Pause';
+   function next(now){
+    if(serial!==token||!fig.isConnected)return;
+    fraction=Math.min(1,from+(now-start)/6500);seek.value=fraction*100;paint();
+    if(fraction<1)requestAnimationFrame(next);else replay.textContent='Replay construction'
+   }
+   requestAnimationFrame(next)
+  }
+ }
+ paint();
+ function paint(){
+ c.clearRect(0,0,480,300);
  const [l,r,b,t]=bounds,X=x=>30+420*(x-l)/(r-l),Y=y=>270-240*(y-b)/(t-b);
  const inks=['#74e4d0','#ffcf79','#baafff','#ff9393','#99ceff'];
  function path(points,color,width=2.3){
@@ -36,10 +59,19 @@ function drawModel(root,title,bounds,paths,labels=[]){
  for(let i=0;i<=10;i++)path([[l+i*(r-l)/10,b],[l+i*(r-l)/10,t]],'#233448',1);
  for(let i=0;i<=6;i++)path([[l,b+i*(t-b)/6],[r,b+i*(t-b)/6]],'#233448',1);
  path([[l,0],[r,0]],'#62758b',1.3);path([[0,b],[0,t]],'#62758b',1.3);
- paths.forEach((f,i)=>path(typeof f==='function'?Array.from({length:1001},(_,j)=>{let x=l+j*(r-l)/1000;return [x,f(x)]}):f,inks[i%5]));
+ const [shapes,marks]=motion?motion(fraction):[paths,labels];
+ shapes.forEach((fn,i)=>{
+  const pts=typeof fn==='function'?Array.from({length:701},(_,j)=>{let x=l+j*(r-l)/700;return [x,fn(x)]}):fn;
+  const span=motion?1:Math.min(1,Math.max(0,fraction*shapes.length-i));
+  if(!span||!pts.length)return;
+  const k=span*(pts.length-1),j=Math.floor(k),drawing=pts.slice(0,j+1);
+  if(j+1<pts.length)drawing.push(pts[j].map((v,m)=>v+(pts[j+1][m]-v)*(k-j)));
+  path(drawing,inks[i%5])
+ });
  c.restore();c.font='15px system-ui';c.fillStyle='#bccde0';
  c.fillText(l,24,290);c.fillText(r,438,290);c.fillText(t,5,23);c.fillText(b,3,270);
- for(const [x,y,s] of labels){c.fillStyle='#f7fcff';c.beginPath();c.arc(X(x),Y(y),3.6,0,7);c.fill();c.fillText(s,X(x)+5,Y(y)-7)}
+ if(motion||fraction>.93)for(const [x,y,s] of marks){c.fillStyle='#f7fcff';c.beginPath();c.arc(X(x),Y(y),3.6,0,7);c.fill();c.fillText(s,X(x)+5,Y(y)-7)}
+}
 }
 function plotList(key){
  const {sin,cos,PI:P,sqrt:S,log:L,exp:E,abs:A,atan:H,tanh}=Math;
@@ -72,7 +104,19 @@ function plotList(key){
  add('Corner sight lines · b = '+b+', a = '+a,[-2,6,-.25,4.35],[...shape,[[u,b],[0,0],[b,u]]],[[0,0,'guard']]);
  add('Midpoint sight lines · b = '+b+', a = '+a,[-2,6,-.25,4.35],[...shape,[[b/2-w,h],[b/2,0],[b/2+w,h]]],[[b/2,0,'guard']]);
  }break;
- case '51-4':add('Tangent and parabola · tan α = 1',[-1,4,-1.3,2],[x=>x>=0?x*x/4:NaN,[[0,-1],[2,1]]],[[0,-1,'A'],[2,1,'P']]);break;
+ case '51-10':{
+ add('In the bus frame, drops fall vertically at matching speed. Then they hit the front.',[-3.5,3.5,-.6,3.4],[],[],f=>{
+ const dx=1-2*f,body=[[-1.6,0],[1.6,0],[1.6,1.25],[-1.6,1.25],[-1.6,0]];
+ const drops=Array.from({length:7},(_,i)=>{const x=(i-3)*.72,y=3.15-(f*6+i*.38)%1.35;return [[x,y],[x+dx*.38,y-.38]]});
+ const edge=dx>0?-1.6:1.6;
+ return [[body,[[0,2.9],[dx,1.9]],...drops,...(Math.abs(dx)<.01?[]:[[[edge,0],[edge,1.25]]])],[[0,.45,Math.abs(dx)<.01?'roof only':dx>0?'back + roof':'front + roof'],[-1.6,0,'back'],[1.6,0,'front']]]
+ });break}
+ case '51-4':
+ add('Slide the midpoint along the parabola. The half rod has fixed length and stays tangent.',[-3.5,5.25,-2,3],[],[],f=>{
+ const t=f,L=2*S(2)/S(1+t*t),m=[2*t,t*t],a=[m[0]-L,m[1]-L*t],b=[m[0]+L,m[1]+L*t];
+ return [[x=>x>=0?x*x/4:NaN,[a,b],[[m[0],0],m]],[[...m,'P'],[...a,'A']]]
+ });
+ add('Tangent and parabola · tan α = 1',[-1,4,-1.3,2],[x=>x>=0?x*x/4:NaN,[[0,-1],[2,1]]],[[0,-1,'A'],[2,1,'P']]);break;
  case '51-5':add('The minimum of 2ˣ/x',[0,6,0,7],[x=>2**x/x],[[1/L(2),Math.E*L(2),'min']]);add('Plateau with two tails',[-5,5,-.2,2.6],[x=>2/Math.max(1,A(x))],[[-1,2,'−1'],[1,2,'1']]);break;
  case '51-6':for(const [x,y] of [[-1,1],[-1.5,0]]){
  const v=[[2,0],[0,-2],[x,y],[y,-x],[2,0]],mid=v.slice(1).map(([a,b],i)=>[(a+v[i][0])/2,(b+v[i][1])/2]);
@@ -82,6 +126,10 @@ function plotList(key){
  const u=0.32,c=cos(u),d=sin(u),point=(x,y)=>[x*c-y*d,x*d+y*c],lower=point(-1,1),upper=point(1,1);
  const arrow=(x,y,a,b)=>[point(x,y),point(x+a,y+b),point(x+.77*a-.12*b,y+.77*b+.12*a),point(x+a,y+b),point(x+.77*a+.12*b,y+.77*b-.12*a)];
  add('On the upper cylinder, friction at the shared contact points away from the plane.',[-4.2,4.2,-1.6,3.2],[[point(-4,0),point(4,0)],circle(...lower,1),circle(...upper,1),arrow(0,1,0,.85),arrow(1,0,.85,0),arrow(-1,0,.85,0)],[[...lower,'lower'],[...upper,'upper']]);break}
+ case '51-2':
+ add('A third of a turn adds a full turn to the triple angle. Project each point onto the horizontal axis.',[-2.45,2.45,-1.4,1.4],[],[],f=>{
+ const angle=P/12+2*P/3*(Math.min(1,f*3)+Math.max(0,Math.min(1,(f-.5)*3))),x=cos(angle),y=sin(angle);
+ return [[circle(0,0,1),[[0,0],[x,y]],[[x,y],[x,0]]],[[x,y,Math.round(angle*180/P)+'°'],[x,0,'cos']]]});break;
  case '51-7':add('The maximum changes formula at 2 and 3',[0,5,0,9],[x=>x<2?x/3+2/9:x<=3?x**3/9:3*x-6],[[2,8/9,'2'],[3,3,'3']]);break;
  case '32-2':add('One cosine step · y = 2x² − 1 and y = x',[-1.2,1.2,-1.3,1.3],[x=>2*x*x-1,x=>x]);break;
  case '32-8':case '53-5':add('Four vertices in perspective · join opposite edge pairs',[-1,6,-1,3],[[[0,0],[5,0],[2,1],[0,0],[2.6,2.7],[5,0]],[[2,1],[2.6,2.7]]],[[0,0,'A'],[5,0,'B'],[2,1,'C'],[2.6,2.7,key==='53-5'?'O':'D']]);break;

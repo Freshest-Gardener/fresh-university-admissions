@@ -7,7 +7,7 @@ async function setup(){
 self.onmessage=async({data:{key,text}})=>{
  try{
  const tts=await(model??=setup());
- const result=await tts.generate(text,{voice:'bm_george',speed:0.98});
+ const result=await tts.generate(text,{voice:'bf_emma',speed:0.98});
  const samples=result.audio.slice();
  postMessage({key,samples,rate:result.sampling_rate},[samples.buffer]);
  }catch(e){postMessage({key,error:String(e)})}

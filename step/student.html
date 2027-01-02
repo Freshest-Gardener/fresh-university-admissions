@@ -1,0 +1,29 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Student videos · Fresh Admissions</title><link rel="stylesheet" href="archive.css?v=044"></head>
+<body><main><header><a class="brand" href="../">fresh.</a><a href="videos.html">Professor Pip’s cinema →</a></header>
+<div class="eyebrow">University admissions</div><h1>Student videos</h1>
+<p>See how students tackle entrance exam questions in their own words.</p>
+<div class="row"><button aria-pressed="true" data-exam="STEP">STEP</button><button aria-pressed="false" data-exam="TMUA">TMUA</button></div>
+<section class="sheet" aria-live="polite" id="shelf"></section>
+<script>
+const films=[];
+function show(exam){
+ const shelf=document.querySelector('#shelf');
+ shelf.replaceChildren();
+ for(const b of document.querySelectorAll('[data-exam]'))b.setAttribute('aria-pressed',b.dataset.exam===exam);
+ const matches=films.filter(f=>f.exam===exam).sort((a,b)=>b.year-a.year||a.paper-b.paper||a.q-b.q);
+ if(!matches.length){
+ const title=document.createElement('h2'),jump=document.createElement('a');
+ title.textContent='No '+exam+' recordings yet';
+ jump.textContent='Explore '+exam+' practice →';jump.href=exam==='STEP'?'archive.html':'../tmua/';
+ shelf.append(title,jump)
+ }
+ for(const f of matches){
+ const title=document.createElement('h2'),v=document.createElement('video');
+ title.textContent=f.year+' · '+exam+' '+f.paper+' · Q'+f.q+' · '+f.title;
+ v.controls=true;v.preload='none';v.playsInline=true;v.style.width='100%';v.src=f.src;
+ shelf.append(title,v)
+ }
+}
+for(const b of document.querySelectorAll('[data-exam]'))b.onclick=()=>show(b.dataset.exam);
+show(location.hash==='#TMUA'?'TMUA':'STEP')
+</script></main></body></html>

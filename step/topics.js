@@ -24,7 +24,54 @@ const returnPaper=PAPERS.find(p=>p.id===returnID);
 if(returnPaper&&Number.isInteger(returnQ)&&returnQ>=1&&returnQ<=returnPaper.count&&['mock','practice'].includes(returnMode)){
  $('#return-box').hidden=false;$('#return-paper').href='archive.html?paper='+returnID+'&mode='+returnMode+'&q='+returnQ;$('#return-paper').textContent='← Return to '+returnPaper.year+' STEP '+returnPaper.paper+' · Q'+returnQ;
 }
+function revisionPlan(){
+ const box=$('#revision');box.replaceChildren();
+ const pools=new Map();
+ function add(id,weight,why,terms,problem,watch){
+  if(!TOPIC_BY_ID[id])return;
+  if(!pools.has(id))pools.set(id,{id,priority:0,items:[]});
+  const pool=pools.get(id);pool.priority+=weight;
+  pool.items.push({why,terms,problem,watch,weight})
+ }
+ let db;
+ try{db=JSON.parse(localStorage.getItem('fresh.step.archive.v020')||'{}')}catch{db={}}
+ for(const group of ['practice','mocks'])for(const [paper,session] of Object.entries(db?.[group]||{})){
+  if(!session||group==='mocks'&&!session.finished)continue;
+  for(const [n,x] of Object.entries(session.questions||{})){
+   const tags=questionTopics(paper,+n);
+   if(!tags.length||!x)continue;
+   const low=Number.isInteger(x.mark)&&x.mark>=0&&x.mark<12;
+   if(!low&&!x.flag)continue;
+   add(canonicalTopic(x.topic)||tags[0].id,(low?12-x.mark:0)+(x.flag?4:0),paper.replace('-',' STEP ')+' Q'+n+(low?' · '+x.mark+'/20':' · flagged'),x.reflection||'',null,'videos.html?paper='+paper+'&q='+n)
+  }
+ }
+ for(const p of TOPIC_PROBLEMS){
+  const s=state(p);
+  if(!s.done&&(s.retry||s.missed))add(p.topic,7+Math.min(4,s.missed||0),p.title+(s.missed?' · missed checkpoint':' · saved for review'),p.title,p,'videos.html?exercise='+p.id)
+ }
+ box.append(make('div','Your next session','eyebrow'),make('h2','Revision picks'));
+ if(!pools.size){box.append(make('p','Save an exercise for review, miss a checkpoint or flag a paper question to build your plan here.','quiet'),a('Review past papers →','archive.html?view=progress'));return}
+ box.append(make('p','Based on this browser’s review items and marks below 12/20. Lower marks and repeated difficulties move a topic up.','quiet'));
+ const words=s=>new Set(String(s).toLowerCase().match(/[a-z]{4,}/g)?.filter(w=>!['with','that','from','what','find','when','this','show','have','which','into','then'].includes(w))||[]);
+ for(const pool of [...pools.values()].sort((a,b)=>b.priority-a.priority).slice(0,3)){
+  const t=TOPIC_BY_ID[pool.id],card=make('article',undefined,'plan-item');
+  card.style.borderLeftColor=t.color;
+  pool.items.sort((a,b)=>b.weight-a.weight);
+  const first=pool.items[0],retry=pool.items.find(x=>x.problem)?.problem;
+  const focus=words(pool.items.map(x=>x.terms).join(' '));
+  const score=p=>[...words(p.title+' '+unit(p))].filter(x=>focus.has(x)).length;
+  const next=TOPIC_PROBLEMS.filter(p=>p.topic===t.id&&!state(p).done&&!state(p).retry&&!state(p).missed).sort((a,b)=>score(b)-score(a))[0];
+  card.append(make('strong',t.name),make('p',pool.items.slice(0,2).map(x=>x.why).join(' • ')+(pool.items.length>2?' + '+(pool.items.length-2)+' more':''),'quiet'));
+  const row=make('div',undefined,'row');
+  if(retry)row.append(a('Retry · '+retry.title,'#'+t.id+'/'+retry.id,'action'));
+  if(next)row.append(a('Practise · '+next.title,'#'+t.id+'/'+next.id,'action'));
+  row.append(a('Watch · '+first.why.split(' · ')[0],first.watch));
+  card.append(row);box.append(card)
+ }
+}
+
 function renderCatalogue(){
+ revisionPlan();
  const query=$('#search').value.toLowerCase().trim(),group=$('#group').value,box=$('#topic-grid');box.replaceChildren();
  const list=TOPICS.filter(t=>(group==='all'||t.group===group)&&(!query||(t.name+' '+t.intro+' '+t.ideas.join(' ')+' '+TOPIC_PROBLEMS.filter(p=>p.topic===t.id).map(p=>p.title+' '+unit(p)).join(' ')).toLowerCase().includes(query)));
  $('#topic-count').textContent=list.length+' topics · '+TOPIC_PROBLEMS.filter(p=>list.some(t=>t.id===p.topic)).length+' problems';
@@ -99,7 +146,7 @@ function walkRender(){
   for(const choice of pair){
    const b=button(choice,()=>{
     const ok=choice===f.right;
-    s.passed=ok;persist(problem);
+    s.passed=ok;if(!ok){s.missed=(s.missed||0)+1;s.done=false}else s.missed=0;persist(problem);refreshStatus();
     for(const x of choices.children)x.removeAttribute('data-result');
     b.dataset.result=ok?'yes':'no';
     msg.textContent=(ok?'Correct. ':'Try again. ')+f.why;
@@ -180,7 +227,7 @@ function renderTopic(t){
 function route(){stopPlay();const id=location.hash.slice(1).split('/')[0];if(TOPIC_BY_ID[id])renderTopic(TOPIC_BY_ID[id]);else{$('#topic-detail').hidden=true;$('#catalogue').hidden=false;topic=null;problem=null;renderCatalogue()}window.scrollTo(0,0)}
 $('#search').oninput=renderCatalogue;$('#group').onchange=renderCatalogue;
 $('#draft').oninput=()=>{if(!problem)return;state(problem).draft=$('#draft').value;persist(problem)};
-$('#solved').onclick=()=>{if(!problem)return;const s=state(problem);s.done=!s.done;if(s.done)s.retry=false;persist(problem);refreshStatus()};
+$('#solved').onclick=()=>{if(!problem)return;const s=state(problem);s.done=!s.done;if(s.done){s.retry=false;s.missed=0};persist(problem);refreshStatus()};
 $('#revisit').onclick=()=>{if(!problem)return;const s=state(problem);s.retry=!s.retry;if(s.retry)s.done=false;persist(problem);refreshStatus()};
 $('#walk-prev').onclick=()=>moveStep(step-1);
 $('#walk-next').onclick=()=>moveStep(step+1);

@@ -59,7 +59,7 @@ const Desk=(()=>{
 })();
 
 const Talk=(()=>{
- let engine,ctx,source,job=0,timer,preload,broken=false;
+ let engine,ctx,source,job=0,timer,preload,broken=false,loading=false;
  const status=()=>$('#voice-status');
  const mode=()=>$('#reader').value;
  const busy=new Map();
@@ -82,7 +82,7 @@ const Talk=(()=>{
  }
  function synthesise(text){
   if(!engine){
-   engine=new Worker('tutor-worker.js?v=041',{type:'module'});
+   engine=new Worker('tutor-worker.js?v=044',{type:'module'});
    engine.onmessage=({data})=>{
     const slot=busy.get(data.key);if(!slot)return;busy.delete(data.key);
     if(data.error)slot.reject(Error(data.error));else slot.resolve(data)
@@ -99,49 +99,61 @@ const Talk=(()=>{
  }
  function device(id,f){
   if(id!==job)return;
-  if(!sayEngine){status().textContent='Captions only on this device';return finish(id)}
+  const fail=()=>{if(job===id){status().textContent='Speech unavailable · Try another voice or follow the captions';finish(id)}};
+  if(!sayEngine||!window.SpeechSynthesisUtterance||!f.words.trim())return fail();
   const voices=sayEngine.getVoices().filter(x=>/^en/i.test(x.lang));
-  const u=new SpeechSynthesisUtterance(f.words);
-  const v=voices.find(x=>x.voiceURI===mode())||voices.find(x=>/natural|premium|enhanced|Google UK English Male/i.test(x.name))||voices.find(x=>x.lang==='en-GB')||voices[0];
-  if(v)u.voice=v;
-  u.lang=v?.lang||'en-GB';u.rate=rate*.94;
-  status().textContent=(broken&&mode()==='neural'?'Neural voice unavailable · ':'')+(v?.name||'Device voice');
-  u.onend=()=>finish(id);
-  u.onerror=()=>{if(job===id){status().textContent='Device speech unavailable · Captions only';finish(id)}};
-  timer=setTimeout(()=>{if(job===id){sayEngine.cancel();finish(id)}},65000/rate);
-  sayEngine.speak(u)
+  const score=x=>5*Number(x.localService)+4*Number(/Samantha|Serena|Sonia|Karen|Ava|Google UK English Female|Victoria|Moira|Aria|Libby|Hazel/i.test(x.name))+2*Number(/natural|premium|enhanced/i.test(x.name))+Number(x.lang==='en-GB');
+  const v=voices.find(x=>x.voiceURI===mode())||voices.sort((a,b)=>score(b)-score(a))[0];
+  const chunks=f.words.split(/(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean)||[f.words];
+  let current=0;
+  function speak(){
+   if(id!==job)return;
+   const u=new SpeechSynthesisUtterance(chunks[current++].trim());
+   if(v)u.voice=v;
+   u.lang=v?.lang||'en-GB';u.rate=rate*.98;
+   const prefix=mode()==='neural'?(broken?'Neural unavailable · ':'Neural warming up · '):'';
+   status().textContent=prefix+(v?.name||'Device voice');
+   const stop=()=>{if(id===job){u.onend=u.onerror=u.onstart=null;sayEngine.cancel();fail()}};
+   clearTimeout(timer);timer=setTimeout(stop,3000);
+   u.onstart=()=>{if(id===job){clearTimeout(timer);timer=setTimeout(stop,Math.max(8000,u.text.length*165/rate+3000))}};
+   u.onend=()=>{if(id===job){if(current<chunks.length)speak();else finish(id)}};
+   u.onerror=fail;
+   try{sayEngine.resume?.();sayEngine.speak(u)}catch{fail()}
+  }
+  speak()
  }
- async function start(){
+ function prepare(f){
+  if(!f||loading||broken||mode()!=='neural')return;
+  loading=true;
+  const limit=setTimeout(()=>{broken=true;engine?.terminate();engine=null;for(const s of busy.values())s.reject(Error('Slow voice'));busy.clear()},45000);
+  Promise.resolve().then(()=>clip(f.words)).then(audio=>{preload={f,audio}}).catch(()=>{broken=true}).finally(()=>{clearTimeout(limit);loading=false})
+ }
+ function start(){
   reset();if(!voice||!playing)return;
   const f=frames[current],id=job;activeSpeech=true;
   if(mode()!=='neural'||broken)return device(id,f);
-  warm();if(!ctx)return device(id,f);
-  held=true;v.pause();
-  status().textContent='Preparing Pip’s voice…';
-  const loading=setTimeout(()=>{if(job===id)status().textContent='Preparing speech… Choose Device voice for immediate playback.'},2400);
+  warm();
+  const data=preload?.f===f?preload.audio:null;
+  if(!data||ctx?.state!=='running'){
+   device(id,f);
+   try{prepare(frames[current+1]||f)}catch{broken=true;loading=false}
+   return
+  }
   try{
-   const data=await Promise.race([preload?.f===f?preload.audio:clip(f.words),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Timeout')),70000)})]);
-   if(id!==job)return;
-   clearTimeout(timer);
-   if(ctx.state!=='running')throw Error('Audio unavailable');
    const buffer=ctx.createBuffer(1,data.samples.length,data.rate);buffer.copyToChannel(data.samples,0);
    source=ctx.createBufferSource();source.buffer=buffer;source.playbackRate.value=rate;source.connect(ctx.destination);
-   source.onended=()=>finish(id);source.start();
-   held=false;resume();status().textContent='Pip · Neural English';
-   const next=frames[current+1];preload=null;
-   if(next){preload={f:next,audio:clip(next.words)};preload.audio.catch(()=>{})}
-  }catch{
-   if(id!==job)return;clearTimeout(timer);broken=true;engine?.terminate();engine=null;busy.clear();preload=null;
-   held=false;resume();device(id,f)
-  }finally{clearTimeout(loading)}
+   source.onended=()=>finish(id);source.start();status().textContent='Pip · Neural English';
+   timer=setTimeout(()=>finish(id),buffer.duration*1000/.75+2000);
+  }catch{broken=true;return device(id,f)}
+  prepare(frames[current+1])
  }
  function init(){
   const picker=$('#reader');
   function choices(){
    const value=picker.value;
-   picker.replaceChildren(new Option('Pip · Neural English','neural'),new Option('Device voice','auto'));
+   picker.replaceChildren(new Option('Pip · Instant','auto'),new Option('Pip · Neural (optional)','neural'));
    for(const x of sayEngine?.getVoices()||[])if(/^en/i.test(x.lang))picker.add(new Option(x.name,x.voiceURI));
-   picker.value=[...picker.options].some(x=>x.value===value)?value:'neural'
+   picker.value=[...picker.options].some(x=>x.value===value)?value:'auto'
   }
   choices();sayEngine?.addEventListener('voiceschanged',choices);
   picker.onchange=()=>{
@@ -153,7 +165,28 @@ const Talk=(()=>{
 })();
 
 function readMath(line){
- line=line.replace(/\barctan\b/g,' inverse tangent ').replace(/\barcsin\b/g,' inverse sine ').replace(/\barccos\b/g,' inverse cosine ')
+ line=line.replace(/([a-zA-Z])[′']{3}/g,'$1 triple prime ').replace(/([a-zA-Z])[′']{2}/g,'$1 double prime ')
+ .replace(/\b([xyzt])([xyzt])\b/g,'$1 times $2').replace(/([0-9])([xyzt])([xyzt])\b/g,'$1 $2 times $3')
+ .replace(/\b(\d+)\s*([a-z])(?=\b)/g,'$1 $2')
+ .replace(/(^|[ =,(])-(?=[0-9a-z(])/g,'$1 negative ')
+ 
+ .replace(/\bchoose\(\(?(\w+)\)?,\s*\(?(\w+)\)?\)/g,'$1 choose $2')
+ .replace(/\b(?:arctan|arcsin|arccos)\b/g,w=>'inverse '+({arctan:'tangent',arcsin:'sine',arccos:'cosine'})[w])
+ .replace(/\bMVT\b/g,'mean value theorem').replace(/\bRHS\b/g,'right hand side').replace(/\bLHS\b/g,'left hand side')
+ .replace(/\bAdd \+C/g,'. Include a constant of integration')
+ .replace(/\b(\d+)\s*°/g,'$1 degrees ').replace(/√\[3\]/g,' cube root of ')
+ .replace(/\b([a-zA-Z])\s*\^\s*\(([^()]+)\)/g,'$1 to the power of $2, ')
+ .replace(/\b(d[²³])([a-z])\/d([a-z])[²³]/g,(_,d,y,x)=>(d==='d²'?'second':'third')+' derivative of '+y+' with respect to '+x+' ')
+ .replace(/\b([fgh])([′']{0,2})\(([a-z0-9]+)\)/g,(_,f,p,x)=>f+['',' prime',' double prime'][p.length]+' of '+x+' ')
+ .replace(/\b([A-Z])([A-Z])′/g,'$1 $2 prime ').replace(/\b([A-Z])′/g,'$1 prime ')
+ .replace(/\b([A-Z])([A-Z])\b(?![a-z])/g,'$1 $2')
+ .replace(/\b(abs|sqrt)\(/g,(_,s)=>s==='abs'?' absolute value of (':' square root of (')
+ .replace(/\b([A-Za-z])([₀-₉])/g,(_,v,i)=>v+' sub '+(i.charCodeAt(0)-8320)+' ')
+ .replace(/\bC\((\w+),(\w+)\)/g,'$1 choose $2').replace(/\b([0-9]+)π/g,'$1 pi ')
+ .replace(/\b1\/2\b/g,'one half').replace(/\b1\/3\b/g,'one third').replace(/\b2\/3\b/g,'two thirds')
+ .replace(/∴/g,' therefore ').replace(/⇒/g,' which gives ').replace(/⇔/g,' if and only if ').replace(/∝/g,' is proportional to ')
+ .replace(/([0-9])(?=\()/g,'$1 times ').replace(/\)\s*\(/g,') times (')
+ .replace(/\barctan\b/g,' inverse tangent ').replace(/\barcsin\b/g,' inverse sine ').replace(/\barccos\b/g,' inverse cosine ')
  .replace(/\bdy\/dx\b/g,' d y by d x ').replace(/\bdx\b/g,' d x ').replace(/\bdy\b/g,' d y ')
  .replace(/\b([A-Za-z])′′/g,'$1 double prime ').replace(/(\d|[xyz])(?=sin\b|cos\b|tan\b|ln\b)/g,'$1 times ')
  .replace(/\b(\d+)!/g,'$1 factorial ').replace(/([A-Za-z0-9²³)])-(?=[0-9(])/g,'$1 minus ')

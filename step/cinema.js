@@ -84,7 +84,18 @@ function script(p){
  if(g){add('First move',g[0]);add('Think it through',g[1]);add('Why this works',g[2]+'. '+g[4]);add('Working',g[5])}
  else{if(!d&&!p.hints.length)add('Choose a method',coaching(p));p.hints.forEach((h,i)=>add(i?'Next move':'First move',h));if(d)add('Working',d)}
  p.solution.forEach((b,i)=>add(i===p.solution.length-1?'Solution':'Working',b));
- if(g)add('Check',g[6]);return a
+ if(g)add('Check',g[6]);
+ const conversational={
+ 'fresh-d7':{
+ 'The question':'Here’s a curve where x and y are mixed together. At the point two, one, how quickly is the gradient changing? That’s our second derivative.',
+ 'Working':'Take the derivative of x times y carefully. Both factors change. That gives y plus x times y prime. And differentiating y squared gives two y times y prime. Now set the whole sum equal to zero.',
+ 'Solution':'At two, one, the first derivative is negative five quarters. Square it to get twenty five sixteenths. Inside the brackets we get sixteen minus twenty plus twenty five, all over sixteen. Multiply by negative two and divide by four. Our answer is negative twenty one over thirty two.'
+ },
+ 'fresh-i5':{'The question':'How would you integrate this fraction? The numerator is x squared plus one. The denominator is x to the fourth plus one. Watch what happens when we divide both by x squared.',
+ 'Think it through':'What could we differentiate to get one plus the reciprocal of x squared? Think about what happens to the minus sign.'}
+ };
+ for(const row of a)if(conversational[p.id]?.[row[0]])row[4]=conversational[p.id][row[0]];
+ return a
 }
 function speakable(s){return s.replace(/(\d)\/(\d)/g,'$1 over $2').replace(/\^/g,' to the power of ').replace(/\b(e|x)ˣ/g,'$1 to the x').replace(/[=<>≥≤≠²³√π∫Σ×÷→θ−+½¼αβλ∞′]/g,ch=>' '+({'=':'equals','<':'less than','>':'greater than','≥':'at least','≤':'at most','≠':'is not equal to','²':'squared','³':'cubed','√':'square root of','π':'pi','∫':'integral of','Σ':'sum of','×':'times','÷':'over','→':'goes to','θ':'theta','−':'minus','+':'plus','½':'one half','¼':'one quarter','α':'alpha','β':'beta','λ':'lambda','∞':'infinity','′':'prime'})[ch]+' ').replace(/\s+/g,' ')}
 function diagrams(id,n){
@@ -167,7 +178,7 @@ function build(id){
    last=stop
   }
  }
- const positions={'2015-1-1':[4,9],'2015-1-3':[3,5,6,7],'2015-1-4':[3],'2015-1-5':[3,7],'2015-1-6':[3,6],'2015-1-7':[6],'2015-1-11':[1]};
+ const positions={'2015-1-1':[4,9],'2015-1-3':[3,5,6,7],'2015-1-2':[4],'2015-1-4':[2,3],'2015-1-10':[2],'2015-1-5':[3,7],'2015-1-6':[3,6],'2015-1-7':[6],'2015-1-11':[1]};
  const plots=diagrams(id,i+1);
  for(let j=plots.length-1;j>=0;j--){
   const fig=plots[j],target=positions[k]?.[j],index=target?steps.findIndex(step=>step[1]===lines[target-1])+1:steps.length;
@@ -228,6 +239,7 @@ function update(force=false){
   f.panel=item?.panel;f.panelName=item?.name;lastPainted=f;
   Desk.show(f);$('#captions').hidden=!item;$('#captions').textContent=item?f.plain:''
  }
+ if(f.plot)f.animation=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,age/(f.duration*.75));
  Studio.paint(canvas,f,clock/800,age<400?0:age<850?1:2)
 }
  seek.value=clock/1000;$('#time').textContent=stamp(clock/1000)+' / '+stamp(+seek.max);
@@ -235,14 +247,14 @@ function update(force=false){
 }
 function jump(i){if(i>=0&&i<frames.length)setTime(frames[i].at)}
 function setTime(ms){
- const waiting=held;silence();clock=ms;baseTime=performance.now();if(!virtual&&ready)v.currentTime=ms/1000;update(true);if(waiting&&playing)resume()
+ const waiting=held;silence();clock=ms;baseTime=performance.now();if(!virtual&&ready)v.currentTime=ms/1000;update(true);if(waiting&&playing&&!held)resume()
 }
 function resume(){baseTime=performance.now();if(!virtual)v.play().catch(e=>{if(e.name!=='AbortError')fallback()})}
 function play(on){
  if(!ready)return;
  if(on&&clock>=seek.max*1000-100)setTime(0);
  playing=on;$('#cover').hidden=on;$('#play').textContent=on?'Pause':'Play';
- if(on){Talk.warm();resume();narrate()}else{v.pause();silence()}
+ if(on){Talk.warm();resume();narrate()}else{v.pause();silence();$('#voice-status').textContent='Paused'}
 }
 function tick(){
  const now=performance.now();
@@ -277,7 +289,7 @@ async function load(num=1){
  });
  const status=$('#status'),chunks=[],off=el('canvas');off.width=960;off.height=540;
  const desc=practice?'One question · '+frames.length+' scenes':chapters.length+' chapters · '+(id==='2015-1'?'In-depth walkthrough':BOARDS[id]?'Guided commentary with published working':'Worked solutions · Unofficial');
- if(!practice){
+ {
   virtual=true;finish();status.textContent=desc+' · '+stamp(pack.ms/1000)+' · Narration can extend playback';
   const save=$('#export');save.hidden=!v.canPlayType('video/webm; codecs="vp8"');
   save.onclick=async()=>{
@@ -286,29 +298,16 @@ async function load(num=1){
     for(let i=0;i<pack.rows.length;i++){
      if(serial!==token)return;
      const f=pack.rows[i];save.textContent='Preparing '+Math.round(100*i/pack.rows.length)+'%';
-     for(let j=0;j<3;j++){Studio.paint(off,{...f,image:null},i+j,j);pieces.push([f.at+j*480,Studio.picture(off)])}
+     for(let j=0;j<3;j++){Studio.paint(off,{...f,image:null,animation:1},i+j,j);pieces.push([f.at+j*480,Studio.picture(off)])}
      await new Promise(r=>setTimeout(r,0))
     }
     if(serial!==token)return;
-    pieces.push([pack.ms-1,pieces.at(-1)[1]]);url=URL.createObjectURL(Studio.webm(pieces,pack.ms,chapters.map(x=>({at:x.at,name:'Q'+x.num+' · '+x.title}))));
+    pieces.push([pack.ms-1,pieces.at(-1)[1]]);url=URL.createObjectURL(Studio.webm(pieces,pack.ms,practice?frames.map(x=>({at:x.at,name:x.label})):chapters.map(x=>({at:x.at,name:'Q'+x.num+' · '+x.title}))));
     const a=$('#download');a.download='Fresh-STEP-'+id+'-recap.webm';a.href=url;a.hidden=false;save.hidden=true
    }catch{save.textContent='Export unavailable'}
   };return
  }
- update(true);
- try{
- if(!v.canPlayType('video/webm; codecs="vp8"'))return fallback();
- for(let i=0;i<frames.length;i++){
- if(i%2===0){status.textContent=desc+' · Drawing '+Math.round(i*100/frames.length)+'%';await new Promise(r=>setTimeout(r,0));if(serial!==token)return}
- for(let j=0;j<3;j++){Studio.paint(off,frames[i],i+j,j);chunks.push([frames[i].at+j*480,Studio.picture(off)])}
- const full=chunks.at(-1)[1];Studio.paint(off,frames[i],i+4,2);const other=Studio.picture(off);
- for(let t=2600;t<(frames[i+1]?.at??pack.ms)-frames[i].at-200;t+=1600)chunks.push([frames[i].at+t,t%3200===2600?other:full])
- }
- chunks.push([pack.ms-1,chunks.at(-1)[1]]);
- const file=Studio.webm(chunks,pack.ms,practice?frames.map(x=>({at:x.at,name:x.index+". "+x.label})):chapters.map(x=>({at:x.at,name:"Q"+x.num+" · "+x.title})));url=URL.createObjectURL(file);
- v.onloadedmetadata=()=>{if(serial!==token)return;canvas.hidden=true;v.hidden=false;v.playbackRate=rate;status.textContent=desc+' · '+stamp(pack.ms/1000)+' · Device narration may extend playback';$('#download').hidden=false;$('#download').href=url;$('#download').download='Fresh-STEP-'+id+'.webm';finish()};
- v.onerror=()=>{if(token===serial)fallback()};v.src=url
- }catch(e){console.warn(e);fallback()}
+
 }
 function populate(preferred){
  lesson.replaceChildren();
