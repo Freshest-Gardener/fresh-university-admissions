@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s),el=(tag,text)=>{let node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node};
 const v=$('video'),canvas=$('canvas'),group=$('#group'),lesson=$('#lesson'),seek=$('#seek'),params=new URLSearchParams(location.search);
-const stamp=sec=>Math.floor(sec/60)+':'+String(Math.floor(sec)%60).padStart(2,'0');
+const stamp=sec=>(sec>=3600?Math.floor(sec/3600)+':'+String(Math.floor(sec/60)%60).padStart(2,'0'):Math.floor(sec/60))+':'+String(Math.floor(sec)%60).padStart(2,'0');
 const sayEngine=window.speechSynthesis;
 let practice=false,frames=[],chapters=[],serial=0,current=-1,url='',ready=false,voice=true,playing=false,clock=0,rate=1,virtual=false,baseTime=0,activeSpeech,held=false;
 function plain(s){
@@ -114,15 +114,19 @@ function build(id){
  const start=rows.length;list.push({title,num,at:ms,start,steps});
  for(const [sourceIndex,[label,body]] of steps.entries()){
  let text=plain(body);
- const spoken=spokenLessons[id+'-'+num]?.[sourceIndex];
+ const spoken=steps[sourceIndex][4];
  while(text){
  let at=text.length;
- if(spoken&&!rows.length)at=text.indexOf('?')+1;else if(spoken)at=text.length;else if(!rows.length&&kicker.includes('Paper')&&text.length>95&&text.search(/[.?!] /)>27&&text.search(/[.?!] /)<95)at=text.search(/[.?!] /)+1;
+ if(spoken)at=text.length;else if(!rows.length&&kicker.includes('Paper')&&text.length>95&&text.search(/[.?!] /)>27&&text.search(/[.?!] /)<95)at=text.search(/[.?!] /)+1;
+ else if(at>192&&id==='2015-1'&&/[.!?] /.test(text.slice(0,192))){
+ const end=[...text.slice(0,192).matchAll(/[.!?] /g)].map(m=>m.index+1);
+ at=end.filter(i=>text.length-i>36).pop()||end.at(-1)
+ }
  else if(at>192){at=text.lastIndexOf('. ',Math.min(189,text.length-50))+1;if(at<65)at=text.lastIndexOf(' ',Math.min(188,text.length-45));if(at<65)at=188}
  let part=text.slice(0,at).trim();text=text.slice(at).trim();
  const panels=rows.length>start&&rows.at(-1).sourceIndex===sourceIndex?[]:steps[sourceIndex][3]||[];
  const intro=['Let’s look at question ','Let’s start with question ','Now, question ','Here’s question '][num===1?1:num%3===1?0:num%4];
- const words=(rows.length===start&&kicker.includes('Paper')?intro+num+'. ':'')+(spoken&&sourceIndex===0?(rows.length?spoken.split('? ')[1]:spoken.split('? ')[0]+'?'):spoken||readMath(part));
+ const words=(rows.length===start&&kicker.includes('Paper')?intro+num+'. ':'')+(spoken||readMath(part));
  const seconds=Math.max(6,Math.ceil(2.6+Math.max(words.length/11,words.split(' ').length*.51)));
  const delay=panels.length?Math.min(4500,seconds*300):0;
  let reading=0;
@@ -142,7 +146,16 @@ function build(id){
  const paper=PAPERS.find(p=>p.id===id);
  FreshParts['step-'+id].forEach(([title],i)=>{
  const k=id+'-'+(i+1),recent=PATHS[k],lines=recent?recent.slice(1):PIP[k];
- const steps=lines.map((body,j)=>[j===0?'First move':j===lines.length-1?'Conclusion & checks':'Working · '+(j+1),body]);
+ const steps=[];
+ const more=EXPLAIN[k],talk=spokenLessons[k];
+ function explain(after){
+  for(const sentence of more?.[after]||[])steps.push([after===0?'Understanding the problem':after===lines.length?'Check the answer':'Reasoning · '+after,sentence])
+ }
+ explain(0);
+ lines.forEach((body,j)=>{
+  steps.push([j===0?'First move':j===lines.length-1?'Conclusion & checks':'Working · '+(j+1),body,null,null,talk?.[j]]);
+  explain(j+1)
+ });
  const panels=BOARDS[id]?.[i];
  if(panels){
   const cuts=steps.map(x=>Math.max(1,x[1].length));
@@ -154,7 +167,13 @@ function build(id){
    last=stop
   }
  }
- diagrams(id,i+1).forEach((fig,j)=>steps.push(['Diagram '+(j+1),fig[0],fig]));
+ const positions={'2015-1-1':[4,9],'2015-1-3':[3,5,6,7],'2015-1-4':[3],'2015-1-5':[3,7],'2015-1-6':[3,6],'2015-1-7':[6],'2015-1-11':[1]};
+ const plots=diagrams(id,i+1);
+ for(let j=plots.length-1;j>=0;j--){
+  const fig=plots[j],target=positions[k]?.[j],index=target?steps.findIndex(step=>step[1]===lines[target-1])+1:steps.length;
+  if(target)steps.splice(index,0,['Diagram '+(j+1),fig[0],fig])
+ }
+ if(!positions[k])plots.forEach((fig,j)=>steps.push(['Diagram '+(j+1),fig[0],fig]));
  chapter(title,i+1,steps,paper.year+'   /   Paper '+paper.paper+'   /   Q'+(i+1))
  })
  }
@@ -257,7 +276,7 @@ async function load(num=1){
  b.append(el('time',stamp(x.at/1000)),el('span',label));b.onclick=()=>{jump(practice?i:x.start);if(!practice)history.replaceState(null,'','?paper='+id+'&q='+x.num);if(!ready)Studio.paint(canvas,frames[practice?i:x.start])};$('#chapters').append(b)
  });
  const status=$('#status'),chunks=[],off=el('canvas');off.width=960;off.height=540;
- const desc=practice?'One question · '+frames.length+' scenes':chapters.length+' chapters · '+(BOARDS[id]?'Guided commentary with published working':'Worked solutions · Unofficial');
+ const desc=practice?'One question · '+frames.length+' scenes':chapters.length+' chapters · '+(id==='2015-1'?'In-depth walkthrough':BOARDS[id]?'Guided commentary with published working':'Worked solutions · Unofficial');
  if(!practice){
   virtual=true;finish();status.textContent=desc+' · '+stamp(pack.ms/1000)+' · Narration can extend playback';
   const save=$('#export');save.hidden=!v.canPlayType('video/webm; codecs="vp8"');

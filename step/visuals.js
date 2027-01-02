@@ -74,6 +74,14 @@ function plotList(key){
  }break;
  case '51-4':add('Tangent and parabola · tan α = 1',[-1,4,-1.3,2],[x=>x>=0?x*x/4:NaN,[[0,-1],[2,1]]],[[0,-1,'A'],[2,1,'P']]);break;
  case '51-5':add('The minimum of 2ˣ/x',[0,6,0,7],[x=>2**x/x],[[1/L(2),Math.E*L(2),'min']]);add('Plateau with two tails',[-5,5,-.2,2.6],[x=>2/Math.max(1,A(x))],[[-1,2,'−1'],[1,2,'1']]);break;
+ case '51-6':for(const [x,y] of [[-1,1],[-1.5,0]]){
+ const v=[[2,0],[0,-2],[x,y],[y,-x],[2,0]],mid=v.slice(1).map(([a,b],i)=>[(a+v[i][0])/2,(b+v[i][1])/2]);
+ add(y?'Join consecutive midpoints to see the square.':'The longest diagonal passes straight through O.',[-4.2,4.2,-2.4,2.4],[v,[...mid,mid[0]],[v[0],v[2]],[v[1],v[3]]],v.slice(0,4).map(([a,b],i)=>[a,b,['A','B','A′','B′'][i]]))
+ }break;
+ case '51-11':{
+ const u=0.32,c=cos(u),d=sin(u),point=(x,y)=>[x*c-y*d,x*d+y*c],lower=point(-1,1),upper=point(1,1);
+ const arrow=(x,y,a,b)=>[point(x,y),point(x+a,y+b),point(x+.77*a-.12*b,y+.77*b+.12*a),point(x+a,y+b),point(x+.77*a+.12*b,y+.77*b-.12*a)];
+ add('On the upper cylinder, friction at the shared contact points away from the plane.',[-4.2,4.2,-1.6,3.2],[[point(-4,0),point(4,0)],circle(...lower,1),circle(...upper,1),arrow(0,1,0,.85),arrow(1,0,.85,0),arrow(-1,0,.85,0)],[[...lower,'lower'],[...upper,'upper']]);break}
  case '51-7':add('The maximum changes formula at 2 and 3',[0,5,0,9],[x=>x<2?x/3+2/9:x<=3?x**3/9:3*x-6],[[2,8/9,'2'],[3,3,'3']]);break;
  case '32-2':add('One cosine step · y = 2x² − 1 and y = x',[-1.2,1.2,-1.3,1.3],[x=>2*x*x-1,x=>x]);break;
  case '32-8':case '53-5':add('Four vertices in perspective · join opposite edge pairs',[-1,6,-1,3],[[[0,0],[5,0],[2,1],[0,0],[2.6,2.7],[5,0]],[[2,1],[2.6,2.7]]],[[0,0,'A'],[5,0,'B'],[2,1,'C'],[2.6,2.7,key==='53-5'?'O':'D']]);break;

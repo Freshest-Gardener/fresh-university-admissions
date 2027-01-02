@@ -20,8 +20,8 @@ const PIP={
   "Set y = 2 cos t. The cubic becomes 2 cos 3t = √2. Use t = 15°, 135°, 255°. The answers are (√6+√2)/2, −√2 and (√2−√6)/2. Their sum is zero."
  ],
  "2015-1-3": [
-  "Draw the guard’s two limiting sight lines through the nearest corners of the building. Compare hidden lengths, because the total perimeter is the same.",
-  "Call the gap on either side d=(b−a)/2. From a corner the limiting ray has slope d/(d+a). At distance b its height is bd/(d+a). The remainder of that wall is hidden. Double it by symmetry.",
+  "Draw the two limiting rays that just graze the building. Compare hidden lengths, because the total perimeter is the same.",
+  "Call the gap on either side d=(b−a)/2. From a corner guard’s position the limiting ray has slope d/(d+a). At distance b its height is bd/(d+a). The remainder of that wall is hidden. Double it by symmetry.",
   "From a corner each far wall loses b − b(b−a)/(b+a). The total hidden length is 4ab/(b+a).",
   "For the midpoint guard the near face is a distance d away and has half-width a/2. Similar triangles scale that half-width by b/d at the far wall. Compare the total width ab/d with b to see why the split occurs at 3a.",
   "From a midpoint the projected shadow on the far wall has width 2ab/(b−a). For b ≥ 3a this fits, and comparison favours the midpoint when the inequality is strict.",
@@ -1490,4 +1490,383 @@ const PIP={
   "Integrate over one full turn and divide by 2π. The mean chord length is 4a/π.",
   "For a perimeter add expected side lengths separately. Independence of the side lengths is unnecessary. Check each endpoint distribution before using the chord formula again."
  ]
+};
+const EXPLAIN={
+ "2015-1-1": {
+  "0": [
+   "How do we sketch something we could never evaluate accurately by hand? Split the problem into decisions. Where is the graph above the axis? Where is it going up? Those are different questions.",
+   "The sign of the function answers the first. The sign of its derivative answers the second. Give each its own line on your working paper. We’ll need both when we start counting roots."
+  ],
+  "2": [
+   "Here’s how I found those brackets. To get the leading term we need two x times x. To get a positive constant and a negative middle term, try two negative numbers.",
+   "Put the minus two next to the single x. The cross terms are minus four x and minus x. Together that gives exactly the minus five x we wanted.",
+   "Shade the interval between the roots. Only one bracket is negative there. Outside that interval the brackets agree in sign. This immediately rules out a sketch that bounces off either root.",
+   "On the far left we have a race. The quadratic grows, but the exponential shrinks. Use the limit supplied in the question on each of the three terms separately. All three go to zero."
+  ],
+  "3": [
+   "Let’s actually collect the terms. The squared term stays. Minus five x plus four x gives minus x. Two minus five gives minus three. Now factor that new quadratic."
+  ],
+  "4": [
+   "A useful check is to pick zero. The function there is positive, yet the derivative is minus three. So draw a falling stroke through the vertical axis at height two.",
+   "At minus one, the polynomial gives two plus five plus two. That’s nine. Multiply by e to the minus one. At one and a half, the polynomial gives four and a half minus seven and a half plus two, which is minus one.",
+   "Notice how the order of the features checks out. We reach a peak before the first zero. We reach the trough between the two zeros. Both are consistent with the sign chart."
+  ],
+  "7": [
+   "If the examiner asks for justification, divide the graph into three strictly monotone pieces. Each horizontal line can meet a given piece at most once. Count a shared endpoint just once.",
+   "Try the line at height two. You already know one solution, zero. There’s another before the peak, and a third after the second crossing. This is a quick check on the trickiest interval."
+  ],
+  "9": [
+   "Here’s a common mistake. Reflecting the right half gives the symmetry, but it doesn’t give the new horizontal scale. The old crossing at two moves to root two. Check that by squaring it."
+  ],
+  "10": [
+   "You can check the second graph without drawing it again. Its derivative vanishes at zero and where the old derivative vanishes at a nonnegative input. That leaves exactly three turning points."
+  ]
+ },
+ "2015-1-2": {
+  "0": [
+   "At first glance the final cubic looks unrelated to the angle in part one. Look at the ratio of the coefficients. We want to make a cubic term and a linear term look like a familiar trig identity.",
+   "Keep that aim in view. The first part gives the exact values. The middle part tells us how to manufacture several roots from one angle. The last part connects the two."
+  ],
+  "1": [
+   "Write out the cosine products. Root two over two times root three over two gives root six over four. Root two over two times a half gives root two over four.",
+   "Add these. If your answer looks different from the printed result, pull root two out of the numerator. Root two over four is the same as one over twice root two."
+  ],
+  "2": [
+   "As a sense check, fifteen degrees is close to zero. Its sine should be small and positive. The difference of these surds has precisely that property. The sum would be far too large.",
+   "Where does the triple angle identity come from? Expand cosine of twice t plus t. We have cosine of twice t times cosine t, minus sine of twice t times sine t.",
+   "Write c for cosine t. The first product is twice c cubed minus c. The second is twice c times one minus c squared. Subtract, and the cubed terms reinforce each other."
+  ],
+  "3": [
+   "Why choose a third of a turn? We want the cosine after tripling to stay exactly the same. A change of one hundred and twenty degrees becomes three hundred and sixty degrees."
+  ],
+  "4": [
+   "Cosine of one hundred and twenty degrees is minus a half. Its sine is root three over two. Reversing the angle reverses the sine, which explains the two different signs."
+  ],
+  "5": [
+   "Test the exceptional case where alpha is zero. The first root is one. Both of our other expressions give minus a half. The quadratic becomes the square of two x plus one. So the repeated value is genuine.",
+   "Now suppose we try y equal to some constant times cosine t. Cubing multiplies the leading term by the cube of that constant. The linear term picks up just one copy.",
+   "To get a ratio of four to minus three we need the square of our constant to equal four. Take the positive choice, two. Divide the equation by two. Cosine of three t must equal root two over two.",
+   "Take three t to be forty five degrees. There’s our fifteen degrees from part one. For the other angles add a third of a turn each time."
+  ],
+  "6": [
+   "To check the last sign, two hundred and fifty five degrees is just short of the downward vertical. Its cosine is small and negative. Of our three answers only the difference in that order can work."
+  ]
+ },
+ "2015-1-3": {
+  "0": [
+   "Suppose a guard walks from a corner to the middle of a wall. They lose the diagonal view, but the obstruction is now directly in front. Which matters more? That depends on how much space surrounds the building.",
+   "Draw two plans at the same scale. Put the guard at the bottom left of one plan and at the bottom centre of the other. We’ll measure wall length, so ignore the area behind the building."
+  ],
+  "1": [
+   "Mark the lower left corner of the outer square as the origin. The inner square starts at distance d along each axis. Two gaps and one building width give b. That’s why the gap is half the difference.",
+   "For the corner guard, the ray to the nearest building corner actually goes straight into the building. Use the lower right and upper left corners instead. Those are the two rays that just graze it."
+  ],
+  "2": [
+   "Track the shallow ray. It runs across a distance d plus a and rises by d. Continue in the same direction until the horizontal run is b. Multiply both distances by the same factor.",
+   "Below that point on the right wall the view is clear. Above it the building gets in the way. The top wall gives the same hidden length because reflecting across the diagonal swaps these walls."
+  ],
+  "3": [
+   "Try b equal to four and a equal to two. The gap is one. The shallow ray rises one unit for every three across. On the right wall only the bottom four thirds are visible.",
+   "That leaves eight thirds hidden on each far wall. Our formula gives sixteen thirds in total. Keep this example for the second guard."
+  ],
+  "4": [
+   "Imagine a torch at the midpoint. The beam between the rays gets wider as you move away. Its width grows from a at distance d to b at distance b precisely when a equals d.",
+   "Replace d by half the difference. The equality becomes twice a equals b minus a. So b equals three a. The split in the question comes straight from the geometry."
+  ],
+  "6": [
+   "What happens if the projected width is too big? You can’t count imaginary wall beyond the corners. Follow the right ray only until it meets the right wall.",
+   "The half width has grown from half a to half b. Multiply the height d by b over a. That tells us where the visible section stops on either side.",
+   "In our example the stopping height is two. The whole top wall and two units on either side are hidden. That’s eight units, more than sixteen thirds. The corner wins."
+  ],
+  "7": [
+   "At the boundary put b equal to three a. The corner formula gives three a. The midpoint shadow is exactly the far wall, also three a. Matching answers here check both constructions."
+  ]
+ },
+ "2015-1-4": {
+  "0": [
+   "There are two moving points here. The midpoint is on the parabola. The end is generally off it. Give the midpoint a capital X coordinate so we don’t substitute the endpoint into the parabola by mistake.",
+   "A point on a plane curve supplies a position. A tangent supplies a direction. Together these tell us exactly where to place a rigid rod of a known length."
+  ],
+  "1": [
+   "The angle is measured upwards from the positive horizontal. The slope is rise divided by run, which is tangent of that angle. Equating the two slopes gives the horizontal coordinate of the midpoint.",
+   "Why that interval of angles? The midpoint can start at zero and move arbitrarily far right. Its slope starts at zero and grows without bound. It never becomes vertical at any finite position."
+  ],
+  "2": [
+   "Check the distance. Square each component of the displacement and add them. The cosine squared and sine squared sum to one, so the displacement has length b. That’s half the rod.",
+   "At zero angle the midpoint is the origin. Our chosen end is b units to its left. The opposite choice would put it on the right and it could never reach the vertical axis for positive angles."
+  ],
+  "3": [
+   "Let’s find that intercept a second way. At contact the horizontal component of the half rod is twice t. Its vertical component must therefore be twice t times the slope, or twice t squared.",
+   "Starting at height t squared and moving down twice t squared lands us at negative t squared. This confirms that A is below the origin. Draw that point before deciding which area to integrate."
+  ],
+  "4": [
+   "At a typical horizontal position the top of our vertical strip is the parabola. Its bottom is the tangent. Even when that bottom is negative, subtracting it gives the full height.",
+   "Expand the square to check. A quarter of x squared, minus t times x, plus t squared. At the midpoint the gap vanishes, and at the axis the gap is t squared."
+  ],
+  "6": [
+   "Want a geometric check? Draw the horizontal axis through the region. The area under the parabola from zero to twice t is two thirds of t cubed.",
+   "The tangent crosses the horizontal axis at t. Below the axis on the left we add a triangle of base t and height t squared. On the right we remove a triangle of exactly the same size.",
+   "Those triangles cancel. That explains why the answer is simply the area under the parabola, even though the bottom edge of the region is tilted."
+  ]
+ },
+ "2015-1-5": {
+  "0": [
+   "Before you integrate, circle the letter after the d. That’s the variable that moves. Here it’s t. For each value of x we get a new integral, and the answer to that integral is one height on our graph.",
+   "Try x equal to two. The integrand is t minus one. Between one and three it makes a triangle with base two and height two. The area is two. That’s one point our formula must pass through."
+  ],
+  "1": [
+   "The power rule says to add one to the exponent and divide by the new exponent. The old exponent is x minus one. Adding one gives x. This is exactly where the denominator comes from.",
+   "What if x were zero? Then we’d be integrating one over u right down to zero. The logarithm would diverge. So the restriction in part one is doing real work."
+  ],
+  "2": [
+   "The numerator is an exponential with base two. Write it as e raised to x times the natural log of two. That gives the extra logarithm when we differentiate using the quotient rule."
+  ],
+  "3": [
+   "At the turning point, x times the natural log of two equals one. So the numerator is e to the one, and dividing by x multiplies by the natural log of two.",
+   "Check the left end. The numerator approaches one while the denominator shrinks to zero through positive values. At the right end, exponential growth beats linear growth. Both ends fit our minimum."
+  ],
+  "4": [
+   "To find that antiderivative from scratch, call the expression inside the root u. Its derivative with respect to t is negative two x. Take out the reciprocal of that constant.",
+   "Integrating one over root u gives twice root u. The two cancels. Remember which endpoint comes first. At t equal to one we get the square of one minus x."
+  ],
+  "5": [
+   "A square root cannot return a negative number here. Try x equal to three. The square of one minus three is four. Its square root is two, even though one minus three was negative.",
+   "Split the number line wherever either bracket changes sign. Inside the middle interval the numerator simplifies to twice x. On the right it becomes two. On the left it becomes minus two."
+  ],
+  "6": [
+   "The middle formula involved dividing by x. Check zero in the original integral. The integrand becomes one everywhere on an interval of length two. The missing point belongs on the plateau."
+  ],
+  "7": [
+   "At x equal to one the singularity looks like one over the square root of twice the distance to the endpoint. Its integral involves a square root, which tends to zero there. That explains why the endpoint is safe."
+  ]
+ },
+ "2015-1-6": {
+  "0": [
+   "Let’s separate what holds for any quadrilateral from what depends on those right angles. The midpoint construction itself will make a parallelogram. We then need a reason its adjacent sides are equal and perpendicular.",
+   "Draw the diagonals from A to A prime and from B to B prime. If the midpoints puzzle you, hide the other half of the figure and look at a single triangle."
+  ],
+  "1": [
+   "A quarter turn maps the vector from O to A onto the vector from O to B. The angle tells us the direction and the equal lengths tell us there’s no scaling.",
+   "In coordinates, a clockwise quarter turn takes a horizontal and vertical pair to the vertical component followed by the negative horizontal component. Test it on a vector pointing right. It now points down.",
+   "This rule works component by component, so rotating a difference gives the same result as subtracting two rotated vectors. That’s the key fact behind the next cancellation."
+  ],
+  "2": [
+   "Give the four midpoints names M, N, P and Q, in order. To get the side from M to N, subtract the position of M from the position of N. The two halves of B cancel.",
+   "This is the vector version of the midpoint theorem. The side runs parallel to the diagonal from A to A prime and has half its length."
+  ],
+  "3": [
+   "Repeat with P minus N. This time the halves of A prime cancel. What remains is half the difference between the two rotated vectors. Hence the second side is an exact quarter turn of the first."
+  ],
+  "4": [
+   "Why check the other two sides? One right angle and two equal adjacent sides could still belong to a kite. Here the opposite side vectors are negatives, which guarantees the parallelogram.",
+   "Now imagine moving A prime around a circle centred at O. The radius stays fixed. Our whole area problem has become a question about the longest segment you can draw from A to this circle."
+  ],
+  "5": [
+   "By the triangle inequality that segment can never exceed the sum of the two radii. We reach the bound only if we can travel from A through O to A prime without changing direction.",
+   "Is that arrangement allowed? Put A to the right and A prime to the left. Their rotated partners lie below and above O. Joining them in order encloses O exactly as required."
+  ],
+  "6": [
+   "The angle we maximised was between the two A vectors. The question asks for the angle starting at B. Subtract the quarter turn and we have the requested right angle."
+  ]
+ },
+ "2015-1-7": {
+  "0": [
+   "Think of a as a slider. Freeze the slider, find the highest point of the allowed part of the cubic, and write down its height. That height is the value of M for this setting.",
+   "There are two different ways the formula can change. Two candidates can trade places in height, or a candidate can leave the allowed interval. We’ll see both."
+  ],
+  "1": [
+   "Set each factor equal to zero. One stationary point is at the origin. The other is at a divided by three. Since a is nonnegative, the second point is always on or to the right of zero.",
+   "Compare that second position with the right boundary. It reaches one exactly when a is three. Beyond three we must discard this candidate, even if its formula gives a very attractive height."
+  ],
+  "2": [
+   "Let’s check the substitution into the cubic. Three a times a squared over nine gives a cubed over three. Six times a cubed over twenty seven gives two a cubed over nine. Subtract to get a cubed over nine.",
+   "At the negative endpoint, cubing a negative number gives a negative. The minus sign in front of the cube turns that contribution positive. So the left endpoint beats zero for every allowed a."
+  ],
+  "3": [
+   "At a equal to zero our two stationary points coincide. The function is simply negative six x cubed. It falls through a horizontal tangent and the highest point is still the left endpoint.",
+   "For positive a below three, the derivative on the positive side changes from positive to negative. That means the interior peak already beats the right endpoint. Only the left endpoint can challenge it."
+  ],
+  "4": [
+   "How would we spot that factorisation under exam pressure? Try the small integer divisors of two. Substituting two gives eight minus six minus two, which vanishes.",
+   "Divide by a minus two. You get a squared plus twice a plus one. That’s a perfect square and strictly positive on our domain. The sign is decided entirely by a minus two.",
+   "At the first switch the height is eight ninths. Two different inputs achieve it, negative one third and positive two thirds. The maximum value is unique even though the winning input isn’t."
+  ],
+  "5": [
+   "At three, the peak height is three and the value at the right endpoint is also three. This time the candidates have merged into the same point. That’s a different kind of switch."
+  ],
+  "6": [
+   "Test the three ranges with a equal to one, two and a half, and four. You should see the winning location move from the left edge to the interior and finally to the right edge."
+  ]
+ },
+ "2015-1-8": {
+  "0": [
+   "This question is asking about a sum which looks hard to evaluate. Fortunately we only need to prove that certain numbers divide it. We can work with remainders instead of finding a formula for every power.",
+   "Use the first part as a clue. The ordinary sum contains two consecutive factors with a single two divided out. Our job is to recover exactly those factors from the odd powers."
+  ],
+  "2": [
+   "Try the case of five terms. Pair one with five and two with four. Each pair totals six. The middle term is three, half of six. This explains how the same answer works with an odd number of terms.",
+   "For the power sum we need a slightly different pairing first. Suppose the modulus is seven and the exponent is three. One cubed plus six cubed is two hundred and seventeen. That is thirty one lots of seven."
+  ],
+  "3": [
+   "Six has the same remainder as negative one modulo seven. Cubing preserves this relationship. The cube of negative one cancels the cube of one. This is exactly why the odd exponent matters."
+  ],
+  "4": [
+   "Try an even exponent instead. One squared plus six squared is thirty seven, leaving remainder two. We’ve identified the point where the proof would fail.",
+   "Now take n equal to six. Pair one with five and two with four. Six itself causes no problem. But three sits exactly in the middle, so we must count its power only once."
+  ],
+  "5": [
+   "For cubes that middle term is twenty seven. Six does not divide it, although three does. That’s why we keep half of n as a guaranteed factor in the even case.",
+   "To find our second factor change partners. With six terms, one pairs with six, two with five and three with four. All these pairs now cancel modulo seven. We have gained a factor of seven."
+  ],
+  "6": [
+   "In our example we know that three and seven both divide the sum. Because they share no prime factor, twenty one divides it. Twenty one is exactly the ordinary sum from one to six.",
+   "Compare that with knowing that four and six divide twelve. Their product certainly doesn’t divide twelve. This is why we have to justify the coprimality step in the general proof."
+  ],
+  "7": [
+   "For odd n the unpaired term appears in the second pairing instead of the first. Either way we divide the even member of the consecutive pair by two, and the product is the same triangular number."
+  ]
+ },
+ "2015-1-9": {
+  "0": [
+   "Imagine two balls launched from level ground. One stays in the air longer, but the other starts later. Which one comes down last? We can’t tell until we put both events on the same clock.",
+   "Draw a horizontal time line. Mark the launch time t, then mark the instant of landing further along. The gap between the marks is the time of flight. The right hand mark is what we need to maximise.",
+   "Call the time since one particular launch s. During this flight the vertical height is the initial vertical speed times s, minus half g times s squared.",
+   "Set the height equal to zero and factor out s. One solution is zero. That just describes the starting point. The other solution gives twice the initial vertical speed divided by g."
+  ],
+  "1": [
+   "Why does differentiating require a chain rule? We’re comparing different launches. Waiting a little longer changes the angle, so it also changes how long the next flight will last.",
+   "The derivative of the release time is one. The derivative of the flight time is twice u over g times cosine of the angle, multiplied by negative lambda.",
+   "Now look at the definition of k. Twice lambda times u divided by g is its reciprocal. So the derivative compares one second of delayed release with the flight time we lose by waiting."
+  ],
+  "2": [
+   "Check the endpoint values. The angle begins at sixty degrees and ends at thirty. The cosine therefore increases from one half to root three over two.",
+   "If k is between those values, the derivative starts positive and finishes negative, allowing equality at either end. There’s just one place where cosine equals k. That must give the latest arrival.",
+   "At either boundary value the stationary point sits at an endpoint. The same formula works because the derivative has just one sign throughout the rest of the interval.",
+   "Now switch from the clock to the distance. Horizontal speed is constant during each flight. Multiply u cosine alpha by the time in the air. The waiting time before release contributes no distance."
+  ],
+  "3": [
+   "Both angles are acute, so the sine is the positive square root of one minus cosine squared. We can substitute directly without ever finding the angle in degrees.",
+   "What if k drops below a half? Cosine is now larger than k even at its smallest value. Dividing by positive k gives something larger than one. Subtracting that from one always gives a negative value."
+  ],
+  "4": [
+   "Check that the two cases meet. Insert one half into the first formula. Twice k becomes one, and the square root becomes root three over two. Exactly the same distance comes out."
+  ]
+ },
+ "2015-1-10": {
+  "0": [
+   "Picture a window on the back of the bus. Rain is moving north with the bus. If the bus moves at exactly the northward speed of the drops, what would you see through the window?",
+   "The drops would appear to move straight down. The back and front would stay dry, but the roof would still get wet. Whether that speed is best depends on the length of the journey in time.",
+   "Start with a stationary bus as requested. Give the bus a width B. In one second all drops within a vertical distance v sine theta above a horizontal collecting surface can reach that level."
+  ],
+  "1": [
+   "The roof area is a times B. Multiply by the downward speed to find the volume of air swept out each second. Multiply again by the uniform amount of water per unit volume.",
+   "For the back face use height times width and the horizontal speed. The width and the water concentration are common to both terms. We can leave them out of a proportionality."
+  ],
+  "2": [
+   "Imagine increasing the speed through the matching value. The rain first catches up from behind. Then its horizontal motion relative to the bus vanishes. Finally the front of the bus runs into the drops.",
+   "A signed difference would make one of those rates negative. Taking its magnitude gives the amount collected, regardless of which end gets wet."
+  ],
+  "3": [
+   "If the trip covers distance D, it lasts D divided by u seconds. Multiplying the rate by that time is crucial. A speed that minimises collection in one second might take far too many seconds."
+  ],
+  "4": [
+   "Above the matching speed, reverse the subtraction inside the absolute value. Height times u divided by u gives a constant h. Group the two remaining terms over u."
+  ],
+  "5": [
+   "Try comparing a speed with twice that speed, both above the threshold. The constant stays fixed. The fraction halves. A positive fraction gets smaller, but a negative fraction moves upwards towards zero.",
+   "In that negative case the amount decreases up to the matching speed and increases afterwards. So choose the matching speed if it’s allowed. If the speed limit comes first, stop at that limit.",
+   "In the zero case the whole fraction disappears. Any extra rain collected at the front is exactly balanced by the shorter time the roof spends out in the rain."
+  ],
+  "6": [
+   "Coming back, we’re travelling against the rain. The horizontal relative speed is the sum. The total per unit distance becomes h plus a strictly positive constant divided by speed. That’s why the fastest choice wins on return."
+  ]
+ },
+ "2015-1-11": {
+  "0": [
+   "Draw a cross section with the plane rising to the right. Put the heavier cylinder uphill. Start with two separate force diagrams. We’ll combine them later, once we know the directions of friction.",
+   "Equal radii put both centres the same perpendicular distance above the plane. So the line joining them runs parallel to the slope. The normal contact force between the cylinders lies along this line.",
+   "Now the subtle point. Friction at the contact between the cylinders lies perpendicular to that line. It runs away from the plane on one cylinder and towards the plane on the other."
+  ],
+  "1": [
+   "Moments tell us about magnitudes. What about directions? Imagine the friction from the ground acting uphill on the upper cylinder. About its centre that gives an anticlockwise moment.",
+   "The point touching the other cylinder is on the downhill side. To produce the balancing clockwise moment there, the contact friction has to point away from the plane.",
+   "On the lower cylinder the contact point is on the other side and the force reverses. Both changes together give the same turning sense. So the lower ground friction also points uphill.",
+   "We’ve assumed a direction. The next equation will give a positive magnitude, which checks it. Reversing both ground forces would leave nothing to balance the downhill weight of the pair."
+  ],
+  "2": [
+   "Why does the contact force vanish when we combine the diagrams? Each push belongs to an equal and opposite pair. On a single cylinder we must keep it. For the whole system the pair cancels."
+  ],
+  "3": [
+   "Write the lower balance separately. Its uphill friction must balance its own downhill weight component plus the push from above. That gives F equal to W two sine alpha plus R.",
+   "Subtract this from the upper equation. The two copies of F cancel, leaving twice the contact normal equal to the difference in weights times sine alpha."
+  ],
+  "4": [
+   "Static friction can be smaller than its limiting value. Using equality would assume impending slip. We only need an inequality. Since the upper cylinder is heavier and the slope positive, the normal we divide by is positive.",
+   "Notice what happens as the weights get closer together. The contact pressure shrinks but the friction required to stop turning stays substantial. That explains the large lower bound on the coefficient."
+  ],
+  "5": [
+   "Resolve perpendicular to the plane for the upper cylinder alone. Its weight presses towards the surface. Both the plane reaction and the contact friction support it. So the plane carries less than the full perpendicular component."
+  ],
+  "6": [
+   "The first bound used the friction coefficient between cylinders. The second used the coefficient under the upper cylinder. Label those surfaces on the sketch to avoid silently swapping the two."
+  ]
+ },
+ "2015-1-12": {
+  "0": [
+   "Two different quantities are random. How many people arrive today? And among those arrivals, how many need surgery? Write X for the first count and Y for the second. We’ll change which information is given as we go.",
+   "Suppose exactly three arrive and exactly one needs surgery. There are three possible choices for that person. Each choice has probability one quarter times three quarters squared. Add those three disjoint cases."
+  ],
+  "1": [
+   "That calculation generalises because once the total is fixed we have a fixed number of independent yes or no trials. For r outside the range zero through n the probability is zero."
+  ],
+  "2": [
+   "Now erase the information about the total. How could we get exactly two operations? There could be two arrivals and both need surgery. There could be three arrivals and exactly two need it. And so on without an upper limit.",
+   "Those cases can’t overlap, because the arrival count is different in each one. So we multiply within a case and add across cases. The smallest possible arrival count for r operations is r."
+  ],
+  "3": [
+   "Expand the combination as n factorial divided by r factorial and n minus r factorial. The n factorial cancels with the denominator of the arrival probability.",
+   "Write n as r plus j. Think of j as the number who don’t need surgery. Split eight to the power n into eight to the power r times eight to the power j.",
+   "Pair each eight in the first group with one quarter. That gives two per factor. Pair each eight in the second group with three quarters. That gives six per factor.",
+   "The j terms now start at zero and run upwards. Everything else is constant for our chosen r. What familiar series has six to the j divided by j factorial as its terms?"
+  ],
+  "4": [
+   "Check the mean intuitively. A quarter of eight is two. That check supports the result, but by itself it wouldn’t prove the distribution. The algebra above identifies every individual probability.",
+   "For the final part imagine the twelve cases split into two boxes. If eight are in Monday’s box, Tuesday must contain four. We need the probability of that split among all possible splits.",
+   "Why does the total have mean four and a Poisson distribution? Add the probabilities for each possible split. Factor out the exponential and the common factorial. The binomial expansion combines the two rates into two plus two."
+  ],
+  "5": [
+   "There’s another way to read the result. Each of the twelve cases is equally likely to belong to either day because the rates agree. Choose eight places for Monday out of twelve."
+  ],
+  "6": [
+   "The denominator is a power of two. The numerator is odd. That proves the fraction is already in lowest terms, which is the very last requirement of the question."
+  ]
+ },
+ "2015-1-13": {
+  "0": [
+   "Write down a sample sequence. Two, five, one, five, four, six. Stop at the first six. Did we see a five? Yes. Did we see exactly one five? No. That small wording change matters in almost every part."
+  ],
+  "1": [
+   "Check this distribution by summing over all possible stopping times. The first term is one sixth. The common ratio is five sixths. The geometric sum is one, as it should be.",
+   "There’s a choice of methods here. We could condition on the stopping time in every part. But whenever only the order of certain faces matters we can make the sample space much smaller."
+  ],
+  "2": [
+   "Let’s prove the shortcut for five and six. Call the chance of seeing five first p. A five on the first throw succeeds immediately. A six fails. The other four faces leave us facing exactly the original question.",
+   "That gives p equal to one sixth plus four sixths times p. Subtract the second term. Two sixths of p equals one sixth. So p is a half. No assumption about how many throws we wait was needed."
+  ],
+  "3": [
+   "After the first five, start fresh. We now need a six before another five. Independence gives another factor of one half. A four in between is perfectly harmless for this event."
+  ],
+  "4": [
+   "Why can’t we multiply a half by a half for part three? Both events use the same stopping six. A late six gives both four and five more chances to appear. The events are linked.",
+   "Check the one third by conditioning on the first relevant face. With probability two thirds it’s either four or five. Then we need the missing face to beat six. That chance is a half. Multiply to get one third.",
+   "For the union in the last part, add the chances of exactly one five and exactly one four. Each is a quarter. Which sequences have we counted twice?"
+  ],
+  "5": [
+   "In our filtered sequence every relevant face has probability one third. We can still have any number of ones, twos or threes between them. They’ve already been included when we filtered the throws.",
+   "Compare two examples. Four, five, six belongs to both events. Four, five, five, six belongs to exactly one of the events. It must remain in the union even though it fails the overlap test."
+  ],
+  "6": [
+   "A last numerical check. The union contains the entire event of exactly one five, so the answer can’t be smaller than a quarter. The overlap is positive, so it must be below a half. Our fraction sits between those bounds."
+  ]
+ }
 };
