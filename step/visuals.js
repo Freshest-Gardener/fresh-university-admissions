@@ -7,9 +7,9 @@ function renderPath(p,n,locked){
  panel.append(title,el('p','Fresh method guide · '+(p.year===2026?'Unofficial, adapted from the scan':'Compare with the mark scheme below'),'quiet'));
  const stages=el('div'),next=btn('Show the next step',advance);let i=0;
  function advance(){
-  if(i===3){i=0;stages.replaceChildren()}
-  stages.append(el('strong',['Where to start','Work it through','Check your reasoning'][i]),el('p',entry[++i]));
-  next.textContent=i===3?'Start again':'Show the next step'
+  if(i===entry.length-1){i=0;stages.replaceChildren()}
+  stages.append(el('strong',!i?'Where to start':i===entry.length-2?'Conclusion':'Step '+(i+1)),el('p',entry[++i]));
+  next.textContent=i===entry.length-1?'Start again':'Show the next step'
  }
  advance();panel.append(stages,next);host.append(panel);
  const plots=plotList(key.slice(3).replace('-',''));
@@ -49,6 +49,15 @@ function plotList(key){
  const out=[],add=(...args)=>out.push(args),unit=[[0,0],[1,0],[1,1],[0,1],[0,0]];
  const f=x=>7-2*A(x),z=x=>S(1+x*x)-x;
  switch(key){
+ case '51-3':for(const [a,b] of [[1,4],[2,4]]){
+ const d=(b-a)/2,u=b*d/(b-d),h=Math.min(b,b*d/a),w=h*a/(2*d);
+ const shape=[[[0,0],[b,0],[b,b],[0,b],[0,0]],[[d,d],[b-d,d],[b-d,b-d],[d,b-d],[d,d]]];
+ add('Corner sight lines · b = '+b+', a = '+a,[-2,6,-.25,4.35],[...shape,[[u,b],[0,0],[b,u]]],[[0,0,'guard']]);
+ add('Midpoint sight lines · b = '+b+', a = '+a,[-2,6,-.25,4.35],[...shape,[[b/2-w,h],[b/2,0],[b/2+w,h]]],[[b/2,0,'guard']]);
+ }break;
+ case '51-4':add('Tangent and parabola · tan α = 1',[-1,4,-1.3,2],[x=>x>=0?x*x/4:NaN,[[0,-1],[2,1]]],[[0,-1,'A'],[2,1,'P']]);break;
+ case '51-5':add('The minimum of 2ˣ/x',[0,6,0,7],[x=>2**x/x],[[1/L(2),Math.E*L(2),'min']]);add('Plateau with two tails',[-5,5,-.2,2.6],[x=>2/Math.max(1,A(x))],[[-1,2,'−1'],[1,2,'1']]);break;
+ case '51-7':add('The maximum changes formula at 2 and 3',[0,5,0,9],[x=>x<2?x/3+2/9:x<=3?x**3/9:3*x-6],[[2,8/9,'2'],[3,3,'3']]);break;
  case '32-2':add('One cosine step · y = 2x² − 1 and y = x',[-1.2,1.2,-1.3,1.3],[x=>2*x*x-1,x=>x]);break;
  case '32-8':case '53-5':add('Four vertices in perspective · join opposite edge pairs',[-1,6,-1,3],[[[0,0],[5,0],[2,1],[0,0],[2.6,2.7],[5,0]],[[2,1],[2.6,2.7]]],[[0,0,'A'],[5,0,'B'],[2,1,'C'],[2.6,2.7,key==='53-5'?'O':'D']]);break;
  case '32-9':add('On level ground · forces along the rigid bar',[-1,6,-1,3],[[[0,0],[0,1],[1.5,1],[1.5,0],[0,0]],[[1.5,.4],[3,.4]],[[3,0],[3,1.4],[4.5,1.4],[4.5,0],[3,0]]],[[0,1,'kM'],[2,.4,'T'],[3,1.4,'M'],[4.5,.6,'D →']]);break;
@@ -62,7 +71,8 @@ function plotList(key){
  case '33-9':add('Resolve the link into horizontal and vertical parts',[-1,6,-1,3],[[[0,2],[4,0]],[[0,2],[4,2],[4,0]]],[[0,2,'A'],[4,0,'B'],[1,2,'r cos θ'],[4,1,'r sin θ']]);break;
  case '33-10':add('Beam AB and string over C',[-2,5,-1,3],[[[0,0],[1.6,1.2]],[[1.6,1.2],[0,2],[0,.8]]],[[0,0,'A'],[1.6,1.2,'B'],[0,2,'C'],[0,.8,'km']]);break;
  case '42-3':add('Unit circle and half-angle chord',[-2.1,2.1,-1.2,1.2],[circle(0,0,1),[[-1,0],[.6,.8],[0,0]]],[[.6,.8,'P'],[0,.5,'q']]);break;
- case '42-4':case '62-8':add('Two unit directions · their sum bisects the angle',[-.4,2.05,-.2,1.2],[[[1,0],[0,0],[.6,.8]],[[0,0],[1.6,.8]],[[1,0],[1.6,.8],[.6,.8]]],[[1,0,'u'],[.6,.8,'v'],[1.6,.8,'u + v']]);break;
+ case '62-8':add('Remove the projection of b onto a',[-.6,4.3,-.45,2.35],[[[0,0],[4,0]],[[0,0],[2,1.6]],[[2,0],[2,1.6]],[[1.8,0],[1.8,.2],[2,.2]]],[[4,0,'a'],[2,1.6,'b'],[2,.8,'u']]);break;
+ case '42-4':add('Two unit directions · their sum bisects the angle',[-.4,2.05,-.2,1.2],[[[1,0],[0,0],[.6,.8]],[[0,0],[1.6,.8]],[[1,0],[1.6,.8],[.6,.8]]],[[1,0,'u'],[.6,.8,'v'],[1.6,.8,'u + v']]);break;
  case '42-7':add('Unit circles and the product level 1/16',[-2.1,2.1,-1.2,1.2],[circle(-1,0,1),circle(1,0,1),x=>S(S(4*x*x+1/16)-x*x),x=>-S(S(4*x*x+1/16)-x*x)]);break;
  case '42-9':add('Trench cross-section · d = g = 1',[-1,4.25,-2.4,.6],[[[-1,0],[1,0],[1,-2],[2,-2],[2,0],[4,0]],param(x=>[x,1.6*x-1.5*x*x],0,(1.6+S(14.56))/3)]);break;
  case '42-10':add('Prism cross-section · resolve along the slope',[-1,6,-1,3],[[[0,0],[0,2],[4,0],[0,0]],[[2,1],[2,0]],[[2,1],[2.5,2]]],[[0,1,'P →'],[2,1,'m'],[2,0,'mg'],[2.5,2,'R']]);break;

@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),el=(tag,text)=>{let node=document.createEle
 const v=$('video'),canvas=$('canvas'),group=$('#group'),lesson=$('#lesson'),seek=$('#seek'),params=new URLSearchParams(location.search);
 const stamp=sec=>Math.floor(sec/60)+':'+String(Math.floor(sec)%60).padStart(2,'0');
 const sayEngine=window.speechSynthesis;
-let practice=false,frames=[],chapters=[],serial=0,current=-1,url='',ready=false,voice=!!sayEngine,playing=false,clock=0,rate=1,virtual=false,baseTime=0,activeSpeech,held=false;
+let practice=false,frames=[],chapters=[],serial=0,current=-1,url='',ready=false,voice=true,playing=false,clock=0,rate=1,virtual=false,baseTime=0,activeSpeech,held=false;
 function plain(s){
  const alias={sim:'∼',mid:' | ',pmod:' mod ',equiv:'≡',perp:'⊥',cap:'∩',cup:'∪',nabla:'∇',subset:'⊂',parallel:'∥',angle:'∠',forall:'∀',exists:'∃',displaystyle:'',vert:'|',prod:'∏',setminus:' except ',mapsto:'↦',limits:'',cdot:'·',dots:'…',ldots:'…',dotsb:'…',langle:'⟨',rangle:'⟩',iff:'⇔',omega:'ω',Omega:'Ω',phi:'φ',gamma:'γ',Delta:'Δ',epsilon:'ε',cdots:'…',lvert:'|',rvert:'|',le:'≤',ge:'≥',ne:'≠',implies:'⇒',Rightarrow:'⇒',approx:'≈',lfloor:'⌊',rfloor:'⌋',pi:'π',theta:'θ',alpha:'α',beta:'β',infty:'∞',int:'∫',sum:'Σ',to:'→',leq:'≤',geq:'≥',neq:'≠',cdot:'·',times:'×',pm:'±',lambda:'λ',mu:'μ',sigma:'σ',delta:'δ',partial:'∂',in:'∈',left:'',right:'',big:'',bigg:'',quad:' ',qquad:' ',ldots:'…',dots:'…',circ:'°',sqrt:'√',ln:'ln ',sin:'sin ',cos:'cos ',tan:'tan ',arctan:'arctan '};
  return s.split('$').map((z,i)=>{
@@ -92,7 +92,7 @@ function diagrams(id,n){
  const f=x=>Math.exp(x)*(2*x*x-5*x+2);
  return [['The peak and trough set the thresholds for k.',[-6,2.25,-5.6,4.8],[f],[[-1,9/Math.E,'H'],[1.5,-Math.exp(1.5),'L']]],['Replace x by x². Reflect the right branch in the vertical axis.',[-1.5,1.5,-5.6,4.8],[x=>f(x*x)],[[0,2,'2']]]]
  }
- return +id.slice(0,4)>=2023?plotList(id.slice(3).replace('-','')+'-'+n):[]
+ return (+id.slice(0,4)>=2023||id==='2015-1')?plotList(id.slice(3).replace('-','')+'-'+n):[]
 }
 function build(id){
  let rows=[],list=[],ms=0;
@@ -102,13 +102,24 @@ function build(id){
  let text=plain(body);
  while(text){
  let at=text.length;
- if(at>192){at=text.lastIndexOf('. ',Math.min(189,text.length-50))+1;if(at<65)at=text.lastIndexOf(' ',Math.min(188,text.length-45));if(at<65)at=188}
+ if(!rows.length&&kicker.includes('Paper')&&text.length>95&&text.search(/[.?!] /)>27&&text.search(/[.?!] /)<95)at=text.search(/[.?!] /)+1;
+ else if(at>192){at=text.lastIndexOf('. ',Math.min(189,text.length-50))+1;if(at<65)at=text.lastIndexOf(' ',Math.min(188,text.length-45));if(at<65)at=188}
  let part=text.slice(0,at).trim();text=text.slice(at).trim();
- const words=speakable(part),seconds=Math.max(5,Math.ceil(1.7+Math.max(words.length/12,words.split(' ').length*.49)));
- rows.push({at:ms,plot:steps[sourceIndex][2],sourceIndex,kicker,title,plain:part,words,label,num,index:rows.length-start+1,chapter:list.length-1});ms+=seconds*1000
+ const panels=rows.length>start&&rows.at(-1).sourceIndex===sourceIndex?[]:steps[sourceIndex][3]||[];
+ const intro=['Let’s look at question ','Let’s start with question ','Now, question ','Here’s question '][num===1?1:num%3===1?0:num%4];
+ const words=(rows.length===start&&kicker.includes('Paper')?intro+num+'. ':'')+readMath(part);
+ const seconds=Math.max(6,Math.ceil(2.6+Math.max(words.length/11,words.split(' ').length*.51)));
+ const delay=panels.length?Math.min(4500,seconds*300):0;
+ let reading=0;
+ for(const tile of panels){tile.offset=reading;reading+=tile.panel[5]*1000}
+ const duration=Math.max(seconds*1000,delay+reading);
+ if(reading)for(const tile of panels)tile.offset*=((duration-delay)/reading);
+ rows.push({at:ms,panels,delay,duration,plot:steps[sourceIndex][2],sourceIndex,kicker,title,plain:part,words,label,num,index:rows.length-start+1,chapter:list.length-1});ms+=duration
  }
  }
- for(let i=start;i<rows.length;i++)rows[i].total=rows.length-start
+ for(let i=start;i<rows.length;i++){
+  const f=rows[i];f.total=rows.length-start;
+ }
  }
  let p=TOPIC_PROBLEMS.find(x=>x.id===id);
  if(p)chapter(p.title,1,script(p),TOPIC_BY_ID[p.topic].name+'   /   '+(p.num?'Q'+p.num:'Practice'));
@@ -117,26 +128,38 @@ function build(id){
  FreshParts['step-'+id].forEach(([title],i)=>{
  const k=id+'-'+(i+1),recent=PATHS[k],lines=recent?recent.slice(1):PIP[k];
  const steps=lines.map((body,j)=>[j===0?'First move':j===lines.length-1?'Conclusion & checks':'Working · '+(j+1),body]);
+ const panels=BOARDS[id]?.[i];
+ if(panels){
+  const cuts=steps.map(x=>Math.max(1,x[1].length));
+  const weight=cuts.reduce((a,b)=>a+b,0);let cumulative=0,last=0;
+  for(const [j,step] of steps.entries()){
+   cumulative+=cuts[j];
+   const stop=Math.round(panels.length*cumulative/weight);
+   step[3]=panels.slice(last,stop).map((panel,index)=>({panel,name:'Working '+(last+index+1)+' / '+panels.length}));
+   last=stop
+  }
+ }
  diagrams(id,i+1).forEach((fig,j)=>steps.push(['Diagram '+(j+1),fig[0],fig]));
  chapter(title,i+1,steps,paper.year+'   /   Paper '+paper.paper+'   /   Q'+(i+1))
  })
  }
  return {rows,list,ms}
 }
-function silence(){held=false;activeSpeech=null;sayEngine?.cancel()}
-function narrate(){
- silence();if(!voice||!playing||!frames[current])return;
- const f=frames[current],u=new SpeechSynthesisUtterance(f.words);activeSpeech=u;
- u.lang='en-GB';u.rate=rate*.98;
- const voices=sayEngine.getVoices().filter(v=>v.lang.startsWith('en'));
- const chosen=voices.find(v=>/Daniel|Oliver|Google UK English Male|Ryan/.test(v.name))||voices.find(v=>v.lang==='en-GB')||voices[0];if(chosen)u.voice=chosen;
- u.onend=u.onerror=e=>{if(u!==activeSpeech)return;activeSpeech=null;if(e.type==='error'){voice=false;voiceLabel()}if(held&&playing){held=false;resume()}};
- sayEngine.speak(u)
-}
+function silence(){Talk.reset()}
+function narrate(){Talk.start()}
 function voiceLabel(){$('#voice').textContent=voice?'Voice on':'Captions only';$('#voice').setAttribute('aria-pressed',voice)}
 function showChapter(c){
  $('#part').textContent=practice?'Practice walkthrough':'Question '+c.num;
  $('#heading').textContent=c.title;
+ const tiles=$('#tiles');tiles.replaceChildren();
+ for(const f of frames.filter(x=>x.chapter===frames[c.start].chapter)){
+  f.panels.forEach(({panel,name},j)=>{
+   const b=el('button',name.split(' /')[0].replace('Working ','')+' · p. '+panel[0]);
+   const at=f.at+f.delay+f.panels[j].offset+5;
+   b.title=stamp(at/1000)+' · '+name;b.onclick=()=>{play(false);setTime(at)};
+   tiles.append(b)
+  })
+ }
  $('#notes').replaceChildren();$('#figs').replaceChildren();
  const p=PAPERS.find(x=>x.id===lesson.value);
  $('#mark').hidden=!p||p.year===2026;
@@ -149,6 +172,7 @@ function showChapter(c){
  b.onclick=()=>jump(idx<0?c.start:idx);$('#notes').append(b)
  }
 }
+let lastPainted;
 function update(force=false){
  let i=frames.findLastIndex(f=>f.at<=clock);if(i<0)i=0;
  if(force||i!==current){
@@ -160,7 +184,18 @@ function update(force=false){
  const bar=$('#chapters'),a=buttons[active];if(a&&innerWidth<=840)bar.scrollLeft=a.offsetLeft-buttons[0].offsetLeft;else if(a&&innerWidth>840)bar.parentNode.scrollTop=a.offsetTop-buttons[0].offsetTop;
  narrate()
  }
- if(virtual)Studio.paint(canvas,frames[i],clock/400,clock-frames[i].at<400?0:clock-frames[i].at<850?1:2);
+ if(virtual){
+ const f=frames[i],age=clock-f.at,pan=f.panels;
+ const index=age<f.delay?-1:pan.findLastIndex(t=>t.offset<=age-f.delay);
+ const item=pan[index];
+ if(force||f.panel!==item?.panel||f!==lastPainted){
+  [...$('#tiles').children].forEach((b,j)=>b.toggleAttribute('aria-current',item?.name==='Working '+(j+1)+' / '+$('#tiles').childElementCount));
+  if(f.panel!==item?.panel)delete f.image;
+  f.panel=item?.panel;f.panelName=item?.name;lastPainted=f;
+  Desk.show(f);$('#captions').hidden=!item;$('#captions').textContent=item?f.plain:''
+ }
+ Studio.paint(canvas,f,clock/800,age<400?0:age<850?1:2)
+}
  seek.value=clock/1000;$('#time').textContent=stamp(clock/1000)+' / '+stamp(+seek.max);
  $('#prev').disabled=i===0;$('#next').disabled=i===frames.length-1
 }
@@ -173,7 +208,7 @@ function play(on){
  if(!ready)return;
  if(on&&clock>=seek.max*1000-100)setTime(0);
  playing=on;$('#cover').hidden=on;$('#play').textContent=on?'Pause':'Play';
- if(on){resume();narrate()}else{v.pause();silence()}
+ if(on){Talk.warm();resume();narrate()}else{v.pause();silence()}
 }
 function tick(){
  const now=performance.now();
@@ -181,7 +216,7 @@ function tick(){
  const target=virtual?clock+(now-baseTime)*rate:v.currentTime*1000;
  baseTime=now;
  const end=frames[current+1]?.at??seek.max*1000;
- if(activeSpeech&&target>=end-130&&sayEngine.speaking){held=true;v.pause();return}
+ if(activeSpeech&&target>=end-130){held=true;v.pause();return}
  clock=Math.min(target,seek.max*1000);update();if(clock>=seek.max*1000-40||(!virtual&&v.ended))play(false)
  }
 }
@@ -196,7 +231,7 @@ function finish(){
 async function load(num=1){
  const token=++serial;play(false);silence();ready=false;current=-1;virtual=false;v.onloadedmetadata=v.onerror=null;v.removeAttribute('src');v.load();if(url)URL.revokeObjectURL(url);
  $('#download').hidden=true;$('#cover').hidden=false;$('#cover').textContent='Preparing…';$('#cover').disabled=$('#play').disabled=seek.disabled=true;
- const id=lesson.value,pack=build(id);frames=pack.rows;chapters=pack.list;
+ $('#captions').hidden=true;$('#export').hidden=true;$('#export').disabled=false;$('#export').textContent='Prepare silent recap';Desk.open(PAPERS.find(p=>p.id===lesson.value));const id=lesson.value,pack=build(id);frames=pack.rows;chapters=pack.list;
  history.replaceState(null,'',practice?'?exercise='+id:'?paper='+id+'&q='+num);
  const start=chapters[num-1]||chapters[0];clock=start.at;seek.max=pack.ms/1000;
  canvas.hidden=false;v.hidden=true;Studio.paint(canvas,frames[start.start]);
@@ -205,9 +240,28 @@ async function load(num=1){
  (practice?frames:chapters).forEach((x,i)=>{
  const b=el('button'),label=practice?x.label:'Q'+x.num+' · '+x.title;
  b.append(el('time',stamp(x.at/1000)),el('span',label));b.onclick=()=>{jump(practice?i:x.start);if(!practice)history.replaceState(null,'','?paper='+id+'&q='+x.num);if(!ready)Studio.paint(canvas,frames[practice?i:x.start])};$('#chapters').append(b)
- });update(true);
+ });
  const status=$('#status'),chunks=[],off=el('canvas');off.width=960;off.height=540;
- const desc=practice?'One question · '+frames.length+' scenes':chapters.length+' chapters · '+(id==='2015-1'?'Worked solutions':'Method guide');
+ const desc=practice?'One question · '+frames.length+' scenes':chapters.length+' chapters · '+(BOARDS[id]?'Guided commentary with published working':'Worked solutions · Unofficial');
+ if(!practice){
+  virtual=true;finish();status.textContent=desc+' · '+stamp(pack.ms/1000)+' · Narration can extend playback';
+  const save=$('#export');save.hidden=!v.canPlayType('video/webm; codecs="vp8"');
+  save.onclick=async()=>{
+   save.disabled=true;const pieces=[];
+   try{
+    for(let i=0;i<pack.rows.length;i++){
+     if(serial!==token)return;
+     const f=pack.rows[i];save.textContent='Preparing '+Math.round(100*i/pack.rows.length)+'%';
+     for(let j=0;j<3;j++){Studio.paint(off,{...f,image:null},i+j,j);pieces.push([f.at+j*480,Studio.picture(off)])}
+     await new Promise(r=>setTimeout(r,0))
+    }
+    if(serial!==token)return;
+    pieces.push([pack.ms-1,pieces.at(-1)[1]]);url=URL.createObjectURL(Studio.webm(pieces,pack.ms,chapters.map(x=>({at:x.at,name:'Q'+x.num+' · '+x.title}))));
+    const a=$('#download');a.download='Fresh-STEP-'+id+'-recap.webm';a.href=url;a.hidden=false;save.hidden=true
+   }catch{save.textContent='Export unavailable'}
+  };return
+ }
+ update(true);
  try{
  if(!v.canPlayType('video/webm; codecs="vp8"'))return fallback();
  for(let i=0;i<frames.length;i++){
@@ -241,8 +295,8 @@ function choose(single,initial=false){
  $('#prev').onclick=()=>jump(current-1);$('#next').onclick=()=>jump(current+1);
  seek.oninput=()=>setTime(+seek.value*1000);
  $('#cover').onclick=$('#play').onclick=v.onclick=canvas.onclick=()=>play(!playing);
- $('#rate').onchange=e=>{rate=+e.target.value;v.playbackRate=rate};
- $('#voice').disabled=!sayEngine;voiceLabel();$('#voice').onclick=()=>{voice=!voice;voiceLabel();if(held)resume();narrate()};
+ $('#rate').onchange=e=>{rate=+e.target.value;v.playbackRate=rate;Talk.speed()};
+ Talk.init();voiceLabel();$('#voice').onclick=()=>{voice=!voice;voiceLabel();if(held)resume();$('#voice-status').textContent=voice?'Narration on':'Narration off';narrate()};
  $('#full').onclick=()=>{const st=$('#stage');if(document.fullscreenElement)document.exitFullscreen();else if(st.requestFullscreen)st.requestFullscreen().catch(()=>st.classList.toggle('wide'));else st.classList.toggle('wide')};
  window.addEventListener('pagehide',()=>play(false));choose(params.has('exercise'),true)
 })();

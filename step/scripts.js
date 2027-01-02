@@ -1,52 +1,74 @@
 const PIP={
  "2015-1-1": [
-  "Look at the ends first. As x tends to minus infinity, the exponential wins and the curve approaches zero from above. The roots are ½ and 2.",
-  "Use the product rule. The derivative is eˣ(2x−3)(x+1). The sign changes from positive to negative at −1 and back to positive at 3/2.",
-  "Call the peak H = 9/e and the trough L = −e^(3/2). Slide a horizontal line upwards. Below L there are no hits. At L there is one. From L up to and including zero there are two, excluding L.",
-  "For 0 < k < H there are three hits. At H there are two. Above H there is one. Zero is special because the left tail approaches the axis without touching it.",
-  "For part two replace the input by x². Keep only the right half of the first graph, move each input t to ±√t and reflect. The origin is now a local maximum of height 2."
+  "What would you mark on a blank set of axes first? The exponential is always positive. That leaves just the quadratic to decide where we cross the axis.",
+  "Factor it as (2x−1)(x−2). We cross at x=½ and x=2, and at x=0 the height is 2. The right end shoots upwards. The left end tends to zero from above because the exponential beats every power.",
+  "Here is the useful shortcut. Differentiating eˣ times a polynomial leaves eˣ times the sum of the polynomial and its derivative. Add 4x−5 to 2x²−5x+2.",
+  "We get eˣ(2x²−x−3)=eˣ(2x−3)(x+1). So the slope is positive before −1, negative up to 3/2, then positive. Substituting gives a peak H=9/e and a trough L=−e^(3/2).",
+  "Imagine moving a ruler upwards across your sketch. Below the trough there are no intersections. Exactly at the trough there is one, because touching counts only once.",
+  "Between the trough and zero there are two intersections. At zero there are still two. Look closely at the left tail. It approaches zero but never actually gets there on that branch.",
+  "Move just above zero. A third intersection appears on the left. We have three until we reach the peak. At the peak two merge, leaving two distinct intersections. Above the peak only the right branch survives.",
+  "For the last sketch, call the old input t. Now t=x², so we only need the old graph for t≥0. This is why the peak at negative one disappears.",
+  "Every positive input t gives two positions, x=±√t. The new graph is even. Mark the four zeros at ±1/√2 and ±√2. Both minima have height L at ±√(3/2).",
+  "At the origin we have height 2. A tiny move either way gives a positive t on the falling branch. So the origin is a local maximum. The chain rule confirms it, since the new derivative is 2x f′(x²)."
  ],
  "2015-1-2": [
   "Start with 15° = 45° − 30°. Expand the difference of angles to get cos 15° = (√6+√2)/4 and sin 15° = (√6−√2)/4.",
+  "Why these two angles? We know every sine and cosine for 45 and 30 degrees. For cosine of a difference add the two products. For sine, subtract. That switch is where the two surds get different signs.",
   "The triple angle formula says 4 cos³ t − 3 cos t = cos 3t. Adding 120° to t makes one full turn in 3t. That gives three candidate roots.",
   "Expand cos(α ± 120°) to get −cos α/2 ∓ √3 sin α/2. Repeated values are counted with multiplicity.",
+  "To check no root has been lost, divide by x−cos α. The remaining quadratic is 4x²+4x cos α+4cos²α−3. Its discriminant is 48sin²α, which also handles a repeated root.",
   "Set y = 2 cos t. The cubic becomes 2 cos 3t = √2. Use t = 15°, 135°, 255°. The answers are (√6+√2)/2, −√2 and (√2−√6)/2. Their sum is zero."
  ],
  "2015-1-3": [
   "Draw the guard’s two limiting sight lines through the nearest corners of the building. Compare hidden lengths, because the total perimeter is the same.",
+  "Call the gap on either side d=(b−a)/2. From a corner the limiting ray has slope d/(d+a). At distance b its height is bd/(d+a). The remainder of that wall is hidden. Double it by symmetry.",
   "From a corner each far wall loses b − b(b−a)/(b+a). The total hidden length is 4ab/(b+a).",
+  "For the midpoint guard the near face is a distance d away and has half-width a/2. Similar triangles scale that half-width by b/d at the far wall. Compare the total width ab/d with b to see why the split occurs at 3a.",
   "From a midpoint the projected shadow on the far wall has width 2ab/(b−a). For b ≥ 3a this fits, and comparison favours the midpoint when the inequality is strict.",
+  "When the shadow fits, subtract its width from the corner shadow. The difference is 2ab(b−3a)/[(b+a)(b−a)]. It is positive above the threshold, so the midpoint loses less wall.",
   "For b < 3a the shadow reaches the side walls first. The hidden length is b + 2[b − b(b−a)/(2a)]. Subtract 4ab/(b+a) to get b²(3a−b)/[a(b+a)]. Choose a corner. At equality the positions tie."
  ],
  "2015-1-4": [
   "The tangent gradient at the midpoint is x/2. Name the angle of the rod θ. Then x = 2 tan θ and y = tan² θ.",
   "Travel backwards a distance b along the unit direction (cos θ, sin θ). This gives the endpoint (2 tan θ − b cos θ, tan² θ − b sin θ).",
   "At contact put t = tan α. The tangent through (2t,t²) has equation y = tx − t². Its intercept is −t².",
-  "Subtract the tangent from the parabola. The gap is (x−2t)²/4. Integrate from 0 to 2t to get 2t³/3."
+  "Why is the tangent below the curve? Subtract tx−t² from x²/4. The result is a square, so the gap is never negative. This tells us the correct order for the area integral.",
+  "Subtract the tangent from the parabola. The gap is (x−2t)²/4. Integrate from 0 to 2t to get 2t³/3.",
+  "An antiderivative of the gap is (x−2t)³/12. At the right endpoint this vanishes. Subtract the left value −8t³/12. That leaves 2tan³α/3."
  ],
  "2015-1-5": [
   "In the first integral put u = t−1. The limits become zero and two. For x positive the answer is 2ˣ/x.",
+  "When x is fixed, the antiderivative is uˣ/x. The lower endpoint contributes zero precisely because x is positive. Differentiating the answer gives 2ˣ(x ln 2−1)/x².",
   "Its derivative has the sign of x ln 2 − 1. Mark the minimum at (1/ln 2, e ln 2). Both ends rise without bound.",
   "In the second integral integrate with respect to t, holding x fixed. For x ≠ 0 the result is (abs(1+x) − abs(1−x))/x.",
-  "The square roots require absolute values. Between −1 and 1 the height is 2, including zero by direct integration. Outside use 2 divided by the absolute value of x. The graph is even."
+  "Check the antiderivative −√(1−2xt+x²)/x by differentiating in t. The minus signs cancel. At the two limits we meet the square roots of (1−x)² and (1+x)².",
+  "The square roots require absolute values. Between −1 and 1 the height is 2, including zero by direct integration. Outside use 2 divided by the absolute value of x. The graph is even.",
+  "At x=1 and −1 an endpoint is singular. The inverse square root still integrates to a finite value. Draw solid joins at both points, then let the two outer branches approach zero."
  ],
  "2015-1-6": [
   "Call a quarter turn clockwise R. If A has vector a and A′ has vector c, the other two vertices have vectors Ra and Rc.",
+  "The first two midpoint vectors are (a+Ra)/2 and (Ra+c)/2. Subtracting eliminates the shared vertex. This cancellation works all the way round the quadrilateral.",
   "Subtract neighbouring midpoint vectors. The first two sides are (c−a)/2 and R(c−a)/2. They are perpendicular and have the same length.",
   "The remaining sides are their negatives. This proves a square. Its area is the squared distance AA′ divided by four.",
+  "Expand the area as (|a|²+|c|²−2a·c)/4. Only the dot product changes. Its least possible value is −|a||c|, exactly when the vectors point in opposite directions.",
   "The lengths OA and OA′ are fixed. The distance AA′ is greatest on opposite rays. Since OB is perpendicular to OA, angle BOA′ is 90°."
  ],
  "2015-1-7": [
   "The interval is closed, so test both endpoints as well as stationary points. Differentiate to obtain 6x(a−3x).",
   "The values at −1/3, 0 and 1 are a/3+2/9, 0 and 3a−6. The interior peak at a/3 gives a³/9 only when a≤3.",
+  "The derivative tells us which comparisons matter. To the left of zero the function falls. To the right it rises until a/3 and then falls, provided that turning point lies inside the interval.",
   "Compare the peak to the left endpoint. Nine times their difference is a³−3a−2 = (a−2)(a+1)². This changes sign at 2.",
+  "When a≥3 the right endpoint is the best point on the positive side. Subtract the left endpoint value to get (24a−56)/9. Already positive at 3, this increases thereafter.",
   "Up to a=2 use a/3+2/9. Between 2 and 3 use a³/9. After 3 the peak has left the interval and the maximum is 3a−6. Both joins agree."
  ],
  "2015-1-8": [
   "Pair the first and last integers. Each pair sums to n+1, giving n(n+1)/2 even when a middle term is left over.",
+  "For a proof without a separate middle case, write the sum once forwards and once backwards. There are n columns each totalling n+1. Divide by two because we counted the sum twice.",
   "Modulo N, the powers of N−m and m cancel because the exponent is odd. Pair the terms of S around n/2. The last term nᵏ is already divisible by n.",
+  "If you prefer the binomial theorem, every term of (N−m)ᵏ except (−m)ᵏ contains N. Since k is odd, that last term is precisely cancelled by mᵏ.",
   "For odd n this gives divisibility by n. For even n the unpaired middle contributes (n/2)ᵏ so divisibility by n/2 survives.",
-  "Pair again with N=n+1. This supplies n+1 for even n and (n+1)/2 for odd n. The two divisors are coprime, so their product divides S."
+  "Pair again with N=n+1. This supplies n+1 for even n and (n+1)/2 for odd n. The two divisors are coprime, so their product divides S.",
+  "Why can the divisors be multiplied? For even n they are n/2 and n+1. For odd n they are n and (n+1)/2. A common divisor would divide both consecutive numbers, so it must be one."
  ],
  "2015-1-9": [
   "The time of arrival includes the release time. For this idealised projectile model write T(t)=t+2u sin α/g.",
@@ -56,32 +78,43 @@ const PIP={
  ],
  "2015-1-10": [
   "Think about the rain relative to the bus. The roof sees vertical speed v sin θ. A vertical face sees the magnitude of v cos θ−u.",
+  "A stationary bus collects the rain sweeping through its width times a vertical cross-section. Moving north subtracts u only from the horizontal velocity. The absolute value handles which face gets wet.",
   "Multiply by the corresponding lengths a and h. For a fixed trip divide the resulting rate by u. Below v cos θ the total always decreases with speed.",
+  "Below the matching speed the expression per unit distance is v(h cos θ+a sin θ)/u−h. Its numerator is positive, so faster always helps in this interval.",
   "Above that speed the expression is h + v(a sin θ−h cos θ)/u. If the coefficient is positive choose w. If negative match the horizontal rain speed when possible.",
   "At equality all feasible speeds at least v cos θ tie. If the cap is below that threshold use w. On return the horizontal speeds add, so choose w."
  ],
  "2015-1-11": [
   "Take moments about each centre. Weight and normal forces pass through it. The two remaining forces have the same lever arm, so F₁ = F₂ = F.",
   "Resolve the pair down the plane. The two friction forces balance the total downhill weight, so 2F=(W₁+W₂) sin α.",
+  "Denote the normal between the cylinders by R. The upper cylinder has W₁ sin α=R+F. On the lower one this same push acts downhill. Adding the two equations eliminates R.",
   "The contact normal is W₁ sin α−F = (W₁−W₂) sin α/2. Apply F≤μ times this normal to get μ≥(W₁+W₂)/(W₁−W₂).",
-  "For the upper cylinder the plane normal is W₁ cos α−F. Insert it into F≤μ₁(W₁ cos α−F), collect F and divide by cos α to obtain the stated bound."
+  "For the upper cylinder the plane normal is W₁ cos α−F. Insert it into F≤μ₁(W₁ cos α−F), collect F and divide by cos α to obtain the stated bound.",
+  "Rearranging gives (1+μ₁)F≤μ₁W₁ cos α. Replace twice F by the total downslope weight. Thus tan α≤2μ₁W₁/[(1+μ₁)(W₁+W₂)]."
  ],
  "2015-1-12": [
   "Fix the arrival count n. Each person independently needs surgery with probability ¼. The conditional probability is C(n,r)(¼)ʳ(¾)^(n−r).",
+  "The combination chooses which r people need surgery. That choice contributes one factor of a quarter for each success and three quarters for every other person.",
   "Multiply by the Poisson probability e⁻⁸8ⁿ/n! and sum from n=r. With j=n−r, factor out e⁻⁸2ʳ/r!.",
   "The remaining series is Σ6ʲ/j! = e⁶. This leaves e⁻²2ʳ/r!, a Poisson law of mean 2.",
+  "Why is the conditional share a half? Divide the joint probability for counts 8 and 4 by the probability of 12 for a Poisson variable of mean 4. The exponential factors cancel, leaving 12!/(8!4!) times (2/4)¹².",
   "The two daily counts are independent with equal rates. Given a total of 12, the Monday count is binomial with 12 trials and chance ½. Thus C(12,8)/4096 = 495/4096."
  ],
  "2015-1-13": [
   "For the first six on throw n, require n−1 misses then a six. This gives (5/6)^(n−1)/6.",
+  "Here is why we can ignore irrelevant rolls. Once we wait for a member of a chosen set, each member is equally likely to be next. The waiting time cannot favour one face over any other.",
   "Ignore all throws except five and six. Either can appear first with probability ½. Exactly one five before six requires five then six in this reduced sequence, giving ¼.",
   "To see both four and five before six, the six must be last among their three first appearances. By symmetry this has probability ⅓.",
+  "In the reduced three-face sequence, exactly one four and one five before six allows only 4,5,6 or 5,4,6. No extra four or five can slip in. That is the overlap to subtract once.",
   "For exactly one of each, keep only four, five and six. Two orders work, each with probability 1/27. Inclusion and exclusion gives ¼ + ¼ − 2/27 = 23/54."
  ],
  "2015-2-1": [
-  "Differentiate the gap x−ln(1+x). Its derivative x/(1+x) is positive on the right of zero and the gap starts at zero.",
-  "For the other direction differentiate x+ln(1−x) on 0<x<1. Its derivative is negative.",
-  "Apply the bounds to finite sums first. Adjacent logarithms cancel when you write each ratio as a difference of logs. Take the limit last."
+  "Let’s turn an inequality into a graph. Define the gap f(x)=x−ln(1+x). At zero the two expressions agree. The derivative is 1−1/(1+x)=x/(1+x), positive to the right. So the gap opens upwards from zero.",
+  "We want reciprocals, so use x=1/k. Then 1/k>ln(k+1)−ln k. Write just the first two differences. The positive ln 2 disappears against the next negative ln 2.",
+  "Continue to k=n. Only ln(n+1)−ln 1 survives, so the sum exceeds ln(n+1). For part two the derivative of x+ln(1−x) is −x/(1−x), negative between zero and one.",
+  "This time put x=1/k² for k≥2. We obtain 1/k²<ln[k²/((k−1)(k+1))]. To add the logs, multiply their inputs.",
+  "The product splits into two chains. Multiplying k/(k−1) gives n, while multiplying k/(k+1) gives 2/(n+1). The partial sum starting at two is below ln(2n/(n+1)).",
+  "Here is a small trap. A strict inequality can become equality in the limit. Keep the first positive gap ln(4/3)−¼. Every later partial sum stays at least this far below ln 2. Restore the initial 1 to finish."
  ],
  "2015-2-2": [
   "The third angle is π−3α. The sine rule gives AB/x = sin(3α)/sin α.",
@@ -144,9 +177,12 @@ const PIP={
   "Compute the second moment with the same split. A constant shifts the mean but contributes nothing to variance."
  ],
  "2015-3-1": [
-  "Subtract Iₙ₊₁ from Iₙ to leave u²/(1+u²)^(n+1). The derivative of (1+u²)^(−n) supplies one factor of u.",
-  "Integrate by parts. The boundary contribution vanishes, so Iₙ₊₁=(2n−1)Iₙ/(2n), starting at π/2.",
-  "For the quartic divide by x² and recognise (x−1/x)²+1. Pair the original integral with its reciprocal substitution to produce the Jacobian."
+  "To compare adjacent integrals use the same denominator. Subtracting leaves u²/(1+u²)^(n+1). One factor u belongs with the denominator. Its antiderivative is −(1+u²)^(−n)/(2n).",
+  "Integrate by parts with the remaining u. The boundary term vanishes at zero and at infinity because n≥1. We get Iₙ−Iₙ₊₁=Iₙ/(2n). Thus every step multiplies by (2n−1)/(2n).",
+  "Start from I₁=π/2 by arctangent. Multiply the odd integers through 2n−1 and divide by all the even ones through 2n. The even product is 2ⁿn!, so Iₙ₊₁=π(2n)!/[2^(2n+1)(n!)²].",
+  "In J put x=1/t. The difference inside the square changes sign, so its square is unchanged. Reversing the limits leaves the extra factor 1/t². Average this version with the original.",
+  "Now u=x−1/x has derivative 1+1/x². Its limits are minus infinity and plus infinity. The factor one half disappears because f(u²) is even.",
+  "For the final integral divide the quartic by x² to get 1+(x−1/x)². This leaves x⁻² in the numerator, precisely our reciprocal form of J. Hence the answer is Iₙ=π(2n−2)!/[2^(2n−1)((n−1)!)²]."
  ],
  "2015-3-2": [
   "The order only needs to hold eventually. Finitely many exceptions cannot disprove it.",
@@ -209,9 +245,12 @@ const PIP={
   "The ratios X/(X+Y) and Y/(X+Y) are identically distributed and sum to one. Each mean is ½."
  ],
  "2016-1-1": [
-  "Divide x^(2n+1)+1 by x+1. The quotient has alternating coefficients starting and ending with one.",
-  "For n=1,2,3 expand the other expression and compare coefficients. To disprove n=4 one input suffices.",
-  "At x=1 the quotient is 1, but 256−9 times 27 is 13. This rules out extending the pattern."
+  "Divide x^(2n+1)+1 by x+1. The quotient alternates signs from x^(2n) down to 1. Multiply back and every interior power cancels. We want the same alternating coefficients in p.",
+  "For n=1 the coefficients 1,2,1 become 1,−1,1 after subtracting 3x. For n=2 start with 1,4,6,4,1 and subtract 5,5,5 in the middle.",
+  "For n=3 square 1+x+x² to obtain coefficients 1,2,3,2,1. Multiply those by seven and subtract from the five middle coefficients 6,15,20,15,6. We get −1,1,−1,1,−1 as required.",
+  "For n=4 try the simplest allowed input, x=1. The quotient is 1 but p is 256−9×27=13. One counterexample settles it.",
+  "For x=300 and n=1 we have 301²−900, so use the difference of two squares to get 271×331.",
+  "For n=3 take x=7⁷. The second term is a square since 7x=7⁸. Put A=(7⁷+1)³ and B=7⁴(7¹⁴+7⁷+1). The factors are A+B and A−B. Both exceed one since 7⁷ is much larger than 7⁴."
  ],
  "2016-1-2": [
   "The derivative of ln(x+√(1+x²)) simplifies to 1/√(1+x²). Call the logarithm L.",
@@ -274,9 +313,11 @@ const PIP={
   "By memorylessness the next wait has rate (n−1)λ. Add the two means for the time of the second arrival."
  ],
  "2016-2-1": [
-  "Eliminate the first parameter by squaring y. You get y²=x³ with x nonnegative.",
-  "Track the sign of t to distinguish the two branches. Use dy/dx=3t/2 away from zero and take the limiting slope at the cusp.",
-  "Solve for intersections in the original parameters. Check any candidates introduced by squaring."
+  "Call the parameters p and q. Divide y by x to see that the two rays have slopes p and q. Neither point is the origin. Perpendicular rays give pq=−1.",
+  "The tangent slope at t is 3t²/(2t)=3t/2, so its equation is 2y=3tx−t³. Subtract the two tangent equations and divide by p−q. This gives 3x=p²+pq+q².",
+  "Substituting back gives 2y=pq(p+q)=−(p+q). Square that to get 4y²=(p+q)²=3x−1, just as required.",
+  "Where the curves themselves meet, y²=x³. So 4x³−3x+1=0. Factor as (2x−1)²(x+1). The negative root is impossible because x=t².",
+  "Mark the two contacts at (½,±1/(2√2)). Draw the cusp y=±x^(3/2) starting at zero. The sideways parabola starts at (⅓,0). The factorisation shows its arms touch the cusp branches without crossing."
  ],
  "2016-2-2": [
   "Treat the expression as a polynomial in c. The proposed factor vanishes at c=a+b.",
@@ -339,9 +380,11 @@ const PIP={
   "Equate the approximation to the exact factorial expression. Keep the square root factor when rearranging for Stirling’s approximation."
  ],
  "2016-3-1": [
-  "Complete the square as (x+a)²+b−a². Shift and scale by √(b−a²).",
-  "The remaining integral is over (1+u²)^(−n). Put u=tan θ to obtain an even power of cosine.",
-  "Reduce by parts starting from the integral of one across an interval of length π. The product of odd over even factors gives the central binomial coefficient."
+  "Complete the square. Put z=x+a and h=b−a²>0. Now the denominator is (z²+h)ⁿ. For n=1 take z=√h tan u. The secant squares cancel, leaving du/√h between −π/2 and π/2.",
+  "Thus I₁=π/√h. For the recurrence differentiate z/(z²+h)ⁿ. Its values at both infinite limits are zero, so the integral of its derivative vanishes.",
+  "That derivative is 1/(z²+h)ⁿ−2nz²/(z²+h)^(n+1). Replace z² by (z²+h)−h. On integration this gives 0=(1−2n)Iₙ+2nh Iₙ₊₁.",
+  "For the induction step multiply by (2n−1)/(2nh). The ratio of consecutive central binomial coefficients is (2n)(2n−1)/n². Dividing this by 4h gives exactly our multiplier.",
+  "Since the base case agrees, Iₙ=π C(2n−2,n−1)/[4^(n−1) h^(n−½)]. Substitute h=b−a² to finish."
  ],
  "2016-3-2": [
   "For the sideways parabola the chord through p,q is (p+q)y=2x+2apq.",
@@ -404,9 +447,11 @@ const PIP={
   "The fourth moment becomes nμ₄+3n(n−1)σ⁴. Divide by n²σ⁴ and subtract three to obtain κ/n."
  ],
  "2017-1-1": [
-  "Differentiate x sin x + cos x. The sine terms cancel and leave x cos x, exactly the factor to look for.",
-  "For the other denominator differentiate x−sin x cos x. This gives 2 sin²x.",
-  "If one factor is missing, differentiate a quotient involving the proposed denominator. Compare the numerator before expanding anything else."
+  "The substitution looks surprising until we clear the tangent. Multiply top and bottom by cos x. The denominator becomes x sin x+cos x, whose derivative is x cos x because the sine terms cancel. Answer ln|x sin x+cos x|+C.",
+  "For cotangent multiply by sin x. The denominator x cos x−sin x differentiates to −x sin x. The minus sign makes the answer −ln|x cos x−sin x|+C.",
+  "Next differentiate x sec²x−tan x. The two secant squared terms cancel, leaving 2x sec²x tan x. That is twice the numerator. Integrate to ½ln|x sec²x−tan x|+C.",
+  "For the final expression use u=x−sin x cos x. Its derivative is 2sin²x. The numerator contains x sin x cos x, suggesting we try differentiating cos²x/u.",
+  "The quotient rule gives [−2sin x cos x (x−sin x cos x)−2cos²x sin²x]/u². The last terms cancel. The answer is −cos²x/[2(x−sin x cos x)]+C."
  ],
  "2017-1-2": [
   "Integrate 1/t≤1 from 1 to x for x≥1. This gives ln x≤x−1 with equality only at one.",
@@ -469,9 +514,11 @@ const PIP={
   "Work out states zero and one directly. Test the resulting formula at two before trusting the recurrence."
  ],
  "2017-2-1": [
-  "Integrate by parts with arctan x differentiated and xⁿ integrated. The upper endpoint supplies π/[4(n+1)].",
-  "In the remaining integral replace x² by (1+x²)−1. This lowers the power by two.",
-  "Keep even and odd recurrences separate. Their starting values come from integrating 1/(1+x²) and x/(1+x²)."
+  "Integrate by parts, differentiating arctan x and integrating xⁿ. The lower boundary vanishes. At one we get π/[4(n+1)]. Multiply by n+1 to leave π/4 minus the integral of x^(n+1)/(1+x²).",
+  "For n=0 the integral is ½ln 2. Therefore I₀=π/4−½ln 2. Now add the formula at n and n+2. The two numerators combine to x^(n+1)(1+x²).",
+  "Cancel the denominator and integrate. We have (n+3)Iₙ₊₂+(n+1)Iₙ=π/2−1/(n+2). Apply this at zero and two, then subtract. It gives 5I₄=I₀+¼, so I₄=(π+1−2ln 2)/20.",
+  "Let A=I₀. The proposed alternating correction at n=1 is −½(−1+½)=¼, matching the value we just found.",
+  "Subtract the recurrence at 4n from that at 4n+2. The change in the weighted integral is 1/(4n+2)−1/(4n+4). These are exactly the next two terms of the alternating correction. Induction completes the proof."
  ],
  "2017-2-2": [
   "Substitute the fraction into itself and clear the inner denominator. The new numerator is (a²−1)x−a−b.",
@@ -534,9 +581,12 @@ const PIP={
   "For changing success probabilities multiply the failure probabilities first. Sum the resulting tail probabilities to get the mean waiting time."
  ],
  "2017-3-1": [
-  "Write each reciprocal binomial coefficient as a factorial fraction. Taking the difference over a common denominator exposes the factor r/(r+1).",
-  "The resulting series telescopes. From n=1 the first uncancelled reciprocal is one and the far endpoint tends to zero.",
-  "The sum is (r+1)/r. At r=2 subtract the n=1 term to get ½. Use the same cancellation on both bounding sums."
+  "Write Bₙ=1/C(n+r−1,r). The ratio Bₙ₊₁/Bₙ is n/(n+r), so Bₙ−Bₙ₊₁=rBₙ/(n+r). Multiplying by (r+1)/r gives the required reciprocal.",
+  "Sum up to N first. Everything cancels except (r+1)(B₁−Bₙ₊₁)/r with the last index N+1. Since B₁=1 and the final term tends to zero, the infinite sum is (r+1)/r.",
+  "Take r=2 and remove the first term 1 to get ½. For the inequalities observe 1/C(n+1,3)=6/[n(n²−1)], which exceeds 6/n³.",
+  "For the second comparison combine the fractions. We get 120(n²−5)/[n(n²−1)(n²−4)]. It lies below 120/n³ because n²(n²−5) is four less than (n²−1)(n²−4).",
+  "From n=3 the sums of the two reciprocal binomial coefficients are ½ and 5/4 respectively, the latter by taking r=4 with a shifted index. Thus the cubic tail lies between (10−5/4)/120 and 1/12.",
+  "Add 1+1/8. This gives 115/96 and 116/96. Strictness survives because even the first comparison in each series has a positive gap."
  ],
  "2017-3-2": [
   "For a rotation about a translate the centre to zero, multiply by a unit complex number u, then translate back.",
@@ -599,9 +649,12 @@ const PIP={
   "Taking expectation gives 2σ². For any higher moment expand the centred expression before using the specified distribution."
  ],
  "2018-1-1": [
-  "Factor the difference as x(b−x−a)(b−x+a). The nonzero intersections have inputs b−a and b+a. Multiply each by a² for its height.",
-  "Differentiate the cubic to get (b−x)(b−3x). The slope at P is a(3a−2b).",
-  "Write the tangent in point-slope form. When comparing areas split at P and Q since the sign changes there."
+  "Remove the common factor x after recording the origin. The remaining equation is (b−x)²=a². Hence P=(b−a,a²(b−a)) and Q=(b+a,a²(b+a)).",
+  "The derivative is (b−x)(b−3x). Mark a maximum at b/3 and a minimum at b, where the cubic touches the axis. The line passes through the origin with positive slope a².",
+  "At P the slope is a(3a−2b). Subtract slope times b−a from the height to get intercept 2a(b−a)². So y=a(3a−2b)x+2a(b−a)².",
+  "Write d=b−a. On [0,d] the curve is higher. The gap factors as x(d−x)(d+2a−x). Integrate x(d−x)² and 2ax(d−x) separately.",
+  "The two integrals give d⁴/12 and ad³/3. Thus S=d³(b+3a)/12. Triangle OPR has base 2ad² on the vertical axis and perpendicular height d, giving T=ad³.",
+  "Compare by subtraction. S−T/3=d³(b−a)/12=d⁴/12, strictly positive."
  ],
  "2018-1-2": [
   "Start with bˣ=c. Taking natural logs gives x=ln c/ln b.",
@@ -664,9 +717,11 @@ const PIP={
   "Sum exactly the scores that pass. If confidence varies by question, condition on the known answers before applying the binomial model."
  ],
  "2018-2-1": [
-  "The constant term rules out zero. Divide by x² and set u=x+1/x.",
-  "The new quadratic is u²+au+b−2=0. Each u gives x²−ux+1=0. Real solutions require the absolute value of u to be at least two.",
-  "For three distinct roots one u must be an endpoint ±2 and the other strictly outside. One distinct root gives (x−1)⁴ or (x+1)⁴."
+  "The constant term rules out zero. Divide the quartic by x⁴ and read the terms backwards. This proves reciprocal pairing, including multiplicities.",
+  "A single distinct root must be its own reciprocal, hence 1 or −1. Expanding (x−1)⁴ and (x+1)⁴ gives (a,b)=(−4,6) or (4,6).",
+  "With three distinct roots, one root occurs twice. Its reciprocal must also occur twice, so it must be the same root. Substituting −1 or 1 yields b=2a−2 or b=−2a−2.",
+  "When b=2a−2 the factorisation is (x+1)²[x²+(a−2)x+1]. The two other roots are (2−a±√(a²−4a))/2. For distinct real roots require a<0 or a>4.",
+  "When b=−2a−2 the factors are (x−1)²[x²+(a+2)x+1]. We need a<−4 or a>0. In both branches the remaining quadratic has two distinct reciprocal roots, neither a fixed point. These conditions suffice."
  ],
  "2018-2-2": [
   "A concave graph lies above its chords. Apply the chord inequality twice to reach a three-term average.",
@@ -729,9 +784,12 @@ const PIP={
   "Add and subtract opposite-state equations to simplify the recurrence. Check the total probability remains one."
  ],
  "2018-3-1": [
-  "Keep zero excluded throughout. Rewrite each expression as a sum of powers of β before differentiating.",
-  "Multiply the derivative by β³ to find stationary candidates. Check signs on either side of zero separately.",
-  "Mark the behaviour near the pole and the sloping asymptote at infinity. Only retain intersections in the permitted parameter range."
+  "Differentiate f. The result is (β+1)(β²−β+2)/β³. The quadratic is positive, so the only turning point is a maximum at (−1,−1). Both sides fall to minus infinity at zero. Both outer branches approach the line y=β.",
+  "For g the derivative is (β−1)²(β+2)/β³. On the negative side the maximum is (−2,−15/4). On the positive side the graph increases through a horizontal inflection at (1,3). The asymptotes are unchanged.",
+  "The sum of the roots is −α and the product is β. Our expressions are −α+1/β and β−α/β. If the first equals −1 then α=1+1/β, so the second equals f(β).",
+  "Real roots require α²−4β≥0. Multiply by β² and factor. We need (1−β)(4β²+3β+1)≥0, so β≤1. On the negative branch the maximum is −1. On the positive branch f increases up to f(1)=−1.",
+  "If the first expression is 3 we have α=1/β−3 and the target is g. The discriminant now gives (1−β)²(1−4β)≥0. Hence β≤¼ or β=1.",
+  "Both the negative peak and g(¼) are −15/4. But the isolated input β=1 gives 3, attained when both roots are one. That isolated possibility is the key to the maximum."
  ],
  "2018-3-2": [
   "Start from z′=−2xz. Differentiating the quotient defining yₙ yields yₙ′=2xyₙ−yₙ₊₁.",
@@ -794,9 +852,12 @@ const PIP={
   "Differentiate to weight each term by its index. Multiplying by t restores its original parity before selecting the required terms."
  ],
  "2019-1-1": [
-  "Write the line as y=k−(x−1)tan θ. Its intercepts are 1+k cot θ and k+tan θ.",
-  "The intercept length is the horizontal intercept divided by cos θ. This gives L=sec θ+k cosec θ.",
-  "Set the derivative equal to zero to get tan³ θ=k. Since both endpoint limits diverge this is a minimum."
+  "Let t=tan θ. The line is y=k−t(x−1). Setting y=0 gives X=(1+k/t,0). Setting x=0 gives Y=(0,k+t).",
+  "Twice the area is the product of the intercepts, 2k+t+k²/t. The last two terms sum to at least 2k, since (t−k)²/t≥0. Thus A has minimum 2k at t=k.",
+  "The sloping side is the horizontal intercept times sec θ, which simplifies to sec θ+k cosec θ. Adding the two legs gives L=1+tan θ+sec θ+k(1+cot θ+cosec θ).",
+  "Differentiate with respect to θ. The first varying pair gives (1+sin θ)/cos²θ=1/(1−sin θ). The other pair gives −k/(1−cos θ).",
+  "At the minimum these balance. Hence k=(1−cos α)/(1−sin α). The first derivative changes from negative to positive because its first term increases and the negative term becomes less negative.",
+  "Let s=sin α and c=cos α. Replace (1+s)/c by c/(1−s) and (1+c)/s by s/(1−c). Substitute for k to get L=1+(1−c+c+s)/(1−s)=2/(1−s)."
  ],
  "2019-1-2": [
   "Divide dy/dt by dx/dt to obtain slope t. The tangent at p is y=px−p³.",
@@ -849,9 +910,11 @@ const PIP={
   "Solve the resulting linear equation. To establish a uniform bound use p+q=1 and pq≤¼."
  ],
  "2019-2-1": [
-  "By the product rule f′(p)=g(p), since the term containing x−p vanishes.",
-  "The tangent is y=(x−p)g(p). Subtract it from the curve to get (x−p)(g(x)−g(p)).",
-  "The known contact accounts for at least two factors of x−p. Check the remaining factor for additional real roots."
+  "The tangent has height f(a)+(p−a)f′(a) at x=p. Substitute f=(x−p)g and apply the product rule. The g terms cancel and the height is −(a−p)²g′(a).",
+  "As a differs from p, the height vanishes exactly when g′(a)=0. Here g=A(x−q)(x−r), so 2a=q+r. The slope is g(a)=−A(r−q)²/4.",
+  "Repeat from the other end. The tangent through r has slope −A(q−p)²/4. Parallel slopes require equal gaps, or p+r=2q.",
+  "For the tangent at q subtract its equation from the cubic. The difference has a double root at q. Its quadratic coefficient is unchanged, so the sum of the three roots remains p+q+r.",
+  "The third root is therefore p+r−q. There is no other meeting exactly when this equals q, or p+r=2q. That is precisely the condition for parallel tangents."
  ],
  "2019-2-2": [
   "An increasing function and its inverse split a rectangle into complementary areas when measured from their respective axes.",
@@ -909,9 +972,11 @@ const PIP={
   "Take logs for the limit, which is 1/e. Keep the direction of the inequality straight when using an upper bound for e."
  ],
  "2019-3-1": [
-  "From y′=x−y get x=y′+y. Substitute into the first equation to obtain y″+2y′+(1+k)y=0.",
-  "Start with y(0)=0 and y′(0)=1. At k=1 this gives y=e⁻ᵗ sin t and x=e⁻ᵗ cos t.",
-  "The radius is e⁻ᵗ and the angle is t. For other k classify the roots of (r+1)²=−k before sketching."
+  "Start with y′=x−y, giving x=y′+y. Differentiate and substitute x′=−x−ky. We get y″+2y′+(1+k)y=0, with y(0)=0 and y′(0)=1.",
+  "At k=1 the characteristic roots are −1±i. The initial conditions give y=e⁻ᵗ sin t and x=e⁻ᵗ cos t. Draw a sine curve between the envelopes ±e⁻ᵗ. In the plane the radius shrinks as the angle increases.",
+  "For the first maximum of y solve cos t−sin t=0, giving π/4. Both coordinates are e^(−π/4)/√2. For the first minimum of x solve cos t+sin t=0, giving 3π/4.",
+  "The coordinates there are e^(−3π/4)/√2 times (−1,1). Each later turn has smaller radius, so these are global extrema.",
+  "For k=0 solve x′=−x first to get x=e⁻ᵗ. Now (eᵗy)′=1, giving y=t e⁻ᵗ. Eliminate t to get y=−x ln x on 0<x≤1. It travels from (1,0) through (1/e,1/e) towards the origin."
  ],
  "2019-3-2": [
   "At zero the product rule for values gives f(0)=f(0)². A nonzero function must have f(0)=1.",
@@ -969,9 +1034,12 @@ const PIP={
   "Choices are independent across the n elements, giving ((m+1)/2ᵐ)ⁿ. For three sets this is (½)ⁿ."
  ],
  "2020-2-1": [
-  "The substitution x=1/(1−u) moves x=1 to u=0 and infinity to one. The derivative is 1/(1−u)².",
-  "Write every linear factor over the common denominator 1−u before taking roots.",
-  "Combine the powers with the Jacobian. At the new upper endpoint take a one-sided limit rather than inserting infinity."
+  "Write x=1/(1−u). Then x−1=u/(1−u) and dx=du/(1−u)². The denominator contains exactly the same power of 1−u, leaving du/√u. The answer is 2√((x−1)/x)+C.",
+  "For part two the gap between the factors is three. Let t=√((x+1)/(x−2)). Differentiating t²=1+3/(x−2) gives 2t dt=−3dx/(x−2)².",
+  "The denominator is t(x−2)². Hence the second integral equals −2t/3+C. Check the negative sign by noticing t decreases as x grows.",
+  "For the last integral take u=√((x−2)/(3x−2)). Solve for x to obtain 2(1−u²)/(1−3u²). The limits become 0 and 1/√3.",
+  "Now dx=8u du/(1−3u²)². Also x−1=(1+u²)/(1−3u²), and the product of the two square roots equals 4u/(1−3u²). Cancel to get 2du/(1+u²).",
+  "Evaluate twice the arctangent at the new endpoints. This gives 2(π/6−0)=π/3."
  ],
  "2020-2-2": [
   "Factor the numerator as y(kx−1) and the denominator as x(1−ky).",
@@ -1029,9 +1097,12 @@ const PIP={
   "Add the cubes. For a uniform check this becomes n times 1/n³, or 1/n²."
  ],
  "2020-3-1": [
-  "Expand cos((b−1)x) as cos(bx)cos x+sin(bx)sin x in the lower-index integral.",
-  "In the second term recognise the derivative of cosᵃx. Integrating by parts contributes b/a times the original integral, with boundary terms zero.",
-  "This gives I(a,b)=a I(a−1,b−1)/(a+b). Repeat until one index reaches zero and evaluate the base case."
+  "Expand cos((b−1)x)=cos bx cos x+sin bx sin x. Multiply by cos^(a−1)x and integrate. The first term gives I(a,b).",
+  "For the second term use cos^(a−1)x sin x dx=−d(cosᵃx)/a. Integrate by parts. The boundary terms vanish since sin 0=0 and cos(π/2)=0. This leaves b I(a,b)/a.",
+  "Thus I(a−1,b−1)=(a+b)I(a,b)/a. Rearrange. In the requested family the gap between the indices remains 2m+1 at every step.",
+  "For n=0 integrate cos((2m+1)x) to get (−1)ᵐ/(2m+1). The factorial expression reduces to this because (2m)!/(2m+1)!=1/(2m+1).",
+  "From n to n+1 the recurrence multiplies by (n+1)/(2n+2m+3). In the proposed formula the ratio is 2(n+1)(n+m+1)/[(2n+2m+3)(2n+2m+2)]. Cancelling gives exactly the same multiplier.",
+  "Therefore I(n,n+2m+1)=(−1)ᵐ 2ⁿ n! (2m)! (n+m)! / [m! (2n+2m+1)!] for all nonnegative n and m."
  ],
  "2020-3-2": [
   "Differentiate implicitly to obtain y′=−cosh x/cosh y. Both hyperbolic cosines are positive, so the curve always falls.",
@@ -1089,9 +1160,12 @@ const PIP={
   "For transformed variables check the joint support first. An impossible combination with positive marginal probabilities disproves independence."
  ],
  "2021-2-1": [
-  "Adding the cosine addition and subtraction formulas gives twice cos a cos 3a.",
-  "For the sine version use sin(4a)+sin(−2a). This gives 2 sin a cos 3a=sin 4a−sin 2a.",
-  "Transform the original equation before factoring. List zeros of any discarded factor separately and include both endpoints."
+  "Add the formulas for cos(3a+a) and cos(3a−a). The sine products cancel and twice the required cosine product remains. Subtracting the corresponding sine formulas gives 2sin a cos 3a=sin 4a−sin 2a.",
+  "Apply the first identity twice. The left side becomes cos 6x+cos 2x+1+cos 4x. Cancel the 1, then combine the outer two cosines. We get cos 4x(2cos 2x+1)=0.",
+  "The first factor gives x=π/8,3π/8,5π/8,7π/8. The other gives π/3 and 2π/3. Both routes matter, so avoid dividing by a cosine.",
+  "For the tangent equation first require cos x, cos 2x, cos 3x and cos 4x all nonzero. Clear these denominators. Replace 2cos 2x cos 4x by cos 2x+cos 6x and 2sin 2x sin 4x by cos 2x−cos 6x.",
+  "Collect coefficients of cos 6x and cos 2x. The result is sin 4x cos 6x−sin 2x cos 2x=0. Use the double angle identity to get sin 4x(cos 6x−½)=0.",
+  "From sin 4x=0 only 0 and π survive the denominator check. From cos 6x=½ take 6x=2jπ±π/3. In the interval these give π/18 times 1, 5, 7, 11, 13 and 17. All six are valid."
  ],
  "2021-2-2": [
   "Square a+b=p. Subtract q to get 2ab=p²−q.",
@@ -1149,9 +1223,11 @@ const PIP={
   "Check the symmetric case p=½ directly when an algebraic formula divides by 1−2p."
  ],
  "2021-3-1": [
-  "The derivatives are 12 cos²t sin t and 12 cos³t. Away from exceptional parameters the tangent slope is cot t.",
-  "The normal slope is therefore −tan t. Use the given point to write the line without dividing by a coordinate.",
-  "For the envelope differentiate the line equation with respect to its parameter and solve both equations. Return to the exceptional parameters separately."
+  "Write c=cos φ and s=sin φ. At the specified point the derivatives are 12c²s and 12c³. The tangent slope is c/s, so the normal slope is −s/c.",
+  "The normal has form x/c+y/s=constant. Substitute (−4c³,12s−4s³) to get −4c²+12−4s²=8. Now (8c³,8s³) satisfies this line and its two cube roots squared add to four.",
+  "Implicit differentiation of the second curve gives slope −(y/x)^(1/3). At the proposed contact this is −s/c, precisely the slope of our normal. Equal value and equal slope prove tangency.",
+  "For part two differentiation cancels a pair in each coordinate, leaving t cos t and t sin t. The tangent direction at φ is (c,s), so the normal line has equation cx+sy=constant.",
+  "Insert the coordinates. The two terms involving φ cancel and c²+s²=1 remains. This is a unit normal vector, so the line has distance one from the origin. It touches x²+y²=1 at (c,s)."
  ],
  "2021-3-2": [
   "Clear the cyclic denominators and check they are nonzero. In particular a/x+b/y+c/z telescopes to zero when the quotients exist.",
@@ -1209,9 +1285,11 @@ const PIP={
   "Use Var(total)=n Var(first)+n(n−1) Cov(first,second). Do not assume independence merely because the original rolls were independent."
  ],
  "2022-2-1": [
-  "Differentiate eˣ/x. The derivative is eˣ/x−eˣ/x², the difference of the two integrands.",
-  "Thus the two integrals agree exactly when the endpoint values of eˣ/x agree, provided the interval avoids zero.",
-  "On x positive the function decreases up to one and then rises. Two different positive endpoints must straddle one."
+  "Look for a product whose derivative produces the two terms. The derivative of √(1+x³) has a denominator of twice that square root. Multiplying by 2x gives the missing numerator. The integral is 2x√(1+x³)+C.",
+  "For the second split the integrand into sin x/x and 2sin x/x³. Differentiate −sin x/x². That gives the second piece but also −cos x/x². The derivative of −cos x/x supplies the cancellation. Answer −sin x/x²−cos x/x+C.",
+  "Differentiate eˣ/x. We get eˣ(x−1)/x². On the negative side the graph falls from zero to minus infinity. On the positive side it falls from infinity to a minimum (1,e), then increases without bound.",
+  "The difference of the two integrands is exactly that derivative. So equal areas require equal endpoint heights. Set e^(2a)/(2a)=eᵃ/a. Cancelling gives eᵃ=2 and a=ln 2.",
+  "An interval containing zero is impossible because the second integral diverges there. On negative integers the curve strictly decreases. On positive integers it strictly increases from 1 onwards. No two distinct allowed integers give equal heights."
  ],
  "2022-2-2": [
   "Subtract neighbouring polynomial terms. If the leading term is cnᵈ the first difference starts with cd n^(d−1).",
@@ -1269,9 +1347,11 @@ const PIP={
   "Integrate to obtain F(x)=x^(n+1)[n+2−(n+1)x]. Substitute the mode and compare with ½ to locate the median."
  ],
  "2022-3-1": [
-  "Multiply the parametric coordinates to get xy=c². In particular neither coordinate is zero.",
-  "Insert x=ct and y=c/t into the circle. Multiplication by t² gives a quartic with equal leading and constant coefficients.",
-  "Use Vieta to compare the sum of parameters with the sum of reciprocals. Swapping coordinates replaces t by 1/t, useful for the symmetry lines."
+  "Substitute (ct,c/t) into the circle. Multiply by t² and expand to obtain c²t⁴−2act³+(a²+b²−r²)t²−2bct+c²=0. Zero is never a root.",
+  "After dividing by c², the root sum is 2a/c and the pairwise product sum is (a²+b²−r²)/c². Square the first and subtract twice the second. Thus Σtᵢ²=2(a²−b²+r²)/c².",
+  "For reciprocals, reverse the coefficients. This swaps a and b, so Σ1/tᵢ²=2(b²−a²+r²)/c². Add and multiply by c². Each summand is now OPᵢ², and the total is 4r².",
+  "At two distinct contacts the root list is u,u,v,v. Its product is one, hence uv=±1. The root sum gives a=c(u+v). The reciprocal sum gives b=c(u+v)/(uv).",
+  "Therefore b=a or b=−a. This works even if u+v=0 because we divided only by the nonzero product."
  ],
  "2022-3-2": [
   "Assume a nonzero integer solution with the smallest possible sum of absolute values.",

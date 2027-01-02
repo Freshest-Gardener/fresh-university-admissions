@@ -49,11 +49,16 @@ function paint(canvas,s,t=0,phase=2){
  function label(v,x,y,size,col='#fff',font='bold Arial',w=900){c.font=font.replace(' ', ' '+size+'px ');c.fillStyle=col;c.fillText(v,x,y,w)}
  const gold='#ffcf81',mint='#8de5cf';
  label('fresh.',36,53,33);label('STEP    /    '+s.kicker,155,50,18,mint,'bold Arial',525);
- label(s.title,36,128,40,'#fff6dd','bold Georgia',885);
- c.fillStyle='#7abfb666';c.fillRect(36,153,882,2);
+ if(!s.image)label(s.title,36,128,40,'#fff6dd','bold Georgia',885);
+ if(!s.image){c.fillStyle='#7abfb666';c.fillRect(36,153,882,2)}
  dog(c,t);
  label(s.label.toUpperCase(),260,205,20,gold,'bold Arial',650);
- if(s.plot){
+ if(s.image){
+  const scale=Math.min(705/s.image.width,378/s.image.height);
+  c.fillStyle='#091e25';c.fillRect(233,80,727,394);
+  c.drawImage(s.image,240,88,s.image.width*scale,s.image.height*scale);
+  label('Q'+s.num,35,127,30,gold);label(s.panelName,35,166,17,mint,'bold Arial',188);
+ }else if(s.plot){
  const h=document.createElement('div');drawModel(h,...s.plot);
  c.drawImage(h.querySelector('canvas'),255,221,390,244);
  const words=s.plain.split(' ');let line='',y=255;c.font='20px Georgia';
