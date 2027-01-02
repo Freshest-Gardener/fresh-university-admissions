@@ -20,7 +20,7 @@ const markedCount=s=>entries(s).filter(marked).length;
 const running=s=>!!(s?.deadline&&!s.finished);
 function expire(s){if(running(s)&&Date.now()>=s.deadline){s.finished=s.deadline;save();return true}return false}
 function progressFor(p){let all=new Map();for(const s of [data.practice[p.id],data.mocks[p.id]])for(const [n,x] of Object.entries(s?.questions||{})){if(touched(x)){const a=all.get(n)||{flag:false,marked:false};all.set(n,{flag:a.flag||!!x.flag,marked:a.marked||marked(x)})}}return {attempted:all.size,flagged:[...all.values()].filter(x=>x.flag).length,marked:[...all.values()].filter(x=>x.marked).length}}
-function showView(view){if(view!=='studio')$('#marking-nav').href='marking.html?v=039';for(const id of ['library','studio','progress'])$('#'+id).hidden=id!==view;$('#library-tab').setAttribute('aria-pressed',view!=='progress');$('#progress-tab').setAttribute('aria-pressed',view==='progress');$('#watch-nav').hidden=$('#marking-nav').hidden=$('#topics-nav').hidden=view==='studio'&&running(session)}
+function showView(view){if(view!=='studio')$('#marking-nav').href='marking.html?v=040';for(const id of ['library','studio','progress'])$('#'+id).hidden=id!==view;$('#library-tab').setAttribute('aria-pressed',view!=='progress');$('#progress-tab').setAttribute('aria-pressed',view==='progress');$('#watch-nav').hidden=$('#marking-nav').hidden=$('#topics-nav').hidden=view==='studio'&&running(session)}
 function topicHref(t,p,n,kind){return 'topics.html?paper='+p.id+'&mode='+kind+'&q='+n+'#'+t.id}
 function topicChip(t,p,n,kind,locked=false){const c=el(locked?'span':'a',t.name,'topic-chip');c.style.setProperty('--topic',t.color);if(locked)c.setAttribute('aria-disabled','true');else c.href=topicHref(t,p,n,kind);return c}
 function renderChips(box,p,n,kind,locked=false){box.replaceChildren(...questionTopics(p.id,n).map(t=>topicChip(t,p,n,kind,locked)))}
@@ -36,9 +36,12 @@ function showResults(){
   row.append(el('strong','Q'+n),chips,el('span',marked(x)?x.mark+'/20':touched(x)?'Unmarked':'Not attempted','quiet'),btn('Review',()=>enterReview(n)));rows.append(row)}
 }
 
-let currentVideo=null;
-function resetVideo(){currentVideo=null;$('#video-frame').src='about:blank';$('#video-frame').hidden=true;$('#video-load').textContent='Play video walkthrough';$('#question-video').hidden=true}
-function renderVideo(){const v=!running(session)&&VIDEO_SOLUTIONS[current.id+'-'+q];if(!v){resetVideo();return}if(currentVideo===v[0])return;resetVideo();currentVideo=v[0];$('#question-video').hidden=false;$('#video-credit').textContent='External educational video · '+v[1];$('#video-fallback').href='https://www.youtube.com/watch?v='+currentVideo}
+function resetVideo(){$('#question-video').hidden=true}
+function renderVideo(){
+ const a=$('#question-video');a.hidden=running(session);
+ if(a.hidden)a.removeAttribute('href');
+ else {a.href='videos.html?paper='+current.id+'&q='+q;a.textContent='Watch Professor Pip · Q'+q+' →'}
+}
 function resetReader(){resetVideo();$('#question-text').replaceChildren()}
 function goLibrary(){current=null;session=null;resetReader();showView('library');renderLibrary()}
 function goProgress(){current=null;session=null;resetReader();showView('progress');renderProgress()}
@@ -91,8 +94,8 @@ function renderQuestion(){
  $('#flag').textContent=a.flag?'✓ Flagged':'Flag to revisit';$('#flag').setAttribute('aria-pressed',!!a.flag);
  $('#prev').disabled=q===1;$('#next').disabled=q===current.count;
  $('#review-controls').hidden=active;
- const base='marking.html?v=039&paper='+paper.id+'&q='+q+'&mode='+mode;
- $('#marking-nav').href=paper.year===2026?'marking.html?v=039':base;
+ const base='marking.html?v=040&paper='+paper.id+'&q='+q+'&mode='+mode;
+ $('#marking-nav').href=paper.year===2026?'marking.html?v=040':base;
  renderPath(paper,num,active);
  if(paper.year===2026)$('#question-text').append(el('small','Fresh adaptation · 2026 scan via Azim Tutors','quiet'));
  const tabs=[['Examiner report','report']];
@@ -136,7 +139,6 @@ $('#reflection').oninput=()=>{if(running(session))return;mutate(a=>{a.reflection
 $('#prev').onclick=()=>{if(q>1){q--;renderQuestion()}};
 $('#next').onclick=()=>{if(q<current.count){q++;renderQuestion()}};
 $('#finish').onclick=()=>{if(running(session)&&confirm('Finish this timed mock? Your working will become read-only and marking resources will be unlocked.')){session.finished=Date.now();save();renderStudio();showResults()}};
-$('#video-load').onclick=()=>{if(!currentVideo||running(session))return;const f=$('#video-frame');if(f.hidden){f.src='https://www.youtube-nocookie.com/embed/'+currentVideo;f.hidden=false;$('#video-load').textContent='Close video'}else{f.hidden=true;f.src='about:blank';$('#video-load').textContent='Play video walkthrough'}};
 $('#summary-button').onclick=showResults;$('#review-paper').onclick=()=>enterReview(Array.from({length:current.count},(_,i)=>i+1).find(n=>touched(item(session,n)))||1);
 function renderProgress(){
  let total=0,markedTotal=0,review=[],performance=new Map();

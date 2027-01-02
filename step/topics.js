@@ -145,7 +145,7 @@ function setProblem(p){
  $('#written').hidden=!p.solution.length;frames=pathFor(p);step=Math.min(s.walk||0,frames.length-1);
  $('#guided').hidden=false;
  
- $('#difficulty').textContent=p.num?(p.check?'Check the assumptions · Question ':'Question ')+p.num+' · '+p.group:'STEP '+p.level+' · Original challenge';$('#problem-title').textContent=p.title;rich($('#problem-text'),p.question);
+ $('#difficulty').textContent=p.num?(p.check?'Check the assumptions · Question ':'Question ')+p.num+' · '+p.group:'STEP '+p.level+' · Original challenge';$('#problem-title').textContent=p.title;$('#single-video').href='videos.html?exercise='+encodeURIComponent(p.id);rich($('#problem-text'),p.question);
  $('#draft').value=s.draft||'';$('#written').open=false;$('#guided').open=false;$('#hints').replaceChildren();$('#solution-steps').replaceChildren();
  p.hints.forEach((h,i)=>{const d=make('details');d.append(make('summary','Hint '+(i+1)),rich(make('p'),h));$('#hints').append(d)});
  ((STEP_GUIDES[p.id]||STEP_DERIVATIONS[p.id])?frames.map(f=>f.why?f.body+' '+f.right+'. '+f.why:f.body):p.solution).forEach(x=>$('#solution-steps').append(rich(make('li'),x)));
@@ -167,7 +167,7 @@ function renderTopic(t){
  const h=$('#topic-heading');h.style.setProperty('--topic',t.color);$('#topic-chip').className='topic-chip';$('#topic-chip').style.setProperty('--topic',t.color);$('#topic-chip').textContent=t.name;$('#topic-group').textContent=t.group;$('#topic-title').textContent=t.name;$('#topic-intro').textContent=t.intro;$('#extension').href=BX+t.lesson;
  $('#ideas').replaceChildren(...t.ideas.map(x=>rich(make('li'),x)));$('#method').textContent=t.method;
  const list=refs(t.id),grouped=new Map();for(const {p,q} of list){if(!grouped.has(p.id))grouped.set(p.id,{p,qs:[]});grouped.get(p.id).qs.push(q)}
- $('#related-count').textContent=list.length+' questions';const box=$('#related');box.replaceChildren();for(const {p,qs} of grouped.values()){const row=make('div',undefined,'related-paper'),links=make('div',undefined,'row');row.append(make('b',p.year+' · STEP '+p.paper));for(const q of qs)links.append(a('Q'+q+(VIDEO_SOLUTIONS[p.id+'-'+q]?' · Video':''),'archive.html?paper='+p.id+'&mode=practice&q='+q));row.append(links);box.append(row)}
+ $('#related-count').textContent=list.length+' questions';const box=$('#related');box.replaceChildren();for(const {p,qs} of grouped.values()){const row=make('div',undefined,'related-paper'),links=make('div',undefined,'row');row.append(make('b',p.year+' · STEP '+p.paper));for(const q of qs)links.append(a('Q'+q,'archive.html?paper='+p.id+'&mode=practice&q='+q));row.append(links);box.append(row)}
  const bank=TOPIC_PROBLEMS.filter(p=>p.topic===t.id);
  const guided=bank.filter(p=>STEP_GUIDES[p.id]);
  $('#checkpoint-menu').replaceChildren(new Option('Choose a checkpoint…',''),...guided.map(p=>new Option('Q'+p.num+' · '+p.title,p.id)));
